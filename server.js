@@ -17,6 +17,8 @@ const ROUTES = {
   '/': 'index.html',
   '/one-pager': 'one-pager.html',
   '/one-pager.pdf': 'Goodwill-Operating-System-one-pager.pdf',
+  '/skill': 'skill.html',
+  '/skill/': 'skill.html',
 };
 const REDIRECTS = {
   '/march': 'https://wireframes.thriftly.com/deck/',
@@ -24,7 +26,7 @@ const REDIRECTS = {
   '/deck': 'https://wireframes.thriftly.com/deck/',
   '/deck/': 'https://wireframes.thriftly.com/deck/',
 };
-const ALLOWED = new Set(['index.html', 'one-pager.html', 'Goodwill-Operating-System-one-pager.pdf',
+const ALLOWED = new Set(['index.html', 'skill.html', 'one-pager.html', 'Goodwill-Operating-System-one-pager.pdf',
   'skills/interview-me.md', 'skills/starter-instructions.md', 'skills/red-team.md']);
 
 function send(res, status, headers, body) {

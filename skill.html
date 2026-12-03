@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The interview skill · Goodwill Operating System</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, 'Segoe UI', -apple-system, Arial, sans-serif; color: #12284C; background: #EBF0F9; line-height: 1.5; font-size: 17px; }
+  header { background: #1A4790; color: #fff; border-bottom: 5px solid #E89831; padding: 28px 20px; }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #C9D6EE; margin: 0 0 10px; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 10px; }
+  .lede { color: #DCE5F5; margin: 0 0 20px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 8px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; border: 0; background: #fff; color: #1A4790; }
+  .btn:focus-visible { outline: 3px solid #E89831; outline-offset: 2px; }
+  main { padding: 24px 20px 48px; }
+  ol { padding-left: 22px; margin: 0 0 24px; }
+  li { margin-bottom: 8px; }
+  pre { background: #12284C; color: #E8EEF7; border-radius: 10px; padding: 20px; font: 14px/1.55 'JetBrains Mono', Menlo, monospace; white-space: pre-wrap; word-break: break-word; margin: 0; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #12284C; color: #fff; padding: 12px 18px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.on { opacity: 1; }
+  a { color: #2E6FD6; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="kicker">GOODWILL OPERATING SYSTEM</p>
+  <h1>The interview skill</h1>
+  <p class="lede">It asks you questions about one task, then writes a skill someone new could follow.</p>
+  <button class="btn" id="copy">Copy the skill</button>
+</div></header>
+<main><div class="wrap">
+  <ol>
+    <li>Open your Goodwill's approved AI tool and start a new chat.</li>
+    <li>Paste the skill and press send.</li>
+    <li>Answer its questions about one task you do every week. Use made-up examples, never real names.</li>
+  </ol>
+  <pre id="skill">Loading…</pre>
+  <p><a href="/">Everything from the workshop</a></p>
+</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+  const pre = document.getElementById('skill');
+  const toast = document.getElementById('toast');
+  let text = '';
+  fetch('/skills/interview-me.md').then(r => r.ok ? r.text() : Promise.reject()).then(t => { text = t; pre.textContent = t; })
+    .catch(() => { pre.textContent = 'Could not load the skill. Refresh the page to try again.'; });
+  const show = m => { toast.textContent = m; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800); };
+  document.getElementById('copy').addEventListener('click', async () => {
+    if (!text) return show('Still loading. Try again in a second.');
+    try { await navigator.clipboard.writeText(text); show('Copied. Paste it into a new chat.'); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); show('Selected. Press copy.'); }
+  });
+}
+</script>
+</body>
+</html>
