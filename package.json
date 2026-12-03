@@ -1,0 +1,9 @@
+{
+  "name": "goodwill-workshop-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Workshop site for goodwill.thriftly.com: prompts, skills, one-pager",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

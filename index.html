@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodwill Operating System · AI workshop</title>
+<meta name="description" content="Prompts, skills and words to know from the Goodwill Operating System workshop with Andy Downard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+  :root {
+    --brand: #1A4790; --ink: #12284C; --muted: #55606F; --subtle: #6B7A8D;
+    --accent: #2E6FD6; --rule: #E89831; --page: #EBF0F9; --card: #FFFFFF;
+    --line: #DCE3EE; --tint: #E8EEF7; --code: #12284C;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif; color: var(--ink); background: var(--page); line-height: 1.5; font-size: 17px; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+  header.band { background: var(--brand); color: #fff; border-bottom: 5px solid var(--rule); }
+  header .wrap { padding-top: 48px; padding-bottom: 48px; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #C9D6EE; margin: 0 0 12px; }
+  h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 14px; }
+  .lede { font-size: 19px; color: #DCE5F5; margin: 0 0 28px; max-width: 640px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 8px; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; border: 0; text-decoration: none; }
+  .btn-primary { background: #fff; color: var(--brand); }
+  .btn-ghost { background: transparent; color: #fff; border: 1.5px solid #C9D6EE; }
+  .btn-small { min-height: 44px; padding: 0 16px; font-size: 15px; }
+  .btn-blue { background: var(--brand); color: #fff; }
+  .btn-line { background: #fff; color: var(--brand); border: 1.5px solid var(--line); }
+
+  main section { padding: 48px 0 8px; }
+  h2 { font-size: 28px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 22px; max-width: 680px; }
+  .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--muted); margin: 0 0 8px; }
+
+  .grid { display: grid; gap: 16px; }
+  @media (min-width: 720px) { .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); } .g2 { grid-template-columns: repeat(2, 1fr); } }
+  .card { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--brand); border-radius: 10px; padding: 20px; box-shadow: 0 0 10px rgba(26,43,76,.08); }
+  .card h3 { font-size: 20px; margin: 0 0 6px; }
+  .card p { margin: 0; }
+  .num { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--accent); margin: 0 0 6px; }
+  .ex { color: var(--muted); font-size: 15px; margin-top: 10px !important; }
+
+  .skill { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; box-shadow: 0 0 10px rgba(26,43,76,.08); }
+  .skill h3 { font-size: 20px; margin: 0 0 4px; }
+  .skill .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+  pre { background: var(--code); color: #E8EEF7; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13.5px; line-height: 1.55; padding: 18px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; margin: 8px 0 0; }
+
+  .prompt { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+  .prompt p { margin: 0; flex: 1 1 420px; font-size: 17px; }
+  .prompt + .prompt { margin-top: 12px; }
+
+  .safe { background: var(--tint); border-left: 5px solid var(--accent); border-radius: 8px; padding: 16px 20px; margin-top: 20px; }
+  .safe p { margin: 0; }
+
+  .terms { display: grid; gap: 4px 32px; }
+  @media (min-width: 720px) { .terms { grid-template-columns: repeat(3, 1fr); } }
+  .terms h3 { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--accent); margin: 0 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+  dl { margin: 0 0 16px; }
+  dt { font-weight: 700; margin-top: 10px; }
+  dd { margin: 0; color: var(--muted); }
+
+  .path { display: grid; gap: 12px; counter-reset: step; }
+  @media (min-width: 720px) { .path { grid-template-columns: repeat(4, 1fr); } }
+  .track { background: var(--tint); border-radius: 10px; padding: 14px 20px; margin-top: 12px; }
+  .track b { font-size: 13px; letter-spacing: .1em; color: var(--muted); margin-right: 10px; }
+
+  footer { margin-top: 56px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer p { margin: 4px 0; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 8px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <p class="kicker">GOODWILL OPERATING SYSTEM · A HANDS-ON AI WORKSHOP</p>
+    <h1>Build your first AI skill today.</h1>
+    <p class="lede">Prompts, skills and words to know from the workshop with Andy Downard. Practice with made-up examples, never real names.</p>
+    <div class="actions">
+      <button class="btn btn-primary" data-copy="/skills/interview-me.md">Copy the interview skill</button>
+      <a class="btn btn-ghost" href="/one-pager">Print the one-pager</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="start" aria-labelledby="start-h">
+    <p class="eyebrow">START HERE</p>
+    <h2 id="start-h">Three steps, about an hour</h2>
+    <p class="sub">Sign in to the work AI account your Goodwill set up, in Claude, ChatGPT or Gemini.</p>
+    <div class="grid g3">
+      <div class="card"><p class="num">STEP 1 · 5 MIN</p><h3>Set your instructions</h3><p>Paste the starter instructions into your AI tool’s settings. They apply to every chat.</p></div>
+      <div class="card"><p class="num">STEP 2 · 30 MIN</p><h3>Run the interview skill</h3><p>Pick one task you repeat every week. The skill asks the questions, then writes your skill.</p></div>
+      <div class="card"><p class="num">STEP 3 · 25 MIN</p><h3>Test, red team, share</h3><p>Try your skill on a made-up example that looks like real work. Red team it. Show one teammate.</p></div>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <p class="eyebrow">SKILLS</p>
+    <h2 id="skills-h">Three files to start with</h2>
+    <p class="sub">A skill is a Markdown file of steps the AI follows every time. Copy one into a chat, or save it as a skill in your AI tool.</p>
+    <div class="grid g3">
+      <div class="skill">
+        <h3>Interview me</h3>
+        <p>Asks about one weekly task, one question at a time, then writes a skill someone new could follow.</p>
+        <div class="row"><button class="btn btn-blue btn-small" data-copy="/skills/interview-me.md">Copy</button><a class="btn btn-line btn-small" href="/skills/interview-me.md" download>Download</a></div>
+        <details><summary>Read it</summary><pre data-src="/skills/interview-me.md">Loading…</pre></details>
+      </div>
+      <div class="skill">
+        <h3>Starter instructions</h3>
+        <p>Standing rules for every chat: plain English, the answer first, no guessing, ask before you send.</p>
+        <div class="row"><button class="btn btn-blue btn-small" data-copy="/skills/starter-instructions.md">Copy</button><a class="btn btn-line btn-small" href="/skills/starter-instructions.md" download>Download</a></div>
+        <details><summary>Read it</summary><pre data-src="/skills/starter-instructions.md">Loading…</pre></details>
+      </div>
+      <div class="skill">
+        <h3>Red team</h3>
+        <p>Three reviewers attack your draft, rank the top 5 fixes and make them.</p>
+        <div class="row"><button class="btn btn-blue btn-small" data-copy="/skills/red-team.md">Copy</button><a class="btn btn-line btn-small" href="/skills/red-team.md" download>Download</a></div>
+        <details><summary>Read it</summary><pre data-src="/skills/red-team.md">Loading…</pre></details>
+      </div>
+    </div>
+    <div class="safe"><p><b>Keep people safe.</b> Use your Goodwill’s work AI account and practice with made-up examples. Before a second AI red teams your skill, remove any examples. Share pages only inside your work account, never as public links.</p></div>
+  </section>
+
+  <section id="prompts" aria-labelledby="prompts-h">
+    <p class="eyebrow">PROMPTS</p>
+    <h2 id="prompts-h">Three prompts do most of the work</h2>
+    <p class="sub">Fill in the part in brackets.</p>
+    <div class="prompt"><p id="p1">Interview me one question at a time about how I do [task]. Then write a skill in Markdown that someone new could follow.</p><button class="btn btn-line btn-small" data-copy-id="p1">Copy</button></div>
+    <div class="prompt"><p id="p2">Red team this as a skeptical [store manager]. List what is wrong, missing or likely to fail. Then fix it.</p><button class="btn btn-line btn-small" data-copy-id="p2">Copy</button></div>
+    <div class="prompt"><p id="p3">Build a one-page [tool or tracker] that [does the job]. Keep it simple and make it work on a phone.</p><button class="btn btn-line btn-small" data-copy-id="p3">Copy</button></div>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-h">
+    <p class="eyebrow">AI IN FOUR STEPS</p>
+    <h2 id="steps-h">Each step builds on the one before</h2>
+    <p class="sub">Most of AI’s value comes from climbing these four steps.</p>
+    <div class="grid g4">
+      <div class="card"><p class="num">STEP 1</p><h3>Chat</h3><p>Ask, draft and think. Start a new chat for each task.</p><p class="ex">Example · Rewrite a job posting.</p></div>
+      <div class="card"><p class="num">STEP 2</p><h3>Skill</h3><p>Saved steps AI follows for one task. AI can write one by interviewing you. Still check its work.</p><p class="ex">Example · Brand pricing rules.</p></div>
+      <div class="card"><p class="num">STEP 3</p><h3>Agent</h3><p>AI that takes steps with your tools, on a timer or when something happens. Start it read-only.</p><p class="ex">Example · Flag a store that missed its donor count.</p></div>
+      <div class="card"><p class="num">STEP 4</p><h3>App</h3><p>Software many people use every day. Start with an artifact, a page Claude builds for you. IT adds sign-in and backups before a team relies on it.</p><p class="ex">Example · Warehouse scan app.</p></div>
+    </div>
+  </section>
+
+  <section id="words" aria-labelledby="words-h">
+    <p class="eyebrow">WORDS TO KNOW</p>
+    <h2 id="words-h">Eighteen words cover most of what you will hear</h2>
+    <div class="terms" style="margin-top:20px;">
+      <div><h3>TALK TO AI</h3><dl>
+        <dt>Chat</dt><dd>A back-and-forth with AI</dd>
+        <dt>Prompt</dt><dd>What you type or say to the AI</dd>
+        <dt>Instructions</dt><dd>Standing rules for every chat</dd>
+        <dt>Context</dt><dd>Everything the AI can see right now</dd>
+        <dt>Token</dt><dd>The unit AI reads and bills by</dd>
+        <dt>Model</dt><dd>The engine, like Claude or Gemini</dd>
+      </dl></div>
+      <div><h3>MAKE AI WORK FOR YOU</h3><dl>
+        <dt>Skill</dt><dd>Saved steps for one repeatable job</dd>
+        <dt>Markdown</dt><dd>Plain text with headings and lists</dd>
+        <dt>Artifact</dt><dd>A page Claude builds in the chat</dd>
+        <dt>Agent</dt><dd>AI that takes steps on its own</dd>
+        <dt>Connector</dt><dd>Lets AI use tools like Gmail</dd>
+        <dt>Red team</dt><dd>Asking someone to attack the work</dd>
+      </dl></div>
+      <div><h3>BUILD SOFTWARE</h3><dl>
+        <dt>Vibe coding</dt><dd>You describe it, AI writes the code</dd>
+        <dt>API</dt><dd>A doorway one app opens to others</dd>
+        <dt>Database</dt><dd>Where an app keeps its records</dd>
+        <dt>Hosting</dt><dd>The cloud computer that runs an app</dd>
+        <dt>Repository</dt><dd>Holds an app’s code and history</dd>
+        <dt>PII</dt><dd>Facts that identify a person</dd>
+      </dl></div>
+    </div>
+  </section>
+
+  <section id="path" aria-labelledby="path-h">
+    <p class="eyebrow">WHAT COMES NEXT</p>
+    <h2 id="path-h">From renting software to owning it together</h2>
+    <p class="sub">Goodwill regions can take it one step at a time.</p>
+    <div class="path">
+      <div class="card"><p class="num">STEP 1 · TODAY</p><h3>Learn</h3><p>Show people what’s possible.</p></div>
+      <div class="card"><p class="num">STEP 2</p><h3>Prototype</h3><p>Teams build first versions with made-up data. IT and vendors secure them.</p></div>
+      <div class="card"><p class="num">STEP 3</p><h3>Own</h3><p>Regions own the shared tools. Each region keeps its own data.</p></div>
+      <div class="card"><p class="num">STEP 4</p><h3>Maintain</h3><p>Trusted vendors and internal builders keep it running and add features.</p></div>
+    </div>
+    <div class="track"><b>THE WHOLE WAY</b> Keep working with your vendors.</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Andy Downard</b> · <a href="tel:+13104861833">310-486-1833</a> · <a href="mailto:andy@thriftly.com">andy@thriftly.com</a></p>
+    <p>Earlier workshop: <a href="https://wireframes.thriftly.com/deck/">Vibe Coding Workshop, March 2026</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const cache = {};
+  async function getText(url) {
+    if (!cache[url]) { const r = await fetch(url); if (!r.ok) throw new Error('fetch'); cache[url] = await r.text(); }
+    return cache[url];
+  }
+  function toast(msg) {
+    const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast.timer); toast.timer = setTimeout(() => t.classList.remove('show'), 1800);
+  }
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); toast('Copied'); }
+    catch (e) { toast('Copy did not work. Use Download instead.'); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { copy(await getText(b.dataset.copy)); } catch (e) { toast('Could not load the file. Try again.'); }
+  }));
+  document.querySelectorAll('[data-copy-id]').forEach(b => b.addEventListener('click', () => copy(document.getElementById(b.dataset.copyId).textContent)));
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', async () => {
+    const pre = d.querySelector('pre[data-src]');
+    if (d.open && pre && !pre.dataset.loaded) {
+      try { pre.textContent = await getText(pre.dataset.src); pre.dataset.loaded = '1'; }
+      catch (e) { pre.textContent = 'Could not load the file. Try again.'; }
+    }
+  }));
+</script>
+</body>
+</html>

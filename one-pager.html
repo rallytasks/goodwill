@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodwill Operating System · one-pager</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+  @page { size: letter; margin: 0.45in 0.5in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #EBF0F9; font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #12284C; font-size: 9.1pt; line-height: 1.36; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { width: 8.5in; min-height: 11in; margin: 24px auto; background: #fff; padding: 0.45in 0.5in; box-shadow: 0 0 10px rgba(26,43,76,.12); }
+  @media print { body { background: #fff; } .sheet { margin: 0; padding: 0; width: auto; min-height: 0; box-shadow: none; } .noprint { display: none; } }
+  @media screen and (max-width: 860px) { .sheet { width: auto; margin: 0; padding: 20px; } .cols { display: block !important; } }
+
+  .top { border-bottom: 3px solid #E89831; padding-bottom: 10px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .kicker { font-size: 7.5pt; font-weight: 700; letter-spacing: .12em; color: #55606F; margin: 0 0 3px; }
+  h1 { font-size: 19pt; line-height: 1.05; letter-spacing: -.02em; margin: 0; color: #1A4790; }
+  .tag { font-size: 11pt; margin: 4px 0 0; color: #12284C; }
+  .who { text-align: right; font-size: 8.3pt; color: #55606F; margin: 0; white-space: nowrap; }
+  .who b { color: #12284C; }
+
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
+  h2 { font-size: 7.6pt; font-weight: 700; letter-spacing: .12em; color: #2E6FD6; margin: 12px 0 5px; padding-bottom: 3px; border-bottom: 1px solid #DCE3EE; }
+  h2:first-child { margin-top: 0; }
+  p { margin: 0 0 5px; }
+  .muted { color: #55606F; }
+  .small { font-size: 7.6pt; color: #6B7A8D; }
+  ol, ul { margin: 0 0 4px; padding-left: 15px; }
+  li { margin: 0 0 3px; }
+  b { font-weight: 700; }
+
+  .spark { display: flex; gap: 10px; align-items: center; }
+  .spark svg { flex: 0 0 auto; }
+  .big { font-size: 15pt; font-weight: 700; color: #1A4790; letter-spacing: -.01em; }
+
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 3px 6px 3px 0; vertical-align: top; border-top: 1px solid #EEF1F5; }
+  td.k { font-weight: 700; white-space: nowrap; width: 1%; padding-right: 10px; }
+  tr:first-child td { border-top: 0; }
+
+  .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid #DCE3EE; border-radius: 6px; overflow: hidden; }
+  .steps4 div { padding: 5px 6px; border-left: 1px solid #DCE3EE; }
+  .steps4 div:first-child { border-left: 0; background: #E8EEF7; }
+  .steps4 .n { font-size: 7pt; font-weight: 700; letter-spacing: .1em; color: #2E6FD6; }
+  .steps4 .t { font-weight: 700; }
+  .steps4 .d { font-size: 7.8pt; color: #55606F; line-height: 1.3; }
+
+  .prompt { border-left: 3px solid #1A4790; padding: 1px 0 1px 8px; margin: 0 0 6px; }
+  .glossary { columns: 2; column-gap: 16px; font-size: 8.1pt; }
+  .glossary p { margin: 0 0 2px; break-inside: avoid; }
+  .safe { background: #E8EEF7; border-radius: 6px; padding: 6px 8px; margin-top: 6px; }
+  .print { position: fixed; right: 20px; bottom: 20px; background: #1A4790; color: #fff; border: 0; border-radius: 8px; padding: 12px 18px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; min-height: 44px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="top">
+    <div>
+      <p class="kicker">A HANDS-ON AI WORKSHOP FOR GOODWILL LEADERS</p>
+      <h1>Build and own the Goodwill Operating System</h1>
+      <p class="tag">Software got cheap. Goodwill knows its people best. Now it can build for them.</p>
+    </div>
+    <p class="who"><b>Andy Downard</b><br>310-486-1833<br>andy@thriftly.com<br>goodwill.thriftly.com</p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>WHY NOW</h2>
+      <div class="spark">
+        <svg width="150" height="52" viewBox="0 0 150 52" role="img" aria-label="Connectedness rose from speech to the internet, fell with social media, and can rise again with AI">
+          <path d="M4,46 C40,45 62,40 78,30 C88,24 94,16 100,8" stroke="#1A4790" stroke-width="2" fill="none"/>
+          <path d="M100,8 C106,14 110,22 114,28" stroke="#D64550" stroke-width="2" fill="none"/>
+          <path d="M114,28 C124,22 134,12 146,3" stroke="#2E6FD6" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+          <circle cx="114" cy="28" r="2.6" fill="#fff" stroke="#1A4790" stroke-width="1.5"/>
+        </svg>
+        <p>Speech, writing, press, radio, TV and the internet brought people closer. <b style="color:#8B1E28">Social media</b> pulled us apart. <b style="color:#1F4E9E">AI</b> can bring us back together if people like us build it.</p>
+      </div>
+      <p style="margin-top:6px;"><span class="big">100×</span> cheaper to build &nbsp; <span class="big">100×</span> faster to change</p>
+      <p>The process didn’t change. The price and the speed did, by Andy’s estimate from his own builds. Now loving our customers matters most: <b>team members, donors, shoppers and clients</b>.</p>
+
+      <h2>AI IN FOUR STEPS</h2>
+      <table>
+        <tr><td class="k">1 Chat</td><td>Ask, draft and think. Start a new chat for each task. <span class="muted">Rewrite a job posting.</span></td></tr>
+        <tr><td class="k">2 Skill</td><td>Saved steps AI follows for one task. Still check its work. <span class="muted">Brand pricing rules.</span></td></tr>
+        <tr><td class="k">3 Agent</td><td>AI that takes steps with your tools, on a timer or when something happens. <span class="muted">Flag a store that missed its donor count.</span></td></tr>
+        <tr><td class="k">4 App</td><td>Software many people use every day. Start with an artifact, a page Claude builds for you.</td></tr>
+      </table>
+
+      <h2>START MONDAY</h2>
+      <ol>
+        <li><b>Set your instructions.</b> Paste the starter instructions into your AI tool’s settings.</li>
+        <li><b>Run the interview skill</b> on one task you repeat every week. It asks the questions, then writes your skill.</li>
+        <li><b>Test it on a made-up example, red team it, share it</b> with one teammate.</li>
+      </ol>
+      <p class="small">All three files are at goodwill.thriftly.com.</p>
+
+      <h2>THREE PROMPTS</h2>
+      <p class="prompt">Interview me one question at a time about how I do [task]. Then write a skill in Markdown that someone new could follow.</p>
+      <p class="prompt">Red team this as a skeptical [store manager]. List what is wrong, missing or likely to fail. Then fix it.</p>
+      <p class="prompt">Build a one-page [tool or tracker] that [does the job]. Keep it simple and make it work on a phone.</p>
+    </div>
+
+    <div>
+      <h2>FROM RENTING SOFTWARE TO OWNING IT TOGETHER</h2>
+      <div class="steps4">
+        <div><p class="n">1 · TODAY</p><p class="t">Learn</p><p class="d">Show people what’s possible.</p></div>
+        <div><p class="n">2</p><p class="t">Prototype</p><p class="d">Teams build with made-up data. IT and vendors secure it.</p></div>
+        <div><p class="n">3</p><p class="t">Own</p><p class="d">Regions own shared tools. Each keeps its own data.</p></div>
+        <div><p class="n">4</p><p class="t">Maintain</p><p class="d">Trusted vendors and internal builders.</p></div>
+      </div>
+      <p class="muted" style="margin-top:5px;">Keep working with your vendors the whole way.</p>
+
+      <h2>PICK YOUR SPEED</h2>
+      <table>
+        <tr><td class="k">Slow</td><td><b>About $1,000 a month per region.</b> Business AI plans for people in key roles, so they build AI literacy on real work.</td></tr>
+        <tr><td class="k">Medium</td><td><b>$7,000 a month per region.</b> Six regions share a product lead and a contractor budget to build and maintain the Goodwill Operating System. About $500K a year together.</td></tr>
+        <tr><td class="k">Fast</td><td><b>Upfront capital.</b> A running start on Thriftly software already used in Goodwill stores, then the medium plan.</td></tr>
+      </table>
+      <p class="small" style="margin-top:3px;">Hosting and AI cost little. The real cost is a product lead who knows how software gets built, plus contractors.</p>
+
+      <h2>KEEP PEOPLE SAFE</h2>
+      <p class="safe">Use your Goodwill’s work AI account. Practice with made-up examples, never real names. Before a second AI red teams your skill, remove any examples. A person who knows the work checks last.</p>
+
+      <h2>WORDS TO KNOW</h2>
+      <div class="glossary">
+        <p><b>Chat</b> A back-and-forth with AI</p>
+        <p><b>Prompt</b> What you type or say to the AI</p>
+        <p><b>Instructions</b> Standing rules for every chat</p>
+        <p><b>Context</b> Everything the AI can see right now</p>
+        <p><b>Token</b> The unit AI reads and bills by</p>
+        <p><b>Model</b> The engine, like Claude or Gemini</p>
+        <p><b>Skill</b> Saved steps for one repeatable job</p>
+        <p><b>Markdown</b> Plain text with headings and lists</p>
+        <p><b>Artifact</b> A page Claude builds in the chat</p>
+        <p><b>Agent</b> AI that takes steps on its own</p>
+        <p><b>Connector</b> Lets AI use tools like Gmail</p>
+        <p><b>Red team</b> Asking someone to attack the work</p>
+        <p><b>Vibe coding</b> You describe it, AI writes the code</p>
+        <p><b>API</b> A doorway one app opens to others</p>
+        <p><b>Database</b> Where an app keeps its records</p>
+        <p><b>Hosting</b> The cloud computer that runs an app</p>
+        <p><b>Repository</b> Holds an app’s code and history</p>
+        <p><b>PII</b> Facts that identify a person</p>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="print noprint" onclick="window.print()">Print or save as PDF</button>
+</body>
+</html>
