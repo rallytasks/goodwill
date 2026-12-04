@@ -8,6 +8,7 @@ const PORT = process.env.PORT || 3000;
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.pdf': 'application/pdf',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
@@ -19,6 +20,8 @@ const ROUTES = {
   '/one-pager.pdf': 'Goodwill-Operating-System-one-pager.pdf',
   '/skill': 'skill.html',
   '/skill/': 'skill.html',
+  '/cloudinstructions.txt': 'claude-instructions.txt',
+  '/claudeinstructions.txt': 'claude-instructions.txt',
 };
 const REDIRECTS = {
   '/march': 'https://wireframes.thriftly.com/deck/',
@@ -27,7 +30,8 @@ const REDIRECTS = {
   '/deck/': 'https://wireframes.thriftly.com/deck/',
 };
 const ALLOWED = new Set(['index.html', 'skill.html', 'one-pager.html', 'Goodwill-Operating-System-one-pager.pdf',
-  'skills/interview-me.md', 'skills/starter-instructions.md', 'skills/red-team.md']);
+  'skills/interview-me.md', 'skills/starter-instructions.md', 'skills/red-team.md',
+  'claude-instructions.txt']);
 
 function send(res, status, headers, body) {
   res.writeHead(status, {
