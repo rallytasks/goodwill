@@ -35,9 +35,9 @@
   <ol>
     <li>Open your Goodwill's approved AI tool and start a new chat.</li>
     <li>Paste the skill and press send.</li>
-    <li>Answer its questions about one task you do every week. Use made-up examples, never real names.</li>
+    <li>Answer its 3 to 5 questions about one task you do every week. Use made-up examples, never real names.</li>
   </ol>
-  <pre id="skill">Loading…</pre>
+  <pre id="skill">{{SKILL}}</pre>
   <p><a href="/">Everything from the workshop</a></p>
 </div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -45,12 +45,9 @@
 {
   const pre = document.getElementById('skill');
   const toast = document.getElementById('toast');
-  let text = '';
-  fetch('/skills/interview-me.md').then(r => r.ok ? r.text() : Promise.reject()).then(t => { text = t; pre.textContent = t; })
-    .catch(() => { pre.textContent = 'Could not load the skill. Refresh the page to try again.'; });
+  const text = pre.textContent;
   const show = m => { toast.textContent = m; toast.classList.add('on'); setTimeout(() => toast.classList.remove('on'), 1800); };
   document.getElementById('copy').addEventListener('click', async () => {
-    if (!text) return show('Still loading. Try again in a second.');
     try { await navigator.clipboard.writeText(text); show('Copied. Paste it into a new chat.'); }
     catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); show('Selected. Press copy.'); }
   });
