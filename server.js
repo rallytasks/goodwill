@@ -9,6 +9,7 @@ const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.md': 'text/markdown; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
   '.pdf': 'application/pdf',
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
@@ -32,7 +33,10 @@ const REDIRECTS = {
 };
 const ALLOWED = new Set(['index.html', 'skill.html', 'one-pager.html', 'Goodwill-Operating-System-one-pager.pdf',
   'skills/interview-me.md', 'skills/starter-instructions.md', 'skills/red-team.md',
-  'claude-instructions.txt']);
+  'claude-instructions.txt', 'vendor/elevenlabs-client.js']);
+// One interview page per person: goodwill.thriftly.com/<slug>. Agent IDs live in people.json.
+const PEOPLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'people.json'), 'utf8'));
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
 
 function send(res, status, headers, body) {
   res.writeHead(status, {
@@ -50,6 +54,16 @@ http.createServer((req, res) => {
   const p = decodeURIComponent(url.pathname);
   if (p === '/health') return send(res, 200, { 'Content-Type': 'text/plain' }, 'ok');
   if (REDIRECTS[p]) return send(res, 302, { Location: REDIRECTS[p] }, '');
+  const slug = p.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(PEOPLE, slug) && PEOPLE[slug].agent) {
+    const person = PEOPLE[slug];
+    return fs.readFile(path.join(ROOT, 'first-version.html'), 'utf8', (err, html) => {
+      if (err) return send(res, 500, { 'Content-Type': 'text/plain' }, 'Error');
+      const fill = { TITLE: esc(person.title), HEADLINE: esc(person.first ? `${person.first}, let's shape your first version.` : "Let's shape your first version."), AGENT_ID: esc(person.agent), SLUG: esc(slug) };
+      const out = html.replace(/{{(\w+)}}/g, (m, k) => (k in fill ? fill[k] : m));
+      send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }, out);
+    });
+  }
   const rel = ROUTES[p] || p.replace(/^\/+/, '');
   if (!ALLOWED.has(rel)) return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');
   const file = path.join(ROOT, rel);
