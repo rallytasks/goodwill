@@ -36,8 +36,13 @@
   .ai .who { color: #1A4790; }
   .me { background: #1A4790; color: #fff; margin-left: auto; }
   .me .who { color: #C9D6EE; }
-  .done { margin-top: 20px; }
+  .done { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
   .done[hidden] { display: none; }
+  .linkish { background: none; border: 0; padding: 8px 4px; font: inherit; color: #1A4790; text-decoration: underline; cursor: pointer; min-height: 44px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 600px) {
+    .controls.call { position: sticky; bottom: 0; z-index: 5; background: #fff; margin: 0 -20px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 8px rgba(18,40,76,.12); }
+  }
   .note { color: #55606F; font-size: 15px; margin: 24px 0 0; }
   a { color: #1A4790; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #12284C; color: #fff; padding: 12px 18px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
@@ -53,22 +58,21 @@
 <main><div class="wrap">
   <ol class="how">
     <li>Press Start and allow your microphone.</li>
-    <li>Talk it through. Use made-up examples, never real names.</li>
+    <li>Talk about real work. Just leave out people's names.</li>
     <li>Press End, then Copy for ChatGPT. Paste it into a new chat in ChatGPT or Copilot.</li>
   </ol>
-  <div class="controls">
+  <div class="controls" id="controls">
     <button class="btn btn-primary" id="start" type="button">Start talking</button>
     <button class="btn btn-stop" id="end" type="button" hidden>End</button>
-    <span class="status" id="status" role="status" aria-live="polite"><span class="dot"></span><span id="status-text">Ready when you are</span></span>
+    <span class="status" id="status"><span class="dot"></span><span id="status-text">Ready when you are</span></span>
   </div>
-  <section class="panel" id="log" aria-label="Transcript" aria-live="polite">
+  <p class="sr" id="announce" role="status" aria-live="polite"></p>
+  <section class="panel" id="log" aria-label="Transcript" aria-live="off">
     <p class="empty" id="empty">Your conversation shows up here as you talk.</p>
   </section>
   <div class="done" id="done" hidden>
-    <div class="controls">
-      <button class="btn btn-primary" id="copy" type="button">Copy for ChatGPT</button>
-      <button class="btn btn-line" id="download" type="button">Download transcript</button>
-    </div>
+    <button class="btn btn-primary" id="copy" type="button">Copy for ChatGPT</button>
+    <button class="linkish" id="download" type="button">Download as a file</button>
   </div>
   <p class="note">Questions? Email Andy at <a href="mailto:andy@thriftly.com">andy@thriftly.com</a>.</p>
 </div></main>
@@ -84,9 +88,10 @@ let lines = [];
 let convo = null;
 
 const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
-const setStatus = (text, cls) => { $('status-text').textContent = text; $('status').className = 'status' + (cls ? ' ' + cls : ''); };
+const announce = m => { $('announce').textContent = m; };
+const setStatus = (text, cls, say) => { $('status-text').textContent = text; $('status').className = 'status' + (cls ? ' ' + cls : ''); if (say) announce(text); };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) {} };
-function add(who, text) {
+function add(who, text, restoring) {
   lines.push({ who, text });
   $('empty').hidden = true;
   const p = document.createElement('p');
@@ -94,10 +99,27 @@ function add(who, text) {
   const w = document.createElement('span'); w.className = 'who'; w.textContent = who === 'ai' ? "ANDY'S AI" : 'YOU';
   p.append(w, document.createTextNode(text));
   log.append(p);
-  p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-  save();
+  if (!restoring) { p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); save(); }
 }
-try { (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(l => add(l.who, l.text)); if (lines.length) done.hidden = false; } catch (e) {}
+const copyBtn = $('copy');
+function showDone(focus) {
+  done.hidden = false;
+  startBtn.hidden = false; startBtn.disabled = false; endBtn.hidden = true;
+  startBtn.textContent = 'Talk again'; startBtn.className = 'btn btn-line';
+  copyBtn.className = 'btn btn-primary';
+  $('controls').classList.remove('call');
+  setStatus('Done. Copy it for ChatGPT below.', '', true);
+  if (focus) copyBtn.focus();
+}
+function showDropped() {
+  done.hidden = !lines.length;
+  startBtn.hidden = false; startBtn.disabled = false; endBtn.hidden = true;
+  startBtn.textContent = 'Keep talking'; startBtn.className = 'btn btn-primary';
+  copyBtn.className = 'btn btn-line';
+  $('controls').classList.remove('call');
+  setStatus('The call dropped. Your words are saved. Press Keep talking.', 'err', true);
+}
+try { (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(l => add(l.who, l.text, true)); if (lines.length) showDone(false); } catch (e) {}
 
 const transcript = () => lines.map(l => (l.who === 'ai' ? "Andy's AI: " : 'Me: ') + l.text).join('\n\n');
 const forChat = () => `I just talked with Andy Downard's AI about a first version of a tool for my work at Goodwill. The transcript is below.
@@ -111,43 +133,55 @@ Transcript:
 
 ${transcript()}`;
 
+let endedByUser = false;
 startBtn.addEventListener('click', async () => {
   startBtn.disabled = true;
-  setStatus('Connecting…');
+  endedByUser = false;
+  setStatus('Connecting…', '', true);
   try {
-    await navigator.mediaDevices.getUserMedia({ audio: true });
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+    s.getTracks().forEach(t => t.stop());
   } catch (e) {
-    setStatus('Allow your microphone to talk. Look for the mic icon in the address bar.', 'err');
+    setStatus('Allow your microphone to talk. Look for the mic icon in the address bar.', 'err', true);
     startBtn.disabled = false;
     return;
   }
+  const resuming = lines.length > 0;
   try {
     convo = await Conversation.startSession({
       agentId: AGENT_ID,
       connectionType: 'websocket',
-      onConnect: () => { setStatus('Listening', 'live'); startBtn.hidden = true; endBtn.hidden = false; },
-      onModeChange: ({ mode }) => setStatus(mode === 'speaking' ? "Andy's AI is talking" : 'Listening', 'live'),
+      ...(resuming ? { overrides: { agent: { firstMessage: "Welcome back. Let's pick up where we left off." } } } : {}),
+      onConnect: () => {
+        startBtn.hidden = true; endBtn.hidden = false; done.hidden = true;
+        $('controls').classList.add('call');
+        setStatus('Your turn', 'live');
+        announce('Connected. Andy’s AI is listening.');
+      },
+      onModeChange: ({ mode }) => setStatus(mode === 'speaking' ? "Andy's AI is talking" : 'Your turn', 'live'),
       onMessage: ({ message, source }) => { if (message && message.trim()) add(source === 'ai' ? 'ai' : 'me', message.trim()); },
       onDisconnect: () => {
-        convo = null; endBtn.hidden = true; startBtn.hidden = false; startBtn.disabled = false;
-        startBtn.textContent = 'Talk again';
-        setStatus(lines.length ? 'Done. Copy it for ChatGPT below.' : 'Ready when you are');
-        if (lines.length) done.hidden = false;
+        convo = null;
+        if (endedByUser || !lines.length) {
+          if (lines.length) showDone(true);
+          else { startBtn.hidden = false; startBtn.disabled = false; endBtn.hidden = true; $('controls').classList.remove('call'); setStatus('Ready when you are', '', true); }
+        } else showDropped();
       },
-      onError: (m) => { setStatus('Something went wrong. Press Talk again, or email Andy.', 'err'); console.error(m); },
+      onError: (m) => { console.error(m); },
     });
+    if (resuming) convo.sendContextualUpdate('Here is our conversation so far. Pick up where it stopped.\n\n' + transcript());
   } catch (e) {
     console.error(e);
-    setStatus('Could not connect. Check your internet, then try again.', 'err');
+    setStatus('Could not connect. Check your internet, then try again.', 'err', true);
     startBtn.disabled = false;
   }
 });
-endBtn.addEventListener('click', async () => { if (convo) await convo.endSession(); });
+endBtn.addEventListener('click', async () => { endedByUser = true; if (convo) await convo.endSession(); });
 
 $('copy').addEventListener('click', async () => {
   const text = forChat();
   try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into a new chat in ChatGPT or Copilot.'); }
-  catch (e) { downloadText(text); toast('Copy was blocked, so it downloaded instead.'); }
+  catch (e) { downloadText(text); toast('Copy was blocked, so it downloaded as a file instead.'); }
 });
 function downloadText(text) {
   const a = document.createElement('a');
