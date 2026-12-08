@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Two questions · AI enablement for Goodwill</title>
+<style>
+  :root { --ink: #12284C; --soft: #55606F; --brand: #1A4790; --line: #D5DDEA; --bg: #F3F6FB; --tint: #EAF0F9; --danger: #8B1E28; --focus: #C26A00; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: Inter, 'Segoe UI', -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; font-size: 17px; }
+  .wrap { max-width: 640px; margin: 0 auto; padding: 36px 20px 56px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  .whois { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .face { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #C9D6EE; }
+  .whois b { display: block; font-size: 18px; line-height: 1.25; }
+  .whois span { color: var(--soft); font-weight: 600; font-size: 16px; }
+  h1 { font-size: clamp(22px, 5.6vw, 28px); line-height: 1.2; letter-spacing: -.01em; margin: 0 0 20px; text-wrap: balance; }
+  h1:focus { outline: none; }
+  .scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; }
+  .scale button { min-height: 52px; padding: 0; border: 2px solid var(--brand); border-radius: 10px; background: #fff; color: var(--brand); font: inherit; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; cursor: pointer; }
+  .scale button:hover { background: var(--tint); }
+  .scale button[aria-pressed="true"] { background: var(--brand); color: #fff; }
+  button:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .hint { display: block; margin: 12px 0 0; font-size: 15px; color: var(--soft); }
+  .hint.err { color: var(--danger); font-weight: 600; }
+  textarea { display: block; width: 100%; min-height: 132px; padding: 12px 14px; border: 2px solid #76839A; border-radius: 10px; font: inherit; color: inherit; background: #fff; resize: vertical; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 10px; border: 2px solid transparent; background: var(--brand); color: #fff; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
+  .btn:hover { background: #12366F; }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .linkish { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; background: none; border: 0; font: inherit; color: var(--brand); text-decoration: underline; cursor: pointer; }
+  .thanks p { margin: 0; }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 24px; }
+    .card { padding: 20px 16px; }
+    .scale { grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card" aria-label="Two questions from Andy Downard">
+    <div class="whois">
+      <img class="face" src="/andy.jpg" alt="Andy Downard" width="56" height="56">
+      <div><b>Andy Downard</b><span id="count">Question 1 of 2</span></div>
+    </div>
+
+    <div id="step1">
+      <h1 id="q1" tabindex="-1">Based on your experience with AI enablement, how likely are you to recommend it to a friend?</h1>
+      <div class="scale" id="scale" role="group" aria-labelledby="q1"></div>
+      <span class="hint">0 is not likely. 10 is extremely likely.</span>
+    </div>
+
+    <form id="step2" hidden novalidate>
+      <h1 id="q2" tabindex="-1">Tell me why you chose <span id="n"></span>.</h1>
+      <textarea id="why" aria-labelledby="q2" maxlength="1000" rows="5"></textarea>
+      <span class="hint err" id="err" role="alert" hidden>That didn't send. Check your connection and press Send again.</span>
+      <div class="acts">
+        <button class="btn" id="send" type="submit">Send</button>
+        <button class="linkish" id="back" type="button">Change my number</button>
+      </div>
+    </form>
+
+    <div id="step3" class="thanks" hidden>
+      <h1 id="q3" tabindex="-1">Thank you.</h1>
+      <p>Your answers went to Andy.</p>
+      <button class="linkish" id="again" type="button">Change my answers</button>
+    </div>
+
+    <span class="hint" id="anon">Your answers are anonymous.</span>
+  </section>
+</main>
+<script>
+(() => {
+  const KEY = 'gos-nps';
+  const $ = id => document.getElementById(id);
+  const newId = () => crypto.randomUUID ? crypto.randomUUID()
+    : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
+  let st = {};
+  try { st = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) {}   // kept only until the tab closes, so a shared computer never shows one person's answer to the next
+  const id = /^[0-9a-f-]{36}$/.test(st.id || '') ? st.id : newId();
+  let score = Number.isInteger(st.score) ? st.score : null, why = st.why || '', sent = !!st.sent;
+  let unsaved = false;   // a number that came from the email link waits for a tap, a key or a mouse move, so a mail scanner that opens the link never counts
+  const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ id, score, why, sent })); } catch (e) {} };
+  const post = async () => {
+    const r = await fetch('/nps', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, score, why }) });
+    if (!r.ok) throw new Error('save ' + r.status);
+    unsaved = false;
+  };
+
+  for (let n = 0; n <= 10; n++) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', n + ' out of 10');
+    b.addEventListener('click', () => pick(n, false));
+    $('scale').append(b);
+  }
+  function show(step, focus) {
+    $('step1').hidden = step !== 1; $('step2').hidden = step !== 2; $('step3').hidden = step !== 3;
+    $('count').textContent = step === 1 ? 'Question 1 of 2' : step === 2 ? 'Question 2 of 2' : 'Done';
+    $('anon').hidden = step === 3;
+    [...$('scale').children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === score)));
+    if (step === 2) { $('n').textContent = score; $('why').value = why; $('err').hidden = true; }
+    if (focus) $('q' + step).focus();
+  }
+  function pick(n, fromLink) {
+    score = n; keep();
+    if (fromLink) unsaved = true; else post().catch(() => { unsaved = true; });   // a real tap counts right away
+    show(2, !fromLink);
+  }
+  const confirmScore = () => { if (unsaved && score !== null) post().catch(() => {}); };
+  ['pointerdown', 'keydown', 'touchstart', 'mousemove'].forEach(ev => addEventListener(ev, confirmScore, { passive: true }));
+
+  $('why').addEventListener('input', () => { why = $('why').value; keep(); });
+  $('step2').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    why = $('why').value.trim(); $('send').disabled = true; $('err').hidden = true;
+    try { await post(); sent = true; keep(); show(3, true); }
+    catch (err) { $('err').hidden = false; }
+    finally { $('send').disabled = false; }
+  });
+  $('back').addEventListener('click', () => show(1, true));
+  $('again').addEventListener('click', () => show(1, true));
+
+  const s = new URLSearchParams(location.search).get('s');
+  if (s !== null && /^(10|[0-9])$/.test(s)) pick(+s, true);   // a number tapped in the email
+  else if (sent) show(3, false);
+  else if (score !== null) show(2, false);
+  else show(1, false);
+})();
+</script>
+</body>
+</html>
