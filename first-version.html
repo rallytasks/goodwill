@@ -53,13 +53,13 @@
 <header><div class="wrap">
   <p class="kicker">GOODWILL OPERATING SYSTEM</p>
   <h1>{{HEADLINE}}</h1>
-  <p class="lede">Talk it through with Andy's AI for about 15 minutes. You'll leave with a transcript that ChatGPT or Copilot turns into your plan.</p>
+  <p class="lede">Talk it through with Andy's AI for about 15 minutes. You'll leave with a transcript that Copilot or ChatGPT turns into your plan.</p>
 </div></header>
 <main><div class="wrap">
   <ol class="how">
     <li>Press Start and allow your microphone.</li>
-    <li>Talk about real work. Just leave out people's names.</li>
-    <li>Press End, then Copy for ChatGPT. Paste it into a new chat in ChatGPT or Copilot.</li>
+    <li>Talk about real work. Leave out names and private details about donors, clients or staff.</li>
+    <li>Press End, then Copy for Copilot. Paste it into a new Copilot chat with your work account. ChatGPT works too.</li>
   </ol>
   <div class="controls" id="controls">
     <button class="btn btn-primary" id="start" type="button">Start talking</button>
@@ -71,10 +71,10 @@
     <p class="empty" id="empty">Your conversation shows up here as you talk.</p>
   </section>
   <div class="done" id="done" hidden>
-    <button class="btn btn-primary" id="copy" type="button">Copy for ChatGPT</button>
+    <button class="btn btn-primary" id="copy" type="button">Copy for Copilot</button>
     <button class="linkish" id="download" type="button">Download as a file</button>
   </div>
-  <p class="note">Questions? Email Andy at <a href="mailto:andy@thriftly.com">andy@thriftly.com</a>.</p>
+  <p class="note">Questions? Email Andy at <a href="mailto:andy@thriftly.com">andy@thriftly.com</a>. This runs on ElevenLabs. Andy may read transcripts to improve it, and they're deleted after 30 days.</p>
 </div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
@@ -86,11 +86,18 @@ const $ = id => document.getElementById(id);
 const log = $('log'), startBtn = $('start'), endBtn = $('end'), done = $('done');
 let lines = [];
 let convo = null;
+let dropped = false;
 
 const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
 const announce = m => { $('announce').textContent = m; };
 const setStatus = (text, cls, say) => { $('status-text').textContent = text; $('status').className = 'status' + (cls ? ' ' + cls : ''); if (say) announce(text); };
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) {} };
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) {} };
+function clearAll() {
+  lines = []; dropped = false;
+  log.querySelectorAll('.msg').forEach(m => m.remove());
+  $('empty').hidden = false;
+  try { sessionStorage.removeItem(KEY); } catch (e) {}
+}
 function add(who, text, restoring) {
   lines.push({ who, text });
   $('empty').hidden = true;
@@ -105,13 +112,15 @@ const copyBtn = $('copy');
 function showDone(focus) {
   done.hidden = false;
   startBtn.hidden = false; startBtn.disabled = false; endBtn.hidden = true;
-  startBtn.textContent = 'Talk again'; startBtn.className = 'btn btn-line';
+  dropped = false;
+  startBtn.textContent = 'Start over'; startBtn.className = 'btn btn-line';
   copyBtn.className = 'btn btn-primary';
   $('controls').classList.remove('call');
-  setStatus('Done. Copy it for ChatGPT below.', '', true);
+  setStatus('Done. Copy it for Copilot below.', '', true);
   if (focus) copyBtn.focus();
 }
 function showDropped() {
+  dropped = true;
   done.hidden = !lines.length;
   startBtn.hidden = false; startBtn.disabled = false; endBtn.hidden = true;
   startBtn.textContent = 'Keep talking'; startBtn.className = 'btn btn-primary';
@@ -119,15 +128,14 @@ function showDropped() {
   $('controls').classList.remove('call');
   setStatus('The call dropped. Your words are saved. Press Keep talking.', 'err', true);
 }
-try { (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(l => add(l.who, l.text, true)); if (lines.length) showDone(false); } catch (e) {}
+try { (JSON.parse(sessionStorage.getItem(KEY) || '[]') || []).forEach(l => add(l.who, l.text, true)); if (lines.length) showDone(false); } catch (e) {}
 
 const transcript = () => lines.map(l => (l.who === 'ai' ? "Andy's AI: " : 'Me: ') + l.text).join('\n\n');
-const forChat = () => `I just talked with Andy Downard's AI about a first version of a tool for my work at Goodwill. The transcript is below.
+const forChat = () => `I just talked with Andy Downard's AI about a first version of a tool for my work at Goodwill. The transcript is below. The read-back near the end is the first version I chose.
 
-Please do 3 things:
-1. Write a one-page plan for the first version: the problem, who uses it, what it does step by step, the information it uses, what a person approves, and the one number that shows it works.
-2. Keep it dead simple. Use what I already have, like Excel, Outlook and Copilot. No programmer needed.
-3. Then help me build it, one step at a time. Do as much of the work for me as you can. Ask me only what you truly need.
+1. Write a one-page plan for that first version only: the problem, who uses it, what it does step by step, the information it uses, what a person approves, and the one number that shows it works. Add nothing else.
+2. Use only Excel, Outlook and Copilot. If a step needs a license, IT or Power Automate, say so and give me a way to do it by hand.
+3. Then help me build it. First ask which Copilot I have and ask me to paste in what I use today. Give me one step at a time, do as much of the work as you can, and wait for me after each step.
 
 Transcript:
 
@@ -142,16 +150,19 @@ startBtn.addEventListener('click', async () => {
     const s = await navigator.mediaDevices.getUserMedia({ audio: true });
     s.getTracks().forEach(t => t.stop());
   } catch (e) {
-    setStatus('Allow your microphone to talk. Look for the mic icon in the address bar.', 'err', true);
+    setStatus('Your microphone is blocked. Allow it in the address bar, or open this link on your phone.', 'err', true);
     startBtn.disabled = false;
     return;
   }
-  const resuming = lines.length > 0;
+  const resuming = dropped && lines.length > 0;
+  if (!resuming) clearAll();
+  const lastAi = [...lines].reverse().find(l => l.who === 'ai');
+  const welcome = lastAi ? "Welcome back. I'd just asked: " + lastAi.text : "Welcome back. Let's pick up where we left off.";
   try {
     convo = await Conversation.startSession({
       agentId: AGENT_ID,
       connectionType: 'websocket',
-      ...(resuming ? { overrides: { agent: { firstMessage: "Welcome back. Let's pick up where we left off." } } } : {}),
+      ...(resuming ? { overrides: { agent: { firstMessage: welcome } } } : {}),
       onConnect: () => {
         startBtn.hidden = true; endBtn.hidden = false; done.hidden = true;
         $('controls').classList.add('call');
@@ -172,7 +183,7 @@ startBtn.addEventListener('click', async () => {
     if (resuming) convo.sendContextualUpdate('Here is our conversation so far. Pick up where it stopped.\n\n' + transcript());
   } catch (e) {
     console.error(e);
-    setStatus('Could not connect. Check your internet, then try again.', 'err', true);
+    setStatus('Could not connect. Try again, or open this link on your phone.', 'err', true);
     startBtn.disabled = false;
   }
 });
@@ -180,7 +191,7 @@ endBtn.addEventListener('click', async () => { endedByUser = true; if (convo) aw
 
 $('copy').addEventListener('click', async () => {
   const text = forChat();
-  try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into a new chat in ChatGPT or Copilot.'); }
+  try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into a new Copilot chat.'); }
   catch (e) { downloadText(text); toast('Copy was blocked, so it downloaded as a file instead.'); }
 });
 function downloadText(text) {
