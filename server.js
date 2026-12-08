@@ -12,6 +12,7 @@ const TYPES = {
   '.js': 'text/javascript; charset=utf-8',
   '.pdf': 'application/pdf',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
 };
@@ -30,11 +31,14 @@ const REDIRECTS = {
   '/march/': 'https://wireframes.thriftly.com/deck/',
   '/deck': 'https://wireframes.thriftly.com/deck/',
   '/deck/': 'https://wireframes.thriftly.com/deck/',
+  '/interview': '/new',
+  '/interview/': '/new',
 };
 const ALLOWED = new Set(['index.html', 'skill.html', 'one-pager.html', 'Goodwill-Operating-System-one-pager.pdf',
   'skills/interview-me.md', 'skills/starter-instructions.md', 'skills/red-team.md',
-  'claude-instructions.txt', 'vendor/elevenlabs-client.js']);
+  'claude-instructions.txt', 'vendor/elevenlabs-client.js', 'vendor/xlsx.full.min.js', 'andy.jpg']);
 // One interview page per person: goodwill.thriftly.com/<slug>. Agent IDs live in people.json.
+// /new is the same page for anyone: it asks for a last name and an optional one-pager.
 const PEOPLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'people.json'), 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
 
@@ -43,6 +47,8 @@ function send(res, status, headers, body) {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
     'Strict-Transport-Security': 'max-age=31536000',
+    'Referrer-Policy': 'no-referrer',
+    'Permissions-Policy': 'microphone=(self)',
     ...headers,
   });
   res.end(body);
@@ -51,7 +57,8 @@ function send(res, status, headers, body) {
 http.createServer((req, res) => {
   let url;
   try { url = new URL(req.url, 'http://localhost'); } catch (e) { return send(res, 400, {}, 'Bad request'); }
-  const p = decodeURIComponent(url.pathname);
+  let p;
+  try { p = decodeURIComponent(url.pathname); } catch (e) { return send(res, 400, { 'Content-Type': 'text/plain' }, 'Bad request'); }
   if (p === '/health') return send(res, 200, { 'Content-Type': 'text/plain' }, 'ok');
   if (REDIRECTS[p]) return send(res, 302, { Location: REDIRECTS[p] }, '');
   const slug = p.replace(/^\/+|\/+$/g, '').toLowerCase();
@@ -59,13 +66,23 @@ http.createServer((req, res) => {
     const person = PEOPLE[slug];
     return fs.readFile(path.join(ROOT, 'first-version.html'), 'utf8', (err, html) => {
       if (err) return send(res, 500, { 'Content-Type': 'text/plain' }, 'Error');
-      const fill = { TITLE: esc(person.title), HEADLINE: esc(person.first ? `${person.first}, let's shape your first version.` : "Let's shape your first version."), AGENT_ID: esc(person.agent), SLUG: esc(slug) };
+      const fill = {
+        TITLE: esc(person.title),
+        KICKER: esc(`AI ENABLEMENT FOR ${person.open ? 'GOODWILL' : person.title.toUpperCase()}`),
+        OPEN: person.open ? '1' : '',
+        AGENT_ID: esc(person.agent),
+        SLUG: esc(slug),
+      };
       const out = html.replace(/{{(\w+)}}/g, (m, k) => (k in fill ? fill[k] : m));
       send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }, out);
     });
   }
   const rel = ROUTES[p] || p.replace(/^\/+/, '');
-  if (!ALLOWED.has(rel)) return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');
+  if (!ALLOWED.has(rel)) {
+    // A last name with no page of its own goes to the page anyone can use.
+    if (/^[a-z][a-z'-]{1,39}$/.test(slug)) return send(res, 302, { Location: '/new' }, '');
+    return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');
+  }
   const file = path.join(ROOT, rel);
   fs.readFile(file, (err, data) => {
     if (err) return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');

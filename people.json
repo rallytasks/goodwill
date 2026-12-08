@@ -14,14 +14,10 @@
   "title": "Courtney Herr",
   "agent": "agent_7401m9azxj5kfhhv1md9ce4w23dq"
  },
- "interview": {
-  "first": "",
-  "title": "Your first version",
-  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s"
- },
  "new": {
   "first": "",
   "title": "Your first build",
-  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s"
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true
  }
 }

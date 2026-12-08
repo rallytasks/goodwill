@@ -7,93 +7,179 @@
 <title>{{TITLE}} · Goodwill Operating System</title>
 <style>
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; font-family: Inter, 'Segoe UI', -apple-system, Arial, sans-serif; color: #12284C; background: #EBF0F9; line-height: 1.5; font-size: 17px; }
-  header { background: #1A4790; color: #fff; border-bottom: 5px solid #E89831; padding: 28px 20px 32px; }
+  header { background: #1A4790; color: #fff; border-bottom: 5px solid #E89831; padding: 28px 20px 30px; }
   .wrap { max-width: 720px; margin: 0 auto; }
-  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #C9D6EE; margin: 0 0 10px; }
-  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.1; margin: 0 0 12px; }
-  .lede { color: #DCE5F5; margin: 0; max-width: 560px; }
+  .head { display: flex; align-items: center; gap: 20px; }
+  .face { flex: none; border-radius: 50%; object-fit: cover; background: #C9D6EE; }
+  .head .face { width: 96px; height: 96px; border: 3px solid #fff; }
+  .kicker { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: #C9D6EE; margin: 0 0 8px; }
+  h1 { font-size: clamp(25px, 6vw, 38px); line-height: 1.1; margin: 0 0 8px; text-wrap: balance; }
+  .nb { white-space: nowrap; }
+  .lede { color: #DCE5F5; margin: 0; text-wrap: balance; }
   main { padding: 24px 20px 48px; }
-  ol.how { padding-left: 22px; margin: 0 0 24px; }
-  ol.how li { margin-bottom: 6px; }
+  .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  ol.how { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 36px; }
+  ol.how li { position: relative; color: #55606F; font-size: 15px; line-height: 1.35; }
+  ol.how .ic { display: block; width: 28px; height: 28px; margin-bottom: 6px; color: #1A4790; }
+  ol.how b { display: block; font-size: 17px; color: #12284C; }
+  ol.how li + li::before { content: "\2192"; position: absolute; left: -27px; top: 0; font-size: 20px; line-height: 28px; color: #2E6FD6; }
+  .safe { display: flex; align-items: center; gap: 8px; margin: 0 0 24px; color: #55606F; font-size: 15px; }
+  .safe .ic { width: 18px; height: 18px; }
+  .who { display: grid; gap: 16px; margin: 0 0 24px; max-width: 420px; }
+  .who label, .who .lab { display: block; font-weight: 700; margin-bottom: 6px; }
+  .who .opt { font-weight: 400; color: #55606F; }
+  .who input[type=text] { width: 100%; min-height: 52px; padding: 0 14px; border: 2px solid #8A97AB; border-radius: 8px; font: inherit; color: inherit; background: #fff; }
+  .who input[type=text]:focus-visible { outline: 3px solid #E89831; outline-offset: 2px; border-color: #1A4790; }
+  .who input.bad { border-color: #8B1E28; }
+  .who .hint { display: block; margin-top: 6px; font-size: 15px; color: #55606F; overflow-wrap: anywhere; }
+  .who .hint.err { color: #8B1E28; font-weight: 600; }
+  .who .hint:empty { display: none; }
   .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 8px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; border: 2px solid transparent; }
+  /* In a call, and after a drop, the buttons stay at the top of the screen while the talk scrolls under them. */
+  .controls.call { position: sticky; top: 0; z-index: 5; background: #EBF0F9; padding: 12px 0; margin: -12px 0 8px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 8px; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; border: 2px solid transparent; text-decoration: none; }
   .btn:focus-visible { outline: 3px solid #E89831; outline-offset: 2px; }
+  .btn:disabled { opacity: .55; cursor: default; }
   .btn-primary { background: #1A4790; color: #fff; }
   .btn-primary:hover { background: #12366F; }
   .btn-line { background: #fff; color: #1A4790; border-color: #1A4790; }
   .btn-stop { background: #fff; color: #8B1E28; border-color: #8B1E28; }
-  .btn[hidden] { display: none; }
-  .status { font-weight: 600; color: #55606F; }
-  .status .dot { display: inline-block; width: 10px; height: 10px; border-radius: 5px; background: #B8C4D6; margin-right: 8px; vertical-align: 1px; }
-  .status.live .dot { background: #186A3B; }
+  .status { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: #55606F; }
+  .status .dot { width: 10px; height: 10px; border-radius: 5px; background: #B8C4D6; flex: none; }
+  .status .face { display: none; width: 40px; height: 40px; }
+  .status.live .dot { display: none; }
+  .status.live .face { display: block; margin-left: 8px; box-shadow: 0 0 0 3px #fff, 0 0 0 5px #B8C4D6; }
+  .status.live.talking .face { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #186A3B; animation: talk 1.2s ease-in-out infinite; }
+  @keyframes talk { 50% { box-shadow: 0 0 0 3px #fff, 0 0 0 9px rgba(24,106,59,.35); } }
+  @media (prefers-reduced-motion: reduce) { .status.live.talking .face { animation: none; } }
   .status.err { color: #8B1E28; }
-  .panel { background: #fff; border-radius: 12px; padding: 20px; min-height: 160px; box-shadow: 0 1px 2px rgba(18,40,76,.08); }
+  .panel { background: #fff; border-radius: 12px; padding: 20px; min-height: 140px; box-shadow: 0 1px 2px rgba(18,40,76,.08); }
   .empty { color: #6B7A8D; margin: 0; }
-  .msg { margin: 0 0 14px; max-width: 90%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; }
-  .msg .who { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; margin-bottom: 2px; }
+  .msg { margin: 0 0 14px; max-width: 90%; padding: 10px 14px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .msg .who-tag { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; margin-bottom: 2px; }
   .ai { background: #EBF0F9; }
-  .ai .who { color: #1A4790; }
+  .ai .who-tag { color: #1A4790; }
   .me { background: #1A4790; color: #fff; margin-left: auto; }
-  .me .who { color: #C9D6EE; }
-  .done { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-  .done[hidden] { display: none; }
-  .linkish { background: none; border: 0; padding: 8px 4px; font: inherit; color: #1A4790; text-decoration: underline; cursor: pointer; min-height: 44px; }
+  .me .who-tag { color: #C9D6EE; }
+  .done { margin: 0 0 20px; }
+  .done .row { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+  .done .next { margin: 12px 0 0; }
+  .linkish { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 8px 4px; font: inherit; color: #1A4790; text-decoration: underline; cursor: pointer; min-height: 44px; }
+  .linkish .ic { width: 18px; height: 18px; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: #1A4790; text-decoration: underline; min-height: 44px; display: flex; align-items: center; width: fit-content; }
+  summary:focus-visible, .linkish:focus-visible { outline: 3px solid #E89831; outline-offset: 2px; }
+  pre { margin: 4px 0 0; padding: 16px; background: #fff; border-radius: 12px; font: inherit; font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 1px 2px rgba(18,40,76,.08); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  @media (max-width: 600px) {
-    .controls.call { position: sticky; bottom: 0; z-index: 5; background: #fff; margin: 0 -20px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 8px rgba(18,40,76,.12); }
-  }
   .note { color: #55606F; font-size: 15px; margin: 24px 0 0; }
   a { color: #1A4790; }
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #12284C; color: #fff; padding: 12px 18px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); background: #12284C; color: #fff; padding: 12px 18px; border-radius: 8px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9; }
   .toast.on { opacity: 1; }
+  @media (max-width: 600px) {
+    .head { gap: 14px; align-items: flex-start; }
+    .head .face { width: 64px; height: 64px; }
+    ol.how { gap: 12px 26px; }
+    ol.how li + li::before { left: -21px; font-size: 17px; }
+    .controls.call { background: #fff; margin: -12px -20px 12px; padding: 12px 20px; box-shadow: 0 2px 8px rgba(18,40,76,.12); }
+    .controls.call .btn { padding: 0 14px; }
+  }
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <p class="kicker">GOODWILL OPERATING SYSTEM</p>
-  <h1>{{HEADLINE}}</h1>
-  <p class="lede">Talk it through with Andy's AI for about 15 minutes. You'll leave with a transcript that Copilot or ChatGPT turns into your plan.</p>
+<!-- Icons: Lucide, ISC License. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-private" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></symbol>
+  <symbol id="i-end" viewBox="0 0 24 24"><path d="M10.1 13.9a14 14 0 0 0 3.732 2.668 1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 18 18 0 0 1-12.728-5.272"/><path d="M22 2 2 22"/><path d="M4.76 13.582A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 .244.473"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+</svg>
+<header><div class="wrap head">
+  <img class="face" src="/andy.jpg" alt="Andy Downard" width="96" height="96">
+  <div>
+    <p class="kicker">{{KICKER}}</p>
+    <h1>Plan the first version of your <span class="nb">AI-built</span> solution.</h1>
+    <p class="lede">Built to make your work more efficient. Talk with Andy Downard's AI for 15 minutes.</p>
+  </div>
 </div></header>
 <main><div class="wrap">
   <ol class="how">
-    <li>Press Start and allow your microphone.</li>
-    <li>Talk about real work. Leave out names and private details about donors, clients or staff.</li>
-    <li>Press End, then Copy for Copilot. Paste it into a new Copilot chat with your work account. ChatGPT works too.</li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><b>Talk</b>about real work</li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg><b>Show</b>a file or photo</li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><b>Copy</b>the brief to your AI</li>
   </ol>
+  <p class="safe"><svg class="ic" aria-hidden="true"><use href="#i-private"/></svg>Leave out names and private details.</p>
+  <form class="who" id="who" hidden novalidate>
+    <div>
+      <label for="last">Last name</label>
+      <input type="text" id="last" name="family-name" autocomplete="family-name" autocapitalize="words" spellcheck="false" maxlength="40" aria-describedby="last-why last-hint">
+      <span class="hint" id="last-why">So Andy can find your talk.</span>
+      <span class="hint err" id="last-hint" hidden>Enter your last name to start.</span>
+    </div>
+    <div>
+      <span class="lab" id="op-lab">One-pager <span class="opt">(optional)</span></span>
+      <button class="btn btn-line" id="op-pick" type="button" aria-describedby="op-lab op-name"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span id="op-pick-text">Add your one-pager</span></button>
+      <span class="hint" id="op-name" role="status">One page you wrote about a problem at work.</span>
+    </div>
+  </form>
   <div class="controls" id="controls">
-    <button class="btn btn-primary" id="start" type="button">Start talking</button>
-    <button class="btn btn-stop" id="end" type="button" hidden>End</button>
-    <span class="status" id="status"><span class="dot"></span><span id="status-text">Ready when you are</span></span>
+    <button class="btn btn-primary" id="start" type="button"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg><span id="start-text">Start</span></button>
+    <button class="btn btn-line" id="attach" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>Add a file or photo</button>
+    <button class="btn btn-stop" id="end" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-end"/></svg>End</button>
+    <span class="status" id="status"><span class="dot"></span><img class="face" src="/andy.jpg" alt="" width="40" height="40"><span id="status-text">Ready when you are</span></span>
   </div>
+  <input type="file" id="file" hidden multiple accept="image/*,.pdf,.txt,.md,.csv,.xlsx,.xlsm,.xls,.docx,.pptx">
+  <input type="file" id="op-file" hidden accept="image/*,.pdf,.txt,.md,.docx,.pptx">
   <p class="sr" id="announce" role="status" aria-live="polite"></p>
-  <section class="panel" id="log" aria-label="Transcript" aria-live="off">
-    <p class="empty" id="empty">Your conversation shows up here as you talk.</p>
-  </section>
   <div class="done" id="done" hidden>
-    <button class="btn btn-primary" id="copy" type="button">Copy for Copilot</button>
-    <button class="linkish" id="download" type="button">Download as a file</button>
+    <div class="row">
+      <button class="btn btn-primary" id="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span id="copy-text">Copy for Copilot</span></button>
+      <a class="btn btn-primary" id="open" href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg><span id="open-text">Open Copilot</span></a>
+      <button class="linkish" id="share" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
+      <button class="linkish" id="download" type="button"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Download</button>
+      <button class="linkish" id="over" type="button">Start over</button>
+    </div>
+    <p class="next" id="next" hidden>Copied. Paste it into a new chat in your Goodwill work account. Your AI takes it from there, one step at a time.<span id="next-phone" hidden> Building at a computer? Tap Share and email it to yourself.</span></p>
+    <details id="peek"><summary>See what gets copied</summary><pre id="peek-text"></pre></details>
   </div>
-  <p class="note">Questions? Email Andy at <a href="mailto:andy@thriftly.com">andy@thriftly.com</a>. This runs on ElevenLabs. Andy may read transcripts to improve it, and they're deleted after 30 days.</p>
+  <section class="panel" id="log" aria-label="Transcript" aria-live="off">
+    <p class="empty" id="empty">Your talk shows up here.</p>
+  </section>
+  <p class="note">Your words and files go to ElevenLabs, a voice AI service, and to the AI models it uses, mainly Claude. Andy may read them. Transcripts are deleted after 30 days. Files may be kept longer. Andy's AI speaks in a copy of his voice. Questions? <a href="mailto:andy@thriftly.com">andy@thriftly.com</a></p>
 </div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module">
 import { Conversation } from '/vendor/elevenlabs-client.js';
 const AGENT_ID = '{{AGENT_ID}}';
 const SLUG = '{{SLUG}}';
+const OPEN = '{{OPEN}}' === '1';   // the self-serve page: last name and an optional one-pager
 const KEY = 'gos-transcript-' + SLUG;
+const MAX_BYTES = 10 * 1024 * 1024, MAX_TEXT = 60000, MAX_FILES = 10;
 const $ = id => document.getElementById(id);
-const log = $('log'), startBtn = $('start'), endBtn = $('end'), done = $('done');
-let lines = [];
-let convo = null;
-let dropped = false;
+const log = $('log'), startBtn = $('start'), endBtn = $('end'), attachBtn = $('attach'), done = $('done'), copyBtn = $('copy'), openBtn = $('open');
+let lines = [];        // { who: 'ai' | 'me', text }
+let files = [];        // names of files the person showed Andy's AI
+let brief = '';        // written by Andy's AI when the person presses End
+let convo = null, dropped = false, mode = '', ending = false, sending = 0, briefDone = null, onePager = null, endedByUser = false;
+let back = false, hello = '';   // back: a dropped call is starting again, with the sound off. hello: the standard hello, left out if it comes again.
+const onPhone = matchMedia('(pointer: coarse)').matches;
+const cleanName = s => s.normalize('NFC').replace(/[^\p{L}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+const safeName = n => n.replace(/[\[\]\r\n]/g, '').slice(0, 80);
 
-const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
+let toastTimer;
+const toast = (m, ms) => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), ms || 2600); };
 const announce = m => { $('announce').textContent = m; };
-const setStatus = (text, cls, say) => { $('status-text').textContent = text; $('status').className = 'status' + (cls ? ' ' + cls : ''); if (say) announce(text); };
-const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(lines)); } catch (e) {} };
+const setStatus = (text, cls, say) => { $('status-text').textContent = text; $('status').className = 'status' + (cls ? ' ' + cls : '') + (cls === 'live' && mode === 'speaking' && !ending ? ' talking' : ''); if (say) announce(text); };
+const turnStatus = () => { if (convo && !ending && !sending) setStatus(mode === 'speaking' ? "Andy's AI is talking" : 'Your turn', 'live'); };
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ lines, files, brief })); } catch (e) {} };
 function clearAll() {
-  lines = []; dropped = false;
+  lines = []; files = []; brief = ''; dropped = false;
   log.querySelectorAll('.msg').forEach(m => m.remove());
   $('empty').hidden = false;
   try { sessionStorage.removeItem(KEY); } catch (e) {}
@@ -103,104 +189,323 @@ function add(who, text, restoring) {
   $('empty').hidden = true;
   const p = document.createElement('p');
   p.className = 'msg ' + (who === 'ai' ? 'ai' : 'me');
-  const w = document.createElement('span'); w.className = 'who'; w.textContent = who === 'ai' ? "ANDY'S AI" : 'YOU';
+  const w = document.createElement('span'); w.className = 'who-tag'; w.textContent = who === 'ai' ? "ANDY'S AI" : 'YOU';
   p.append(w, document.createTextNode(text));
   log.append(p);
   if (!restoring) { p.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); save(); }
 }
-const copyBtn = $('copy');
+
+// ---- What gets copied -------------------------------------------------------
+const AIS = [[/copilot/i, 'Copilot', 'https://copilot.cloud.microsoft/'], [/chat\s?gpt|openai/i, 'ChatGPT', 'https://chatgpt.com/'],
+  [/claude/i, 'Claude', 'https://claude.ai/new'], [/gemini/i, 'Gemini', 'https://gemini.google.com/app']];
+const theirAi = () => {
+  const said = (brief.match(/^My AI[^\n]*/mi) || [''])[0] || lines.filter(l => l.who === 'me').map(l => l.text).join(' ');
+  return AIS.find(a => a[0].test(said)) || AIS[0];
+};
+const transcript = () => lines.map(l => (l.who === 'ai' ? "Andy's AI: " : 'Me: ') + l.text).join('\n\n');
+const tail = (s, n) => { if (s.length <= n) return s; const i = s.indexOf('\n\n', s.length - n); return i < 0 ? s.slice(-n) : s.slice(i + 2); };
+const ends = (s, head, n) => (s.length <= head + n ? s : s.slice(0, s.lastIndexOf('\n\n', head) > 0 ? s.lastIndexOf('\n\n', head) : head) + '\n\n[The middle is cut.]\n\n' + tail(s, n));
+function forChat() {
+  const what = ((brief.match(/^What I['’]m building:\s*(.+)$/mi) || [])[1] || '').trim().replace(/\.$/, '');
+  const kind = /web app/i.test(what) ? 'app' : /\bagent\b/i.test(what) ? 'agent' : /\bskill\b/i.test(what) ? 'skill' : '';
+  const shown = files.length ? ` In the interview I showed: ${files.join(', ')}. Ask me to add those here too.` : '';
+  const skill = "A skill is plain instructions I save and reuse. Write them for me in full, then show me the simplest place to save them in this AI. If I can't save them here, I'll keep them in a file and paste them in each time.";
+  const agent = 'Build the version I run by hand first. Add the schedule and any link to my email or files only after that works. If this AI can make a page, make the report page fresh on each run.';
+  const app = 'Build it first with made-up data, as something I can open and try. Sign-in, real data and hosting come later, with IT.';
+  const how = [
+    'In your first reply, do only this. Say the goal back to me in two sentences. Ask me to decide anything my brief lists as not decided yet. Tell me which steps you can do for me today and which need IT, a license or a connector. Then wait.',
+    `Next, ask me for examples: the sheet, form, report or email I use today, with names and private details taken out, and one made-up case that looks like real work.${shown} If something is too long to paste, tell me how to split it.`,
+    "Then build it with me. Give me one step at a time and wait for me after each step. Do as much of the work as you can yourself. When I have to click or type, tell me where. Match my level. If I'm new to AI, use plain words and no code.",
+    ...(kind === 'skill' ? [skill] : kind === 'agent' ? [agent] : kind === 'app' ? [app] : [skill, agent]),
+    'Do any math in a spreadsheet formula I can check.',
+    'Use made-up data while we build. Never ask me for names or private details about donors, shoppers, clients or team members. Real data waits until my IT team says yes.',
+    'Stop when the first version works. Then have me test it on one made-up example.',
+  ].map((t, i) => `${i + 1}. ${t}`).join('\n');
+  const intro = "I just talked with Andy Downard's AI. We planned the first version of an AI-built solution to make my work at Goodwill more efficient.";
+  const goal = `Goal: help me build ${what || 'the first version described below'}, one step at a time, until it works.`;
+  if (brief) return `${intro} My brief from that talk is below.\n\n${goal}\n\nHow to help me:\n${how}\n\nMy brief:\n\n${brief}`;
+  return `${intro} Our talk is below. The read-back near the end is the first version I chose. If there is no read-back, ask me what I want to build first.\n\n${goal}\n\nHow to help me:\n${how}\n\nOur talk:\n\n${ends(transcript(), 1200, 4800)}`;
+}
+const forFile = () => forChat() + (brief ? '\n\n----------\nThe full talk, for reference:\n\n' + transcript() : '');
+
 function showDone(focus) {
   done.hidden = false;
-  startBtn.hidden = false; startBtn.disabled = false; endBtn.hidden = true;
-  dropped = false;
-  startBtn.textContent = 'Start over'; startBtn.className = 'btn btn-line';
-  copyBtn.className = 'btn btn-primary';
+  startBtn.hidden = true; startBtn.disabled = false; endBtn.hidden = true; endBtn.disabled = false; attachBtn.hidden = true;
+  dropped = false; $('over').hidden = false;
+  const ai = theirAi();
+  $('copy-text').textContent = 'Copy for ' + ai[1]; copyBtn.className = 'btn btn-primary';
+  $('open-text').textContent = 'Open ' + ai[1]; openBtn.href = ai[2]; openBtn.hidden = true; $('next').hidden = true;
+  $('peek-text').textContent = forChat();
   $('controls').classList.remove('call');
-  setStatus('Done. Copy it for Copilot below.', '', true);
+  setStatus('Done. Copy it below.', '', true);
   if (focus) copyBtn.focus();
 }
 function showDropped() {
   dropped = true;
   done.hidden = !lines.length;
-  startBtn.hidden = false; startBtn.disabled = false; endBtn.hidden = true;
-  startBtn.textContent = 'Keep talking'; startBtn.className = 'btn btn-primary';
-  copyBtn.className = 'btn btn-line';
-  $('controls').classList.remove('call');
+  startBtn.hidden = false; startBtn.disabled = false; endBtn.hidden = true; endBtn.disabled = false; attachBtn.hidden = true;
+  $('start-text').textContent = 'Keep talking'; startBtn.className = 'btn btn-primary'; $('over').hidden = true;
+  $('copy-text').textContent = 'Copy for ' + theirAi()[1]; copyBtn.className = 'btn btn-line'; openBtn.hidden = true; $('next').hidden = true;
+  $('peek-text').textContent = forChat();
+  $('controls').classList.add('call');   // stays on screen, so the person sees the call dropped
   setStatus('The call dropped. Your words are saved. Press Keep talking.', 'err', true);
 }
-try { (JSON.parse(sessionStorage.getItem(KEY) || '[]') || []).forEach(l => add(l.who, l.text, true)); if (lines.length) showDone(false); } catch (e) {}
+function showReady() {
+  startBtn.hidden = false; startBtn.disabled = false; endBtn.hidden = true; endBtn.disabled = false; attachBtn.hidden = true;
+  $('start-text').textContent = 'Start'; startBtn.className = 'btn btn-primary';
+  $('controls').classList.remove('call');
+  if (OPEN) $('who').hidden = false;
+  setStatus('Ready when you are', '', true);
+}
+try {
+  const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+  const old = Array.isArray(saved) ? { lines: saved } : (saved || {});
+  files = old.files || []; brief = old.brief || '';
+  (old.lines || []).forEach(l => add(l.who, l.text, true));
+  if (lines.length) showDone(false);
+} catch (e) {}
+if (OPEN && !lines.length) $('who').hidden = false;
 
-const transcript = () => lines.map(l => (l.who === 'ai' ? "Andy's AI: " : 'Me: ') + l.text).join('\n\n');
-const forChat = () => `I just talked with Andy Downard's AI about a first version of a tool for my work at Goodwill. The transcript is below. The read-back near the end is the first version I chose.
+// ---- Files: make each one a type Andy's AI can read ---------------------------
+class Nope extends Error { constructor(m) { super(m); this.userMessage = m; } }
+const ext = n => (/\.([a-z0-9]+)$/i.exec(n) || [, ''])[1].toLowerCase();
+const stem = n => n.replace(/\.[^.]+$/, '');
+const PRIVATE = /[\w.+-]+@[\w-]+\.\w+|\(?\d{3}\)?[-. ]?\d{3}[-. ]\d{4}/g;
+function asText(name, text) {
+  if ((text.match(PRIVATE) || []).length >= 3) throw new Nope('This file has emails or phone numbers. Take them out, then add it again.');
+  return new File([text.length > MAX_TEXT ? text.slice(0, MAX_TEXT) + '\n[The file was longer. It is cut here.]' : text], stem(name) + '.txt', { type: 'text/plain' });
+}
+async function shrinkImage(file) {
+  let bmp;
+  try { bmp = await createImageBitmap(file); } catch (e) { throw new Nope("That photo type doesn't open here. Take a screenshot of it and add that."); }
+  // Always redraw. That shrinks big photos and drops hidden details like where a photo was taken.
+  const k = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+  if (!blob) throw new Nope("That photo didn't open here. Take a screenshot of it and add that.");
+  return new File([blob], stem(file.name) + '.jpg', { type: 'image/jpeg' });
+}
+// Word and PowerPoint files are zip files of XML. Read the text out of them here, in the browser.
+async function unzip(buf, want) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let e = buf.byteLength - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--;
+  if (e < 0) throw new Nope("That file didn't open. Save it as a PDF and add that.");
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true);
+  const out = [];
+  for (let i = 0; i < n && dv.getUint32(p, true) === 0x02014b50; i++) {
+    const method = dv.getUint16(p + 10, true), size = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true),
+      xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen));
+    const full = dv.getUint32(p + 24, true);
+    p += 46 + nlen + xlen + clen;
+    if (!want(name)) continue;
+    if (full > 20e6) throw new Nope('That file is too big to read here. Save the part that matters as a PDF.');
+    const at = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
+    const data = u8.subarray(at, at + size);
+    let bytes = data;
+    if (method === 8) bytes = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+    else if (method !== 0) continue;
+    out.push({ name, text: new TextDecoder().decode(bytes) });
+  }
+  return out;
+}
+const xmlText = (xml, para) => xml.replace(new RegExp('</' + para + '>', 'g'), '\n').replace(/<w:tab\/>|<\/w:tc>/g, '\t').replace(/<(w|a):br[^>]*\/>/g, '\n')
+  .replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+  .replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&amp;/g, '&')
+  .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+let xlsxLoading;
+const loadXlsx = () => (xlsxLoading = xlsxLoading || new Promise((res, rej) => {
+  const s = document.createElement('script'); s.src = '/vendor/xlsx.full.min.js';
+  s.onload = () => res(window.XLSX); s.onerror = () => { xlsxLoading = null; rej(new Nope("The Excel reader didn't load. Try again, or add a photo of the sheet.")); };
+  document.head.append(s);
+}));
+async function sheetText(file) {
+  const XLSX = await loadXlsx();
+  let wb;
+  try { wb = XLSX.read(await file.arrayBuffer(), { type: 'array', sheetRows: 51 }); } catch (e) { throw new Nope("That Excel file didn't open. Save it as a PDF and add that."); }
+  return wb.SheetNames.slice(0, 3).map(n => 'Sheet: ' + n + '\n' + XLSX.utils.sheet_to_csv(wb.Sheets[n], { blankrows: false })).join('\n\n');
+}
+async function prepare(file) {
+  const x = ext(file.name), t = file.type || '';
+  if (file.size > 50e6) throw new Nope('That file is too big. Save the part that matters as a PDF.');
+  let out;
+  if (t.startsWith('image/') || ['png', 'jpg', 'jpeg', 'gif', 'webp', 'heic', 'heif'].includes(x)) out = await shrinkImage(file);
+  else if (t === 'application/pdf' || x === 'pdf') out = new File([file], file.name, { type: 'application/pdf' });
+  else if (['txt', 'md', 'csv', 'tsv'].includes(x) || t.startsWith('text/')) out = asText(file.name, await file.text());
+  else if (['xlsx', 'xlsm', 'xls'].includes(x)) out = asText(file.name, await sheetText(file));
+  else if (x === 'docx') out = asText(file.name, xmlText(((await unzip(await file.arrayBuffer(), n => n === 'word/document.xml'))[0] || { text: '' }).text, 'w:p'));
+  else if (x === 'pptx') {
+    const num = s => +(/slide(\d+)\.xml$/.exec(s.name) || [0, 0])[1];
+    const slides = (await unzip(await file.arrayBuffer(), n => /^ppt\/slides\/slide\d+\.xml$/.test(n))).sort((a, b) => num(a) - num(b));
+    out = asText(file.name, slides.map((s, i) => 'Slide ' + (i + 1) + '\n' + xmlText(s.text, 'a:p')).join('\n\n'));
+  } else throw new Nope("That file type doesn't work here. Save it as a PDF and add that.");
+  if (!out.size) throw new Nope('That file looks empty. Save it as a PDF and add that.');
+  if (out.size > MAX_BYTES) throw new Nope('That file is over 10 MB. Try a smaller one, or a photo of it.');
+  return out;
+}
+// Send after Andy's AI stops talking, so the file doesn't cut it off.
+const quiet = (ms) => new Promise(res => { const t0 = Date.now(); (function tick() { if (!convo || mode === 'listening' || Date.now() - t0 > ms) res(); else setTimeout(tick, 150); })(); });
+async function sendFiles(ready, text) {
+  sending++;
+  setStatus(ready.length > 1 ? 'Sending your files…' : 'Sending your file…', 'live', true);
+  try {
+    const ids = [];
+    for (const f of ready) ids.push((await convo.uploadFile(f)).fileId);
+    await quiet(20000);
+    if (!convo || ending) throw new Error('call ended');
+    convo.sendMultimodalMessage({ text, fileIds: ids });
+  } finally { sending--; turnStatus(); }
+}
+attachBtn.addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', async (ev) => {
+  const picked = [...ev.target.files]; ev.target.value = '';
+  if (!picked.length || !convo || ending) return;
+  if (files.length + picked.length > MAX_FILES) { toast('You can add up to ' + MAX_FILES + ' files in one talk.', 5000); return; }
+  attachBtn.disabled = true;
+  try {
+    const ready = [];
+    for (const f of picked) ready.push(await prepare(f));
+    const names = picked.map(f => safeName(f.name));
+    await sendFiles(ready, `Here ${names.length > 1 ? 'are files' : 'is a file'} from my work: ${names.join(', ')}.`);
+    names.forEach(n => { files.push(n); add('me', 'Added a file: ' + n); });
+  } catch (e) {
+    console.error(e);
+    toast(e.userMessage || "That file didn't go through. Try again, or add a photo of it.", 6000);
+  } finally { attachBtn.disabled = false; }
+});
+$('op-pick').addEventListener('click', () => $('op-file').click());
+$('op-file').addEventListener('change', async (ev) => {
+  const f = ev.target.files[0]; ev.target.value = '';
+  if (!f) return;
+  const note = $('op-name'); note.className = 'hint'; note.textContent = 'Reading ' + f.name + '…';
+  try { onePager = { name: safeName(f.name), file: await prepare(f) }; note.textContent = 'Added: ' + f.name; $('op-pick-text').textContent = 'Change your one-pager'; }
+  catch (e) { console.error(e); onePager = null; note.className = 'hint err'; note.textContent = e.userMessage || "That file didn't open. Try a PDF or a photo."; $('op-pick-text').textContent = 'Add your one-pager'; }
+});
 
-1. Write a one-page plan for that first version only: the problem, who uses it, what it does step by step, the information it uses, what a person approves, and the one number that shows it works. Add nothing else.
-2. Use only Excel, Outlook and Copilot. If a step needs a license, IT or Power Automate, say so and give me a way to do it by hand.
-3. Then help me build it. First ask which Copilot I have and ask me to paste in what I use today. Give me one step at a time, do as much of the work as you can, and wait for me after each step.
-
-Transcript:
-
-${transcript()}`;
-
-let endedByUser = false;
-startBtn.addEventListener('click', async () => {
+// ---- The call -----------------------------------------------------------------
+const BRIEF_ASK = '[page] The person pressed End. Write the brief now, as text for their AI to read. Follow the brief format in your instructions. Use digits for numbers. No greeting and no sign-off.';
+const isBrief = m => m.length > 600 || (m.match(/\n/g) || []).length >= 3;
+async function start() {
+  const resuming = dropped && lines.length > 0;
+  const last = OPEN ? cleanName($('last').value) : '';
+  if (OPEN && !resuming && !last) { $('last').classList.add('bad'); $('last-hint').hidden = false; $('last').focus(); return; }
   startBtn.disabled = true;
-  endedByUser = false;
+  endedByUser = false; ending = false; mode = '';
   setStatus('Connecting…', '', true);
   try {
     const s = await navigator.mediaDevices.getUserMedia({ audio: true });
     s.getTracks().forEach(t => t.stop());
   } catch (e) {
-    setStatus('Your microphone is blocked. Allow it in the address bar, or open this link on your phone.', 'err', true);
+    setStatus(onPhone ? 'Your microphone is blocked. Allow it in your browser settings, then press Start.'
+      : 'Your microphone is blocked. Allow it in the address bar, or open this link on your phone.', 'err', true);
     startBtn.disabled = false;
     return;
   }
-  const resuming = dropped && lines.length > 0;
-  if (!resuming) clearAll();
-  const lastAi = [...lines].reverse().find(l => l.who === 'ai');
-  const welcome = lastAi ? "Welcome back. I'd just asked: " + lastAi.text : "Welcome back. Let's pick up where we left off.";
+  if (!resuming) clearAll(); else { brief = ''; save(); }
+  back = resuming; hello = resuming ? (lines.find(l => l.who === 'ai') || {}).text || '' : '';
+  const hear = () => { if (!back) return; back = false; if (ending) return; try { if (convo) convo.setVolume({ volume: 1 }); } catch (e) {} turnStatus(); };
+  const userId = (OPEN ? 'new-' + last.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : SLUG).slice(0, 60);
   try {
     convo = await Conversation.startSession({
       agentId: AGENT_ID,
       connectionType: 'websocket',
-      ...(resuming ? { overrides: { agent: { firstMessage: welcome } } } : {}),
+      userId,
       onConnect: () => {
-        startBtn.hidden = true; endBtn.hidden = false; done.hidden = true;
+        startBtn.hidden = true; endBtn.hidden = false; attachBtn.hidden = false; done.hidden = true; $('who').hidden = true;
         $('controls').classList.add('call');
-        setStatus('Your turn', 'live');
+        setStatus(resuming ? 'Picking up where you left off…' : 'Your turn', 'live');
         announce('Connected. Andy’s AI is listening.');
       },
-      onModeChange: ({ mode }) => setStatus(mode === 'speaking' ? "Andy's AI is talking" : 'Your turn', 'live'),
-      onMessage: ({ message, source }) => { if (message && message.trim()) add(source === 'ai' ? 'ai' : 'me', message.trim()); },
+      onModeChange: (m) => { mode = m.mode; if (!back) turnStatus(); },
+      onMessage: ({ message, source }) => {
+        const m = (message || '').trim();
+        if (!m) return;
+        if (ending) { if (source === 'ai' && briefDone && isBrief(m)) briefDone(m); return; }
+        if (source !== 'ai' && !/[\p{L}\p{N}]/u.test(m)) return;   // "..." is what the service sends when nobody speaks for a while
+        if (back && source === 'ai') { if (m === hello) return; hear(); }   // after a drop: leave out the hello, turn the sound on for the reply
+        add(source === 'ai' ? 'ai' : 'me', m);
+      },
       onDisconnect: () => {
-        convo = null;
-        if (endedByUser || !lines.length) {
-          if (lines.length) showDone(true);
-          else { startBtn.hidden = false; startBtn.disabled = false; endBtn.hidden = true; $('controls').classList.remove('call'); setStatus('Ready when you are', '', true); }
-        } else showDropped();
+        convo = null; back = false;
+        if (briefDone) briefDone('');
+        ending = false;
+        if (endedByUser || !lines.length) { if (lines.length) showDone(true); else showReady(); }
+        else showDropped();
       },
       onError: (m) => { console.error(m); },
     });
-    if (resuming) convo.sendContextualUpdate('Here is our conversation so far. Pick up where it stopped.\n\n' + transcript());
+    if (resuming) {
+      const c = convo;
+      try { c.setVolume({ volume: 0 }); } catch (e) {}
+      c.sendUserMessage('[page] The call dropped and the person is back. Do not greet again. Say "Welcome back," repeat your last question in one sentence, and carry on. Our talk so far:\n\n' + ends(transcript(), 2000, 10000));   // keeps the start, where the person says their level and their AI
+      setTimeout(() => { if (convo === c) hear(); }, 5000);   // never leave the sound off
+    } else if (OPEN && onePager) {
+      const op = onePager;
+      sendFiles([op.file], `[page] Last name: ${last}. This is my one-pager, ${op.name}. Read it, then follow your instructions for a one-pager.`)
+        .then(() => { files.push(op.name); add('me', 'Added my one-pager: ' + op.name); })
+        .catch((e) => { console.error(e); toast("Your one-pager didn't go through. You can add it again during the talk.", 6000); });
+    } else if (OPEN) convo.sendContextualUpdate(`[page] Last name: ${last}. No one-pager.`);
   } catch (e) {
     console.error(e);
-    setStatus('Could not connect. Try again, or open this link on your phone.', 'err', true);
+    convo = null;
+    const why = String((e && (e.closeReason || e.message)) || '');
+    setStatus(/max capacity/i.test(why) ? "Andy's AI is on as many calls as it can take right now. Try again in a few minutes."
+      : /daily limit/i.test(why) ? "Andy's AI has taken all its calls for today. Try again tomorrow."
+      : onPhone ? 'Could not connect. Check your signal and press Start again.'
+      : 'Could not connect. Try again, or open this link on your phone.', 'err', true);
     startBtn.disabled = false;
   }
+}
+startBtn.addEventListener('click', start);
+$('over').addEventListener('click', () => {
+  if (!confirm('Start over? This clears your talk and your brief.')) return;
+  clearAll(); done.hidden = true; showReady();
+  if (OPEN) $('last').focus(); else start();
 });
-endBtn.addEventListener('click', async () => { endedByUser = true; if (convo) await convo.endSession(); });
+$('who').addEventListener('submit', (e) => { e.preventDefault(); start(); });
+$('last').addEventListener('input', () => { $('last').classList.remove('bad'); $('last-hint').hidden = true; });
 
-$('copy').addEventListener('click', async () => {
-  const text = forChat();
-  try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into a new Copilot chat.'); }
-  catch (e) { downloadText(text); toast('Copy was blocked, so it downloaded as a file instead.'); }
+const wrapped = () => lines.slice(-4).some(l => l.who === 'ai' && /press end/i.test(l.text));
+endBtn.addEventListener('click', async () => {
+  if (!convo || ending) return;
+  if (!wrapped() && !confirm("End now? Andy's AI hasn't finished, so your brief will have gaps.")) return;
+  endedByUser = true;
+  // Too short to write a brief from. Just end.
+  if (lines.filter(l => l.who === 'ai').length < 4) { try { await convo.endSession(); } catch (e) {} return; }
+  ending = true; endBtn.disabled = true; attachBtn.hidden = true;
+  setStatus('Writing your brief…', 'live', true);
+  const c = convo;
+  try { c.setMicMuted(true); c.setVolume({ volume: 0 }); } catch (e) {}
+  const got = new Promise(res => { briefDone = res; });
+  try { c.sendUserMessage(BRIEF_ASK); } catch (e) { briefDone(''); }
+  const text = await Promise.race([got, new Promise(r => setTimeout(() => r(''), 35000))]);
+  briefDone = null;
+  if (text) { brief = text.replace(/^\s*\[page\]\s*/i, '').replace(/\n{3,}/g, '\n\n').trim(); save(); }
+  try { await c.endSession(); } catch (e) {}
+});
+
+copyBtn.addEventListener('click', async () => {
+  const text = forChat(), ai = theirAi();
+  try {
+    await navigator.clipboard.writeText(text);
+    announce('Copied. Open ' + ai[1] + ' and paste it into a new chat.');
+    $('copy-text').textContent = 'Copy again'; copyBtn.className = 'btn btn-line';
+    openBtn.hidden = false; $('next').hidden = false; $('next-phone').hidden = !canShare; openBtn.focus();
+  } catch (e) { downloadText(forFile()); toast('Copy was blocked, so it downloaded as a file instead.', 5000); }
 });
 function downloadText(text) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
-  a.download = 'first-version-' + SLUG + '.txt';
+  a.download = 'first-build-' + SLUG + '.txt';
   a.click();
 }
-$('download').addEventListener('click', () => downloadText(forChat()));
+$('download').addEventListener('click', () => downloadText(forFile()));
+// On a phone, Share gets the brief to email or another app, so it can be opened at a computer.
+const canShare = onPhone && !!navigator.share;
+$('share').hidden = !canShare; $('download').hidden = canShare;
+$('share').addEventListener('click', () => { navigator.share({ title: 'My first build brief', text: forChat() }).catch(() => {}); });
 </script>
 </body>
 </html>

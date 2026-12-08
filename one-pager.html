@@ -23,7 +23,7 @@
   .sheet { width: 8.5in; min-height: 11in; margin: 24px auto; padding: 0.58in 0.8in 0.48in; background: var(--paper); display: flex; flex-direction: column; }
   .ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; color: var(--accent); }
 
-  .kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+  .kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); text-wrap: balance; }
   h1 { margin: 7px 0 10px; font-size: 24pt; line-height: 1.12; letter-spacing: -.02em; font-weight: 700; text-wrap: balance; }
   .lead { font-size: 12.5pt; line-height: 1.4; }
 
@@ -60,7 +60,8 @@
 
   .start { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
   .qrsvg { display: block; width: 0.92in; height: 0.92in; flex: none; }
-  .start b { display: block; font-size: 11.5pt; line-height: 1.3; font-weight: 700; }
+  .start .act { font-size: 11.5pt; line-height: 1.3; }
+  .start .act b { font-weight: 700; }
   .start .url { font-size: 11.5pt; color: var(--accent); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; }
   .start .more { margin-top: 7px; font-size: 9.5pt; color: var(--soft); }
   .start .more a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 3px; }
@@ -68,7 +69,8 @@
   .ways { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 38px; align-items: start; }
   .ways li { position: relative; font-size: 9.5pt; line-height: 1.4; color: var(--soft); }
   .ways b { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; font-size: 11.5pt; line-height: 22px; font-weight: 700; color: var(--ink); }
-  .ways em { display: block; margin-top: 2px; font-style: normal; color: var(--ink); }
+  .ways em { display: block; margin-top: 4px; font-style: normal; color: var(--ink); }
+  .ways em i { display: block; font-style: normal; font-size: 7.5pt; line-height: 1.5; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
   .ways .rec::before { content: ""; position: absolute; inset: -11px -13px -10px; border: 1px solid var(--accent); border-radius: 6px; pointer-events: none; }
   .ways .rec::after { content: "Recommended"; position: absolute; top: -17px; left: -6px; padding: 0 6px; background: var(--paper); font-size: 7.5pt; line-height: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 
@@ -93,7 +95,7 @@
     .qr { display: none; }
     .ways li { font-size: 10.5pt; }
     .ways li + li { margin-top: 14px; }
-    .ways .rec { margin: 30px 0 26px; }
+    .ways .rec { margin: 30px 10px 15px; }
     .ways .rec::before { inset: -11px -10px -10px; }
     footer { padding-top: 28px; }
   }
@@ -110,7 +112,7 @@
   <section>
     <h2>Why now</h2>
     <p class="say">Social media pulled people apart. AI can bring us back together if people like us build it.</p>
-    <svg class="chart wide" viewBox="0 0 662 158" role="img" aria-label="Chart. Up the side: human connectedness. Along the bottom: time, from speech to AI. Connectedness rose with each new medium from speech to the internet, fell with social media, and can rise again with AI. We are at the low point now.">
+    <svg class="chart wide" viewBox="0 0 662 142" role="img" aria-label="Chart. Up the side: human connectedness. Along the bottom: time, from speech to AI. Connectedness rose with each new medium from speech to the internet, fell with social media, and can rise again with AI. We are at the low point now.">
   <path class="ax" d="M24 116H648M24 116V16"/>
   <path class="axh" d="M24 9l-4 8h8zM655 116l-8-4v8z"/>
   <text x="33" y="18" class="axl">HUMAN CONNECTEDNESS</text>
@@ -120,9 +122,9 @@
   <path class="next" d="M490.5 79.5C531.9 71.6 573.3 42.9 620.6 11.6"/>
   <circle class="dot" cx="490.5" cy="79.5" r="4.5"/>
   <text x="501.0" y="95.5" class="here">We are here</text>
-  <svg x="52.0" y="123" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg><text x="59.0" y="152" text-anchor="middle" class="era">Speech</text><svg x="123.0" y="123" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg><text x="130.0" y="152" text-anchor="middle" class="era">Writing</text><svg x="194.0" y="123" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" /></svg><text x="201.0" y="152" text-anchor="middle" class="era">Press</text><svg x="265.0" y="123" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" /> <path d="M19.075 4.933a10 10 0 0 1 0 14.134" /> <path d="M4.925 19.067a10 10 0 0 1 0-14.134" /> <path d="M7.753 16.239a6 6 0 0 1 0-8.478" /> <circle cx="12" cy="12" r="2" /></svg><text x="272.0" y="152" text-anchor="middle" class="era">Radio</text><svg x="330.0" y="123" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2-5 5-5-5" /> <rect width="20" height="15" x="2" y="7" rx="2" /></svg><text x="337.0" y="152" text-anchor="middle" class="era">TV</text><svg x="401.0" y="123" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg><text x="408.0" y="152" text-anchor="middle" class="era">Internet</text><svg x="483.5" y="123" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B3323D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></svg><text x="490.5" y="152" text-anchor="middle" class="era bad">Social media</text><svg x="590.0" y="123" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1A4790" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg><text x="597.0" y="152" text-anchor="middle" class="era ai">AI</text>
+  <text x="59.0" y="136" text-anchor="middle" class="era">Speech</text><text x="130.0" y="136" text-anchor="middle" class="era">Writing</text><text x="201.0" y="136" text-anchor="middle" class="era">Press</text><text x="272.0" y="136" text-anchor="middle" class="era">Radio</text><text x="337.0" y="136" text-anchor="middle" class="era">TV</text><text x="408.0" y="136" text-anchor="middle" class="era">Internet</text><text x="490.5" y="136" text-anchor="middle" class="era bad">Social media</text><text x="597.0" y="136" text-anchor="middle" class="era ai">AI</text>
 </svg>
-    <svg class="chart narrow" viewBox="0 0 354 180" role="img" aria-label="Chart. Up the side: human connectedness. Along the bottom: time, from speech to AI. Connectedness rose with each new medium from speech to the internet, fell with social media, and can rise again with AI. We are at the low point now.">
+    <svg class="chart narrow" viewBox="0 0 354 164" role="img" aria-label="Chart. Up the side: human connectedness. Along the bottom: time, from speech to AI. Connectedness rose with each new medium from speech to the internet, fell with social media, and can rise again with AI. We are at the low point now.">
   <path class="ax" d="M12 128H344M12 128V16"/>
   <path class="axh" d="M12 9l-4 8h8zM351 128l-8-4v8z"/>
   <text x="21" y="18" class="axl">HUMAN CONNECTEDNESS</text>
@@ -132,23 +134,23 @@
   <path class="next" d="M259.2 90.2C281.2 82.1 303.1 52.4 328.2 20.0"/>
   <circle class="dot" cx="259.2" cy="90.2" r="4"/>
   <text x="268.2" y="106.2" class="here">We are here</text>
-  <svg x="24.1" y="134" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg><text x="30.6" y="161" text-anchor="middle" class="era">Speech</text><svg x="61.7" y="134" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg><text x="68.2" y="161" text-anchor="middle" class="era">Writing</text><svg x="99.3" y="134" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18h-5" /> <path d="M18 14h-8" /> <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" /> <rect width="8" height="4" x="10" y="6" rx="1" /></svg><text x="105.8" y="161" text-anchor="middle" class="era">Press</text><svg x="136.9" y="134" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.247 7.761a6 6 0 0 1 0 8.478" /> <path d="M19.075 4.933a10 10 0 0 1 0 14.134" /> <path d="M4.925 19.067a10 10 0 0 1 0-14.134" /> <path d="M7.753 16.239a6 6 0 0 1 0-8.478" /> <circle cx="12" cy="12" r="2" /></svg><text x="143.4" y="161" text-anchor="middle" class="era">Radio</text><svg x="171.4" y="134" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2-5 5-5-5" /> <rect width="20" height="15" x="2" y="7" rx="2" /></svg><text x="177.9" y="161" text-anchor="middle" class="era">TV</text><svg x="209.0" y="134" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7A8D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></svg><text x="215.5" y="161" text-anchor="middle" class="era">Internet</text><svg x="252.7" y="134" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B3323D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></svg><text x="259.2" y="161" text-anchor="middle" class="era bad">Social<tspan x="259.2" dy="11">media</tspan></text><svg x="309.2" y="134" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#1A4790" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></svg><text x="315.7" y="161" text-anchor="middle" class="era ai">AI</text>
+  <text x="30.6" y="146" text-anchor="middle" class="era">Speech</text><text x="68.2" y="146" text-anchor="middle" class="era">Writing</text><text x="105.8" y="146" text-anchor="middle" class="era">Press</text><text x="143.4" y="146" text-anchor="middle" class="era">Radio</text><text x="177.9" y="146" text-anchor="middle" class="era">TV</text><text x="215.5" y="146" text-anchor="middle" class="era">Internet</text><text x="259.2" y="146" text-anchor="middle" class="era bad">Social<tspan x="259.2" dy="11">media</tspan></text><text x="315.7" y="146" text-anchor="middle" class="era ai">AI</text>
 </svg>
   </section>
 
   <section>
     <h2>How to start</h2>
-    <p class="say">Start with one task you do every week. Each step builds on the last.</p>
+    <p class="say">Pick one task you do every week. Each step builds on the last.</p>
     <ol class="flow">
       <li><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></svg>Chat</b>Ask, draft and think.</li>
       <li><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8" /> <path d="M13 12h8" /> <path d="M13 19h8" /> <path d="m3 17 2 2 4-4" /> <path d="m3 7 2 2 4-4" /></svg>Skill</b>Saved steps for one task.</li>
       <li><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></svg>Agent</b>Takes steps with your tools on its own.</li>
-      <li><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M14 4v4" /> <path d="M18 4v4" /> <path d="M2 8h20" /></svg>App</b>Many people use it every day.</li>
+      <li><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M14 4v4" /> <path d="M18 4v4" /> <path d="M2 8h20" /></svg>App</b>Many people use it.</li>
     </ol>
     <div class="start">
       <a class="qr" href="https://goodwill.thriftly.com/new" aria-hidden="true" tabindex="-1"><svg class="qrsvg" role="img" aria-label="QR code for goodwill.thriftly.com/new" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h29v29H0z"/><path stroke="#12284C" d="M0 0.5h7m1 0h1m1 0h2m3 0h2m2 0h2m1 0h7M0 1.5h1m5 0h1m1 0h4m2 0h2m1 0h2m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h1m2 0h4m4 0h1m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m6 0h2m4 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m2 0h2m2 0h1m5 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m1 0h1m2 0h1m3 0h3m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m3 0h3m2 0h1m2 0h1M0 8.5h1m1 0h2m1 0h3m2 0h2m1 0h2m1 0h3m3 0h1m2 0h1m1 0h2M2 9.5h4m3 0h2m4 0h3m1 0h2m1 0h3m3 0h1M0 10.5h1m2 0h1m1 0h2m7 0h2m1 0h1m2 0h2m1 0h1m2 0h2M3 11.5h1m1 0h1m2 0h2m2 0h4m2 0h1m2 0h1m1 0h1m4 0h1M0 12.5h3m1 0h4m1 0h3m5 0h2m1 0h1m4 0h2M1 13.5h1m1 0h3m1 0h1m5 0h1m5 0h1m2 0h1m3 0h3M0 14.5h2m1 0h1m2 0h3m1 0h2m2 0h1m2 0h3m3 0h2m1 0h3M0 15.5h2m9 0h1m1 0h1m2 0h1m1 0h1m4 0h1m3 0h1M1 16.5h2m1 0h1m1 0h6m4 0h1m1 0h4m1 0h3m1 0h1M1 17.5h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m4 0h1m2 0h1m1 0h3M0 18.5h1m3 0h3m4 0h1m3 0h4m3 0h2m2 0h1M2 19.5h2m1 0h1m1 0h3m6 0h3m5 0h1m1 0h1M1 20.5h1m2 0h1m1 0h3m2 0h3m2 0h11M8 21.5h1m1 0h1m1 0h3m1 0h5m3 0h5M0 22.5h7m1 0h2m2 0h2m4 0h3m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h1m6 0h1m2 0h1m1 0h1m3 0h2m1 0h2M0 24.5h1m1 0h3m1 0h1m2 0h3m2 0h1m2 0h1m2 0h5m1 0h2M0 25.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m4 0h1m1 0h3m2 0h1M0 26.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m2 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m4 0h2m3 0h1m3 0h1m1 0h2m1 0h1m1 0h1M0 28.5h7m1 0h2m3 0h1m1 0h1m4 0h1m6 0h1"/></svg></a>
       <div>
-        <b>Plan your first build with Andy’s AI</b>
+        <p class="act"><b>Plan your first build with Andy’s AI.</b> A 15-minute talk, by voice.</p>
         <a class="url" href="https://goodwill.thriftly.com/new">goodwill.thriftly.com/new</a>
         <p class="more">Everything from the workshop is at <a href="https://goodwill.thriftly.com">goodwill.thriftly.com</a></p>
       </div>
@@ -171,9 +173,9 @@
     <h2>Pick your speed</h2>
     <p class="say">Every region can start now, from AI literacy to AI first.</p>
     <ul class="ways">
-      <li><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>AI literacy</b>Prototype in house.<em>By the end of year 1, leaders use AI every day.</em></li>
-      <li class="rec"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg>AI transformation</b>Share a part-time product team.<em>By the end of year 1, leaders and key teams use AI.</em></li>
-      <li><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>AI first</b>Share a full-time product team.<em>By the end of year 1, you have Goodwill OS version 1.</em></li>
+      <li><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>AI literacy</b>Prototype in house.<em><i>Year 1</i>Leaders use AI every day.</em></li>
+      <li class="rec"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg>AI transformation</b>Share a part-time product team.<em><i>Year 1</i>Leaders and key teams use AI.</em></li>
+      <li><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>AI first</b>Share a full-time product team.<em><i>Year 1</i>Goodwill OS version 1, with AI across the organization.</em></li>
     </ul>
   </section>
 
