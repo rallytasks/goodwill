@@ -46,7 +46,7 @@ See `.env.example`.
 
 ## The survey email
 
-`emails/nps-survey.html` and `.txt` are the email that goes out one week after the workshop, as one Gmail draft with people in bcc. The numbers in it link to `/nps?s=N`. A number from the email counts only after the person taps, types or moves the mouse on the page, so a mail scanner that opens the link never counts.
+`emails/nps-survey.html` and `.txt` are the email that goes out one week after the workshop, as one Gmail draft with people in bcc. Both are served at `/emails/nps-survey.html` and `/emails/nps-survey.txt`, so the session that drafts the email reads the exact text. The numbers in it link to `/nps?s=N`. A number from the email counts only after the person taps, types or moves the mouse on the page, so a mail scanner that opens the link never counts.
 
 ## Tests
 
