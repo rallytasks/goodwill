@@ -191,7 +191,7 @@ with Server(data=data) as s:
 
 print('9. the rest of the site still works')
 with Server() as s:
-    for path, want in (('/', 200), ('/new', 200), ('/whitaker', 200), ('/health', 200), ('/one-pager', 200), ('/skill', 200), ('/interview', 302), ('/smith', 302), ('/andy.jpg', 200), ('/server.js', 404), ('/people.json', 404), ('/emails/nps-survey.html', 200), ('/emails/nps-survey.txt', 200), ('/emails/', 404), ('/emails/other.html', 404), ('/test/harness.py', 404), ('/README.md', 404), ('/.env.example', 404), ('/data/talks', 404), ('/%E0%A4%A', 400), ('/save', 302)):
+    for path, want in (('/', 200), ('/new', 200), ('/whitaker', 200), ('/health', 200), ('/one-pager', 200), ('/skill', 200), ('/interview', 302), ('/smith', 302), ('/andy.jpg', 200), ('/server.js', 404), ('/people.json', 404), ('/emails/nps-survey.html', 200), ('/emails/nps-survey.txt', 200), ('/emails/', 302), ('/emails/other.html', 404), ('/test/harness.py', 404), ('/README.md', 404), ('/.env.example', 404), ('/data/talks', 404), ('/%E0%A4%A', 400), ('/save', 302)):
         st, h, body = req('GET', path, origin=None)
         check(f'GET {path} is {want}', st == want, (st, h.get('Location')))
     body = req('GET', '/new', origin=None)[2]
