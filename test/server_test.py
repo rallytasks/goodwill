@@ -270,5 +270,20 @@ with Server() as s:
     check('DU talks never go on the Goodwill survey list', 'coach@du.example' not in body and 'gw@example.org' in body, body)
     check('the private page lists the DU talk', 'coach@du.example' in req('GET', '/talks/' + KEY, origin=None)[2])
 
+print('13. DU personal coaches and the /du fallback')
+with Server() as s:
+    for path in ['/du', '/du/', '/du/walkthrough', '/du/instructions', '/du/skill']:
+        check(f'goodwill host {path} serves the DU site', req('GET', path, origin=None)[0] == 200)
+    body = req('GET', '/du', origin=None)[2]
+    check('links on the fallback home stay under /du', 'href="/du/instructions"' in body and 'href="/du/leah"' in body and 'href="/instructions"' not in body, body[:200])
+    check('the DU home lists the four coaches', all(f'href="/{n}"' in req('GET', '/', origin=None, host=DU)[2] for n in ['billy', 'joshua', 'peter', 'leah']))
+    import json as _j
+    people = _j.load(open(os.path.join(SITE, 'people.json')))
+    for n in ['billy', 'joshua', 'peter', 'leah']:
+        want = 200 if people['du-' + n]['agent'] else 404
+        st, h, body = req('GET', '/' + n, origin=None, host=DU)
+        check(f'/{n} on DU is {want} and uses its own agent', st == want and (want == 404 or (people['du-' + n]['agent'] in body and n.capitalize() in body and '{{' not in body)))
+    check('a coach page is not on the Goodwill host root', req('GET', '/leah', origin=None)[0] != 200)
+
 print('\nFAILED: ' + ', '.join(fails) if fails else '\nALL PASSED')
 sys.exit(1 if fails else 0)

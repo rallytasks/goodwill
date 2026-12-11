@@ -41,5 +41,49 @@
   "copystep": "Copy skill",
   "next": "Copied. Paste it into the Instructions box of a new Copilot agent. The walkthrough at du.thriftly.com/walkthrough shows where.",
   "headline": "Make a skill Copilot can run."
+ },
+ "du-billy": {
+  "first": "Billy",
+  "title": "Billy's coach",
+  "agent": "",
+  "open": false,
+  "site": "du",
+  "headline": "Billy, let's build your first Copilot tool.",
+  "lede": "Your coach already knows your project. About 10 minutes, by voice. Use earbuds.",
+  "copystep": "Copy for Copilot",
+  "next": "Copied. Paste it into the Instructions box of a new Copilot agent. The walkthrough shows where."
+ },
+ "du-joshua": {
+  "first": "Joshua",
+  "title": "Joshua's coach",
+  "agent": "",
+  "open": false,
+  "site": "du",
+  "headline": "Joshua, let's build your first Copilot tool.",
+  "lede": "Your coach already knows your project. About 10 minutes, by voice. Use earbuds.",
+  "copystep": "Copy for Copilot",
+  "next": "Copied. Paste it into the Instructions box of a new Copilot agent. The walkthrough shows where."
+ },
+ "du-peter": {
+  "first": "Peter",
+  "title": "Peter's coach",
+  "agent": "",
+  "open": false,
+  "site": "du",
+  "headline": "Peter, let's build your first Copilot tool.",
+  "lede": "Your coach already knows your project. About 10 minutes, by voice. Use earbuds.",
+  "copystep": "Copy for Copilot",
+  "next": "Copied. Paste it into the Instructions box of a new Copilot agent. The walkthrough shows where."
+ },
+ "du-leah": {
+  "first": "Leah",
+  "title": "Leah's coach",
+  "agent": "",
+  "open": false,
+  "site": "du",
+  "headline": "Leah, let's build your first Copilot tool.",
+  "lede": "Your coach already knows your project. About 10 minutes, by voice. Use earbuds.",
+  "copystep": "Copy for Copilot",
+  "next": "Copied. Paste it into the Instructions box of a new Copilot agent. The walkthrough shows where."
  }
 }

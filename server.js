@@ -11,7 +11,7 @@ const DU_ORIGIN = process.env.DU_ORIGIN || 'https://du.thriftly.com';
 // du.thriftly.com is the University of Denver site: same server, its own pages.
 const isDu = (req) => /^du\./i.test(String(req.headers['x-forwarded-host'] || req.headers.host || ''));
 const DU_ROUTES = { '/': 'du/index.html', '/walkthrough': 'du/walkthrough.html', '/walkthrough/': 'du/walkthrough.html' };
-const DU_PAGES = { '/instructions': 'du-instructions', '/instructions/': 'du-instructions', '/skill': 'du-skill', '/skill/': 'du-skill' };
+const DU_PAGES = { '/instructions': 'du-instructions', '/skill': 'du-skill', '/billy': 'du-billy', '/joshua': 'du-joshua', '/peter': 'du-peter', '/leah': 'du-leah' };
 // Saved talks: one small JSON file per talk, on a disk that outlives deploys.
 const DATA = process.env.DATA_DIR || path.join(ROOT, 'data');
 const TALKS_DIR = path.join(DATA, 'talks');
@@ -331,13 +331,17 @@ http.createServer((req, res) => {
     if (!keyOk(key) || (sub !== undefined && sub !== 'emails') || p.slice(7).split('/').length > 2) return text(res, 404, 'Not found');
     return sub === 'emails' ? emailsList(res) : talksPage(res);
   }
-  const du = isDu(req);
+  // Until du.thriftly.com's DNS is live, the same DU site also answers under /du on this host.
+  let du = isDu(req), duBase = '';
+  if (!du && (p === '/du' || p.startsWith('/du/'))) { du = true; duBase = '/du'; p = p.slice(3) || '/'; }
   if (du) {
+    if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
     if (DU_PAGES[p]) return interviewPage(res, DU_PAGES[p]);
-    const rel = DU_ROUTES[p] || p.replace(/^\/+/, '');
+    const rel = DU_ROUTES[p] || (p.startsWith('/img/') ? 'du' + p : p.replace(/^\/+/, ''));
     if (!(DU_ROUTES[p] || /^du\/img\/[a-z0-9-]+\.png$/.test(rel) || ['andy.jpg', 'vendor/elevenlabs-client.js', 'vendor/xlsx.full.min.js'].includes(rel))) return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');
     return fs.readFile(path.join(ROOT, rel), (err, data) => {
       if (err) return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');
+      if (duBase && DU_ROUTES[p]) data = Buffer.from(String(data).replace(/href="\/(?!\/)/g, `href="${duBase}/`));
       send(res, 200, { 'Content-Type': TYPES[path.extname(rel)] || 'application/octet-stream', 'Cache-Control': 'public, max-age=300' }, data);
     });
   }
