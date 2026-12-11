@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>{{TITLE}} · Goodwill Operating System</title>
+<title>{{TITLE}} · {{BRAND}}</title>
 <style>
   :root { --ink: #12284C; --soft: #55606F; --brand: #1A4790; --line: #D5DDEA; --bg: #F3F6FB; --tint: #EAF0F9; --danger: #8B1E28; --ok: #186A3B; --focus: #C26A00; }
   * { box-sizing: border-box; }
@@ -122,12 +122,12 @@
 </svg>
 <main class="wrap">
   <p class="kicker">{{KICKER}}</p>
-  <h1>Plan the first version of your <span class="nb">AI-built</span> solution.</h1>
-  <p class="lede">Built to make your work more efficient. About 15 minutes, by voice. Use earbuds.</p>
+  <h1>{{HEADLINE}}</h1>
+  <p class="lede">{{LEDE}}</p>
   <ol class="how" aria-label="How it works">
     <li><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg>Talk</li>
     <li><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>Add context</li>
-    <li><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>Copy brief</li>
+    <li><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>{{COPYSTEP}}</li>
   </ol>
   <section class="card" id="card" aria-label="Your talk with Andy Downard's AI">
     <div class="whois">
@@ -140,7 +140,7 @@
     <form class="who" id="who" hidden novalidate>
       <label for="email">Email</label>
       <input type="email" id="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="email-why email-hint">
-      <span class="hint" id="email-why">So Andy can send your brief if you lose it, and two questions a week later.</span>
+      <span class="hint" id="email-why">{{EMAILWHY}}</span>
       <span class="hint err" id="email-hint" hidden>Enter your email to start.</span>
     </form>
     <div class="controls" id="controls">
@@ -158,7 +158,7 @@
         <button class="btn btn-primary" id="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg><span id="copy-text">Copy for Copilot</span></button>
         <a class="btn btn-primary" id="open" href="https://copilot.cloud.microsoft/" target="_blank" rel="noopener" hidden><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg><span id="open-text">Open Copilot</span></a>
       </div>
-      <p class="next" id="next" hidden>Copied. Paste it into a new chat in your Goodwill work account. Your AI takes it from there, one step at a time.</p>
+      <p class="next" id="next" hidden>{{NEXT}}</p>
       <button class="btn btn-line" id="share" type="button" aria-describedby="share-why" hidden><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>Share</button>
       <p class="hint" id="share-why" hidden>Building on a laptop? Share it to yourself by email.</p>
       <div class="links">
@@ -180,6 +180,7 @@ import { Conversation } from '/vendor/elevenlabs-client.js';
 const AGENT_ID = '{{AGENT_ID}}';
 const SLUG = '{{SLUG}}';
 const OPEN = '{{OPEN}}' === '1';   // the page anyone can use: it asks for an email
+const PASTE = '{{PASTE}}' === '1';   // the brief IS the text to paste, as is
 const KEY = 'gos-transcript-' + SLUG;
 const MAX_BYTES = 10 * 1024 * 1024, MAX_TEXT = 60000, RETRY_MS = 15000;
 const $ = id => document.getElementById(id);
@@ -234,6 +235,7 @@ function add(who, text, restoring) {
 const AIS = [[/copilot/i, 'Copilot', 'https://copilot.cloud.microsoft/'], [/chat\s?gpt|openai/i, 'ChatGPT', 'https://chatgpt.com/'],
   [/claude/i, 'Claude', 'https://claude.ai/new'], [/gemini/i, 'Gemini', 'https://gemini.google.com/app']];
 const theirAi = () => {
+  if (PASTE) return AIS[0];   // DU: Copilot is the only approved tool
   const said = (brief.match(/^My AI[^\n]*/mi) || [''])[0] || lines.filter(l => l.who === 'me').map(l => l.text).join(' ');
   return AIS.find(a => a[0].test(said)) || AIS[0];
 };
@@ -257,8 +259,9 @@ function forChat() {
     'Use made-up data while we build. Never ask me for names or private details about donors, shoppers, clients or team members. Real data waits until my IT team says yes.',
     'Stop when the first version works. Then have me test it on one made-up example.',
   ].map((t, i) => `${i + 1}. ${t}`).join('\n');
-  const intro = "I just talked with Andy Downard's AI. We planned the first version of an AI-built solution to make my work at Goodwill more efficient.";
+  const intro = "I just talked with Andy Downard's AI. We planned the first version of an AI-built solution to make my work at {{ORG}} more efficient.";
   const goal = `Goal: help me build ${what || 'the first version described below'}, one step at a time, until it works.`;
+  if (PASTE && brief) return brief;
   if (brief) return `${intro} My brief from that talk is below.\n\n${goal}\n\nHow to help me:\n${how}\n\nMy brief:\n\n${brief}`;
   return `${intro} Our talk is below. The read-back near the end is the first version I chose. If there is no read-back, ask me what I want to build first.\n\n${goal}\n\nHow to help me:\n${how}\n\nOur talk:\n\n${ends(transcript(), 1200, 4800)}`;
 }
@@ -299,7 +302,7 @@ function showDone(focus) {
   $('copy-text').textContent = 'Copy for ' + ai[1]; copyBtn.className = 'btn btn-primary';
   $('open-text').textContent = 'Open ' + ai[1]; openBtn.href = ai[2]; openBtn.hidden = true; $('next').hidden = true;
   $('peek-text').textContent = forChat();
-  setStatus(brief ? 'Your brief is ready.' : 'Done. Copy your talk.', '', true);
+  setStatus(brief ? (PASTE ? 'Ready to paste into Copilot.' : 'Your brief is ready.') : 'Done. Copy your talk.', '', true);
   rev++; saveTalk();
   if (focus) copyBtn.focus();
 }

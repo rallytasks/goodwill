@@ -34,8 +34,9 @@ class Server:
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *a, **k): return None
 opener = urllib.request.build_opener(NoRedirect)
-def req(method, path, body=None, origin=ORIGIN, ip='10.0.0.1', ctype='application/json'):
+def req(method, path, body=None, origin=ORIGIN, ip='10.0.0.1', ctype='application/json', host=None):
     h = {'X-Forwarded-For': ip}
+    if host: h['Host'] = host
     if origin: h['Origin'] = origin
     if body is not None: h['Content-Type'] = ctype
     data = None if body is None else (body if isinstance(body, bytes) else json.dumps(body).encode())
@@ -249,6 +250,25 @@ with Server() as s:
           sorted(lines) == sorted([f'{today}\tpat@example.org', f'{today}\tBeth Whitaker (own page, no email)', f'{today}\tsam@goodwill.example', f'{today}\tCourtney Herr (own page, no email)', f'{today}\tlong.talk@example.org', f'{today}\tearly.bird@goodwill.example']), lines)
     check('someone who said hello and left is not listed', 'left.early' not in body)
     check('the list needs the key too', req('GET', '/talks/wrong/emails', origin=None)[0] == 404 and req('GET', '/talks/' + KEY + '/other', origin=None)[0] == 404 and req('GET', '/talks/' + KEY + '/emails/x', origin=None)[0] == 404)
+
+print('12. du.thriftly.com, the University of Denver site')
+DU = 'du.thriftly.com'
+with Server() as s:
+    for path, code in [('/', 200), ('/walkthrough', 200), ('/instructions', 200), ('/skill', 200), ('/andy.jpg', 200), ('/vendor/elevenlabs-client.js', 200),
+                       ('/new', 404), ('/nps', 404), ('/whitaker', 404), ('/one-pager', 404), ('/du/index.html', 404), ('/server.js', 404), ('/people.json', 404), ('/du/img/../index.html', 404)]:
+        check(f'du {path} is {code}', req('GET', path, origin=None, host=DU)[0] == code, req('GET', path, origin=None, host=DU)[0])
+    st, h, body = req('GET', '/instructions', origin=None, host=DU)
+    check('the instructions page uses its own agent, copies the text as is, and has no unfilled blanks', "agent_0701m9h63pyff29a3kdpry5pc3ev" in body and "const PASTE = '1'" in body and '{{' not in body and 'DU Athletics' in body and 'Goodwill' not in body.split('<script')[0], body[:300])
+    st, h, body = req('GET', '/skill', origin=None, host=DU)
+    check('the skill page uses its own agent', "agent_4601m9h63r6yf8cszb0aq8abbg65" in body and '{{' not in body)
+    st, h, body = req('GET', '/new', origin=None)
+    check('the Goodwill page is unchanged: no paste mode, Goodwill words', "const PASTE = ''" in body and 'two questions a week later' in body and '{{' not in body)
+    check('the Goodwill host does not serve the DU tools', req('GET', '/du-skill', origin=None)[0] != 200 and req('GET', '/instructions', origin=None)[0] != 200)
+    check('a save from the DU site is accepted', req('POST', '/save', talk(slug='du-skill', email='coach@du.example'), origin='https://du.thriftly.com')[0] == 200)
+    req('POST', '/save', talk(email='gw@example.org'))
+    body = req('GET', '/talks/' + KEY + '/emails', origin=None)[2]
+    check('DU talks never go on the Goodwill survey list', 'coach@du.example' not in body and 'gw@example.org' in body, body)
+    check('the private page lists the DU talk', 'coach@du.example' in req('GET', '/talks/' + KEY, origin=None)[2])
 
 print('\nFAILED: ' + ', '.join(fails) if fails else '\nALL PASSED')
 sys.exit(1 if fails else 0)

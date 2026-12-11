@@ -7,6 +7,11 @@ const crypto = require('crypto');
 const ROOT = __dirname;
 const PORT = process.env.PORT || 3000;
 const SITE_ORIGIN = process.env.SITE_ORIGIN || 'https://goodwill.thriftly.com';
+const DU_ORIGIN = process.env.DU_ORIGIN || 'https://du.thriftly.com';
+// du.thriftly.com is the University of Denver site: same server, its own pages.
+const isDu = (req) => /^du\./i.test(String(req.headers['x-forwarded-host'] || req.headers.host || ''));
+const DU_ROUTES = { '/': 'du/index.html', '/walkthrough': 'du/walkthrough.html', '/walkthrough/': 'du/walkthrough.html' };
+const DU_PAGES = { '/instructions': 'du-instructions', '/instructions/': 'du-instructions', '/skill': 'du-skill', '/skill/': 'du-skill' };
 // Saved talks: one small JSON file per talk, on a disk that outlives deploys.
 const DATA = process.env.DATA_DIR || path.join(ROOT, 'data');
 const TALKS_DIR = path.join(DATA, 'talks');
@@ -106,7 +111,8 @@ function tooMany(ip) {
 }
 // Every save: only from this site's own pages, not too often, not too big.
 function posted(req, res, max, then) {
-  if ((req.headers.origin || '') !== SITE_ORIGIN) return text(res, 403, 'Forbidden');
+  const origin = req.headers.origin || '';
+  if (origin !== SITE_ORIGIN && origin !== DU_ORIGIN) return text(res, 403, 'Forbidden');
   const ip = str(req.headers['cf-connecting-ip'] || (req.headers['x-forwarded-for'] || '').split(',')[0] || req.socket.remoteAddress, 60);
   if (tooMany(ip)) return text(res, 429, 'Too many');
   const chunks = []; let size = 0, over = false;
@@ -191,6 +197,7 @@ function emailsList(res) {
   for (const t of newest(TALKS_DIR, MAX_TALKS, KEEP_MS).recs.reverse()) {
     if (!t.brief && (t.lines || []).length < 8) continue;   // said hello and left
     const email = str(t.email, 120).toLowerCase();
+    if (PEOPLE[t.slug] && PEOPLE[t.slug].site === 'du') continue;   // DU talks never go on the Goodwill survey list
     const who = EMAIL.test(email) ? email : (!email && PEOPLE[t.slug] && !PEOPLE[t.slug].open ? PEOPLE[t.slug].title + ' (own page, no email)' : '');
     if (who) seen.set(who, day(t.started || t.at));
   }
@@ -283,6 +290,33 @@ document.addEventListener('click', async (e) => {
   }
 }
 
+// The interview page, filled in for one person or one DU tool.
+function interviewPage(res, slug) {
+  const person = PEOPLE[slug];
+  if (!person || !person.agent) return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');
+  fs.readFile(path.join(ROOT, 'first-version.html'), 'utf8', (err, html) => {
+    if (err) return send(res, 500, { 'Content-Type': 'text/plain' }, 'Error');
+    const du = person.site === 'du';
+    const fill = {
+      TITLE: esc(person.title),
+      KICKER: esc(du ? 'AI ENABLEMENT FOR DU ATHLETICS' : `AI ENABLEMENT FOR ${person.open ? 'GOODWILL' : person.title.toUpperCase()}`),
+      OPEN: person.open ? '1' : '',
+      PASTE: du ? '1' : '',
+      AGENT_ID: esc(person.agent),
+      SLUG: esc(slug),
+      BRAND: du ? 'DU Athletics' : 'Goodwill Operating System',
+      ORG: du ? 'DU Athletics' : 'Goodwill',
+      LEDE: esc(person.lede || 'Built to make your work more efficient. About 15 minutes, by voice. Use earbuds.'),
+      EMAILWHY: du ? 'So Andy can send your result if you lose it.' : 'So Andy can send your brief if you lose it, and two questions a week later.',
+      HEADLINE: person.headline ? esc(person.headline) : 'Plan the first version of your <span class="nb">AI-built</span> solution.',
+      COPYSTEP: esc(person.copystep || 'Copy brief'),
+      NEXT: esc(person.next || 'Copied. Paste it into a new chat in your Goodwill work account. Your AI takes it from there, one step at a time.'),
+    };
+    const out = html.replace(/{{(\w+)}}/g, (m, k) => (k in fill ? fill[k] : m));
+    send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }, out);
+  });
+}
+
 http.createServer((req, res) => {
   let url;
   try { url = new URL(req.url, 'http://localhost'); } catch (e) { return text(res, 400, 'Bad request'); }
@@ -297,23 +331,19 @@ http.createServer((req, res) => {
     if (!keyOk(key) || (sub !== undefined && sub !== 'emails') || p.slice(7).split('/').length > 2) return text(res, 404, 'Not found');
     return sub === 'emails' ? emailsList(res) : talksPage(res);
   }
-  if (REDIRECTS[p]) return send(res, 302, { Location: REDIRECTS[p] }, '');
-  const slug = p.replace(/^\/+|\/+$/g, '').toLowerCase();
-  if (Object.prototype.hasOwnProperty.call(PEOPLE, slug) && PEOPLE[slug].agent) {
-    const person = PEOPLE[slug];
-    return fs.readFile(path.join(ROOT, 'first-version.html'), 'utf8', (err, html) => {
-      if (err) return send(res, 500, { 'Content-Type': 'text/plain' }, 'Error');
-      const fill = {
-        TITLE: esc(person.title),
-        KICKER: esc(`AI ENABLEMENT FOR ${person.open ? 'GOODWILL' : person.title.toUpperCase()}`),
-        OPEN: person.open ? '1' : '',
-        AGENT_ID: esc(person.agent),
-        SLUG: esc(slug),
-      };
-      const out = html.replace(/{{(\w+)}}/g, (m, k) => (k in fill ? fill[k] : m));
-      send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }, out);
+  const du = isDu(req);
+  if (du) {
+    if (DU_PAGES[p]) return interviewPage(res, DU_PAGES[p]);
+    const rel = DU_ROUTES[p] || p.replace(/^\/+/, '');
+    if (!(DU_ROUTES[p] || /^du\/img\/[a-z0-9-]+\.png$/.test(rel) || ['andy.jpg', 'vendor/elevenlabs-client.js', 'vendor/xlsx.full.min.js'].includes(rel))) return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');
+    return fs.readFile(path.join(ROOT, rel), (err, data) => {
+      if (err) return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');
+      send(res, 200, { 'Content-Type': TYPES[path.extname(rel)] || 'application/octet-stream', 'Cache-Control': 'public, max-age=300' }, data);
     });
   }
+  if (REDIRECTS[p]) return send(res, 302, { Location: REDIRECTS[p] }, '');
+  const slug = p.replace(/^\/+|\/+$/g, '').toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(PEOPLE, slug) && PEOPLE[slug].agent && PEOPLE[slug].site !== 'du') return interviewPage(res, slug);
   const rel = ROUTES[p] || p.replace(/^\/+/, '');
   if (!ALLOWED.has(rel)) {
     // A last name with no page of its own goes to the page anyone can use.

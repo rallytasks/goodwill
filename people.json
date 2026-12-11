@@ -19,5 +19,27 @@
   "title": "Your first build",
   "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
   "open": true
+ },
+ "du-instructions": {
+  "first": "",
+  "title": "Your Copilot instructions",
+  "agent": "agent_0701m9h63pyff29a3kdpry5pc3ev",
+  "open": true,
+  "site": "du",
+  "lede": "Tell Copilot how to work with you. About 5 to 10 minutes, by voice. Use earbuds.",
+  "copystep": "Copy instructions",
+  "next": "Copied. Paste it into Copilot's custom instructions. The walkthrough at du.thriftly.com/walkthrough shows where.",
+  "headline": "Write your Copilot instructions."
+ },
+ "du-skill": {
+  "first": "",
+  "title": "Make a skill",
+  "agent": "agent_4601m9h63r6yf8cszb0aq8abbg65",
+  "open": true,
+  "site": "du",
+  "lede": "Turn one task you do every week into a skill Copilot can run. About 5 to 10 minutes, by voice. Use earbuds.",
+  "copystep": "Copy skill",
+  "next": "Copied. Paste it into the Instructions box of a new Copilot agent. The walkthrough at du.thriftly.com/walkthrough shows where.",
+  "headline": "Make a skill Copilot can run."
  }
 }
