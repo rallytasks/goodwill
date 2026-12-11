@@ -45,7 +45,7 @@
  "du-billy": {
   "first": "Billy",
   "title": "Billy's coach",
-  "agent": "",
+  "agent": "agent_7301m9je7pwtf1z9c405stc2qxrb",
   "open": false,
   "site": "du",
   "headline": "Billy, let's build your first Copilot tool.",
@@ -56,7 +56,7 @@
  "du-joshua": {
   "first": "Joshua",
   "title": "Joshua's coach",
-  "agent": "",
+  "agent": "agent_1401m9je7rb6f86axgn9eyb1en3g",
   "open": false,
   "site": "du",
   "headline": "Joshua, let's build your first Copilot tool.",
@@ -67,7 +67,7 @@
  "du-peter": {
   "first": "Peter",
   "title": "Peter's coach",
-  "agent": "",
+  "agent": "agent_1601m9je7sp4ejba6fkkp0nhnv68",
   "open": false,
   "site": "du",
   "headline": "Peter, let's build your first Copilot tool.",
@@ -78,7 +78,7 @@
  "du-leah": {
   "first": "Leah",
   "title": "Leah's coach",
-  "agent": "",
+  "agent": "agent_1701m9je7ttze0ebn4mb9vxcpehh",
   "open": false,
   "site": "du",
   "headline": "Leah, let's build your first Copilot tool.",
