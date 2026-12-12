@@ -13,9 +13,11 @@ Run: `npm start` (port from `PORT`, default 3000). Health check: `/health`.
 | `/skill` | The interview skill, with its text in the page |
 | `/new` | The voice interview anyone can use. It asks for an email. |
 | `/whitaker`, `/fitzpatrick`, `/herr` | The voice interview for one leader. People and agent ids are in `people.json`. |
-| `/nps` | The two-question survey. `/nps?s=9` opens it with 9 picked (the links in the survey email). |
+| `/nps` | The shared results page: the score, the split, the 0 to 10 chart and each comment with the person's name. Never an email. |
+| `/nps/answer` | The two-question survey. `/nps?s=9` opens it with 9 picked (the links in the survey email). `/nps?t=TOKEN&s=9` is one person's signed link. |
 | `/talks/<TALKS_KEY>` | Andy's private page: survey answers, then saved talks with Copy and Copy and email |
 | `/talks/<TALKS_KEY>/emails` | Who talked and on which day, one per line, for sending the survey |
+| `/talks/<TALKS_KEY>/nps-email?to=name@org&name=First%20Last` | The survey email for one person. Every number link carries a token signed with `TALKS_KEY` that holds their email and name, so they never type either and nobody can answer as someone else. It greets them by first name. Without `name` the link holds the email alone. |
 
 `/march` and `/deck` redirect to the March 2026 workshop deck. Any other single word, like a last name with no page, goes to `/new`.
 
@@ -32,7 +34,7 @@ One page template for `/new` and each leader. The server fills `{{TITLE}}`, `{{K
 Everything is under `DATA_DIR`, one small JSON file per record, written to a temp file and renamed.
 
 - `talks/<id>.json`: email (only on `/new`), the talk, the brief and the paste text. Deleted after 30 days.
-- `nps/<id>.json`: a random id, a score from 0 to 10 and a comment. No name or email. Kept.
+- `nps/<id>.json`: an id, a score from 0 to 10 and a comment. An answer from a personal link also holds that person's email and name, taken from the signed token. An answer from a plain link holds neither. Kept.
 
 `POST /save` and `POST /nps` take JSON only from the site's own origin, at most 1,000 posts per address per 5 minutes, with size and field caps. Logs hold an id prefix, a state and a size, never an email or words.
 
@@ -47,6 +49,8 @@ See `.env.example`.
 ## The survey email
 
 `emails/nps-survey.html` and `.txt` are the email that goes out one week after the workshop, as one Gmail draft with people in bcc. Both are served at `/emails/nps-survey.html` and `/emails/nps-survey.txt`, so the session that drafts the email reads the exact text. The numbers in it link to `/nps?s=N`. A number from the email counts only after the person taps, types or moves the mouse on the page, so a mail scanner that opens the link never counts.
+
+The email is tables and inline styles only, so it holds up in Gmail and Outlook. The numbers are two small tables that sit in one row on a computer and stack as 0 to 5 over 6 to 10 on a phone, each number 44 by 48. The two face icons are `emails/face-low.png` and `emails/face-high.png`.
 
 ## Tests
 

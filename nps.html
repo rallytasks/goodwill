@@ -6,70 +6,116 @@
 <meta name="robots" content="noindex">
 <title>Two questions · AI enablement for Goodwill</title>
 <style>
-  :root { --ink: #12284C; --soft: #55606F; --brand: #1A4790; --line: #D5DDEA; --bg: #F3F6FB; --tint: #EAF0F9; --danger: #8B1E28; --focus: #C26A00; }
+  :root { --ink: #12284C; --soft: #55606F; --brand: #1A4790; --brand-deep: #12366F; --line: #DCE3EE; --bg: #EBF0F9; --orange: #E89831; --pro: #1A4790; --pro-tint: #EBF0F9; --pas: #5F6E87; --pas-tint: #EEF1F5; --det: #B4532A; --det-tint: #FBEFE7; --danger: #8B1E28; --focus: #C26A00; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body { margin: 0; font-family: Inter, 'Segoe UI', -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; font-size: 17px; }
-  .wrap { max-width: 640px; margin: 0 auto; padding: 36px 20px 56px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
-  .whois { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
-  .face { flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #C9D6EE; }
-  .whois b { display: block; font-size: 18px; line-height: 1.25; }
-  .whois span { color: var(--soft); font-weight: 600; font-size: 16px; }
-  h1 { font-size: clamp(22px, 5.6vw, 28px); line-height: 1.2; letter-spacing: -.01em; margin: 0 0 20px; text-wrap: balance; }
+  body { margin: 0; font-family: Inter, 'Segoe UI', -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  .ic { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .band { height: 8px; background: linear-gradient(to bottom, var(--brand) 0 6px, var(--orange) 6px); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 64px 20px 80px; }
+  .card { background: #fff; border-radius: 24px; padding: 48px 56px 44px; box-shadow: 0 1px 2px rgba(18, 40, 76, .06), 0 16px 48px rgba(18, 40, 76, .10); }
+  .whois { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+  .face { flex: none; width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #C9D6EE; }
+  .whois b { display: block; font-size: 17px; line-height: 1.25; }
+  .whois span { color: var(--soft); font-size: 15px; }
+  .steps { display: flex; gap: 6px; margin-left: auto; }
+  .steps i { width: 32px; height: 5px; border-radius: 3px; background: var(--line); transition: background .2s; }
+  .steps i.on { background: var(--brand); }
+  h1 { font-size: clamp(24px, 6.2vw, 36px); line-height: 1.18; letter-spacing: -.02em; margin: 0 0 36px; text-wrap: balance; }
   h1:focus { outline: none; }
   .scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; }
-  .scale button { min-height: 52px; padding: 0; border: 2px solid var(--brand); border-radius: 10px; background: #fff; color: var(--brand); font: inherit; font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; cursor: pointer; }
-  .scale button:hover { background: var(--tint); }
-  .scale button[aria-pressed="true"] { background: var(--brand); color: #fff; }
-  button:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .hint { display: block; margin: 12px 0 0; font-size: 15px; color: var(--soft); }
+  .scale button { min-height: 60px; padding: 0; border: 1.5px solid var(--c); border-radius: 12px; background: var(--t); color: var(--ink); font: inherit; font-weight: 700; font-size: 19px; font-variant-numeric: tabular-nums; cursor: pointer; transition: transform .12s, background .12s, color .12s, box-shadow .12s; }
+  .scale .det { --c: var(--det); --t: var(--det-tint); } .scale .pas { --c: var(--pas); --t: var(--pas-tint); } .scale .pro { --c: var(--pro); --t: var(--pro-tint); }
+  .scale button:hover, .scale button[aria-pressed="true"] { background: var(--c); color: #fff; }
+  .scale button:hover { transform: translateY(-3px); box-shadow: 0 8px 16px rgba(18, 40, 76, .18); }
+  .scale button:active { transform: none; box-shadow: none; }
+  .scale button[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); }
+  button:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .hint { display: block; margin: 16px 0 0; font-size: 15px; color: var(--soft); }
+  .ends { display: flex; justify-content: space-between; gap: 4px 12px; }
+  .ends span { display: inline-flex; align-items: center; gap: 6px; }
+  .ends span:first-child { color: #8F3F1D; } .ends span:last-child { color: var(--pro); }
+  .note { display: flex; align-items: flex-start; gap: 8px; margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+  .note .ic { margin-top: 1px; color: var(--brand); }
   .hint.err { color: var(--danger); font-weight: 600; }
-  textarea { display: block; width: 100%; min-height: 132px; padding: 12px 14px; border: 2px solid #76839A; border-radius: 10px; font: inherit; color: inherit; background: #fff; resize: vertical; }
-  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 16px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 10px; border: 2px solid transparent; background: var(--brand); color: #fff; font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
-  .btn:hover { background: #12366F; }
+  #n { display: inline-block; min-width: 1.6em; padding: 0 .35em; border-radius: 10px; background: var(--brand); color: #fff; text-align: center; font-variant-numeric: tabular-nums; }
+  #n.det { background: var(--det); } #n.pas { background: var(--pas); }
+  textarea { display: block; width: 100%; min-height: 148px; padding: 14px 16px; border: 1.5px solid #7C8AA5; border-radius: 12px; font: inherit; color: inherit; background: #fff; resize: vertical; }
+  textarea::placeholder { color: var(--soft); opacity: 1; }
+  textarea:focus { border-color: var(--brand); }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 20px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 36px; border-radius: 28px; border: 0; background: var(--brand); color: #fff; font: inherit; font-weight: 700; font-size: 17px; text-decoration: none; cursor: pointer; transition: background .12s; }
+  .btn:hover { background: var(--brand-deep); }
   .btn:disabled { opacity: .55; cursor: default; }
-  .linkish { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; background: none; border: 0; font: inherit; color: var(--brand); text-decoration: underline; cursor: pointer; }
-  .thanks p { margin: 0; }
-  @media (max-width: 560px) {
-    .wrap { padding-top: 24px; }
-    .card { padding: 20px 16px; }
-    .scale { grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .linkish { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 0; background: none; border: 0; font: inherit; font-size: 16px; color: var(--brand); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .thanks { text-align: center; padding: 8px 0 4px; }
+  .thanks .heart { display: grid; place-items: center; width: 88px; height: 88px; margin: 0 auto 24px; border-radius: 50%; background: #FDF3E4; color: #B4532A; }
+  .thanks .heart .ic { width: 44px; height: 44px; }
+  .thanks h1 { margin-bottom: 10px; }
+  .thanks p { margin: 0; color: var(--soft); font-size: 18px; }
+  .thanks .acts { flex-direction: column; margin-top: 32px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .moved { animation: rise .28s ease both; }
+    .moved .heart { animation: pop .5s .1s cubic-bezier(.3, 1.6, .5, 1) both; }
+  }
+  @keyframes rise { from { transform: translateY(8px); } to { transform: none; } }
+  @keyframes pop { from { transform: scale(.6); } to { transform: none; } }
+  @media (max-width: 640px) {
+    .wrap { padding: 20px 16px 40px; }
+    .card { padding: 20px 16px 24px; border-radius: 20px; }
+    .whois { margin-bottom: 20px; }
+    h1 { margin-bottom: 20px; }
+    .scale { grid-template-columns: repeat(12, 1fr); }
+    .scale button { grid-column: span 2; min-height: 52px; }
+    .scale button:nth-child(7) { grid-column: 2 / span 2; }
+    .scale button:hover { transform: none; }
+    .hint { margin-top: 12px; }
+    .note { margin-top: 20px; padding-top: 16px; }
+    textarea { min-height: 132px; }
+    .acts { margin-top: 16px; }
+    .btn { flex: 1 1 100%; min-height: 52px; }
+    .acts .linkish { margin: 0 auto; }
+    .thanks .btn { flex: none; width: 100%; padding: 0 16px; }
   }
 </style>
 </head>
 <body>
+<div class="band"></div>
 <main class="wrap">
   <section class="card" aria-label="Two questions from Andy Downard">
     <div class="whois">
       <img class="face" src="/andy.jpg" alt="Andy Downard" width="56" height="56">
       <div><b>Andy Downard</b><span id="count">Question 1 of 2</span></div>
+      <div class="steps" aria-hidden="true"><i id="dot1"></i><i id="dot2"></i></div>
     </div>
 
     <div id="step1">
       <h1 id="q1" tabindex="-1">Based on your experience with AI enablement, how likely are you to recommend it to a friend?</h1>
       <div class="scale" id="scale" role="group" aria-labelledby="q1"></div>
-      <span class="hint">0 is not likely. 10 is extremely likely.</span>
+      <span class="hint ends"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.5M15 9.5v.5M8.5 16c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/></svg>0 is not likely.</span> <span>10 is extremely likely.<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.5M15 9.5v.5M8.5 14c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg></span></span>
     </div>
 
     <form id="step2" hidden novalidate>
       <h1 id="q2" tabindex="-1">Tell me why you chose <span id="n"></span>.</h1>
-      <textarea id="why" aria-labelledby="q2" maxlength="1000" rows="5"></textarea>
+      <textarea id="why" aria-labelledby="q2" maxlength="1000" rows="5" placeholder="A sentence or two is plenty."></textarea>
       <span class="hint err" id="err" role="alert" hidden>That didn't send. Check your connection and press Send again.</span>
       <div class="acts">
-        <button class="btn" id="send" type="submit">Send</button>
-        <button class="linkish" id="back" type="button">Change my number</button>
+        <button class="btn" id="send" type="submit">Send<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10 14M21 3l-6.5 18-4.5-7-7-4.5z"/></svg></button>
+        <button class="linkish" id="back" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6l-6 6 6 6M4 12h16"/></svg>Change my number</button>
       </div>
     </form>
 
     <div id="step3" class="thanks" hidden>
+      <div class="heart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></div>
       <h1 id="q3" tabindex="-1">Thank you.</h1>
-      <p>Your answers went to Andy. <a href="/nps">See how everyone answered</a>.</p>
-      <button class="linkish" id="again" type="button">Change my answers</button>
+      <p>Your answers went to Andy. They mean a lot.</p>
+      <div class="acts">
+        <a class="btn" href="/nps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20v-10M3 20h18"/></svg>See how everyone answered</a>
+        <button class="linkish" id="again" type="button">Change my answers</button>
+      </div>
     </div>
 
-    <span class="hint" id="anon">Your comment shows on the shared results page without your name.</span>
+    <p class="hint note" id="anonrow"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span id="anon">Your comment shows on the shared results page without your name.</span></p>
   </section>
 </main>
 <script>
@@ -91,18 +137,21 @@
     unsaved = false;
   };
 
+  const band = n => (n >= 9 ? 'pro' : n >= 7 ? 'pas' : 'det');   // the three groups the score is built from
   for (let n = 0; n <= 10; n++) {
     const b = document.createElement('button');
-    b.type = 'button'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', n + ' out of 10');
+    b.type = 'button'; b.textContent = n; b.className = band(n); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', n + ' out of 10');
     b.addEventListener('click', () => pick(n, false));
     $('scale').append(b);
   }
   function show(step, focus) {
     $('step1').hidden = step !== 1; $('step2').hidden = step !== 2; $('step3').hidden = step !== 3;
     $('count').textContent = step === 1 ? 'Question 1 of 2' : step === 2 ? 'Question 2 of 2' : 'Done';
-    $('anon').hidden = step === 3;
+    $('dot1').className = 'on'; $('dot2').className = step > 1 ? 'on' : '';
+    $('anonrow').hidden = step === 3;
     [...$('scale').children].forEach((b, n) => b.setAttribute('aria-pressed', String(n === score)));
-    if (step === 2) { $('n').textContent = score; $('why').value = why; $('err').hidden = true; }
+    if (step === 2) { $('n').textContent = score; $('n').className = band(score); $('why').value = why; $('err').hidden = true; }
+    ['step1', 'step2', 'step3'].forEach(k => $(k).classList.toggle('moved', !!focus && k === 'step' + step));   // only a person's own step moves, so a page opened by a mail scanner stays still
     if (focus) $('q' + step).focus();
   }
   function pick(n, fromLink) {
@@ -111,7 +160,10 @@
     show(2, !fromLink);
   }
   const confirmScore = () => { if (unsaved && score !== null) post().catch(() => {}); };
-  ['pointerdown', 'keydown', 'touchstart', 'mousemove'].forEach(ev => addEventListener(ev, confirmScore, { passive: true }));
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, confirmScore, { passive: true }));
+  // A mouse counts once it is seen in two different places. A browser can report a still mouse when the page lays out, and that is not a person.
+  let seen = null;
+  addEventListener('mousemove', (e) => { if (!seen) seen = [e.screenX, e.screenY]; else if (seen[0] !== e.screenX || seen[1] !== e.screenY) confirmScore(); }, { passive: true });
 
   $('why').addEventListener('input', () => { why = $('why').value; keep(); });
   $('step2').addEventListener('submit', async (e) => {
@@ -129,7 +181,8 @@
   else if (sent) show(3, false);
   else if (score !== null) show(2, false);
   else show(1, false);
-  if (TOKEN) $('anon').textContent = 'Andy sees your name with your answer. Everyone else sees your comment without your name.';
+  if (TOKEN) $('anon').textContent = TOKEN.split('.').length === 3 ? 'Your name shows with your answer on the shared results page.'   // this link carries the person's name
+    : 'Andy sees your name with your answer. Everyone else sees your comment without your name.';
 })();
 </script>
 </body>

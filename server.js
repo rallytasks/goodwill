@@ -52,7 +52,7 @@ const REDIRECTS = {
 const ALLOWED = new Set(['index.html', 'skill.html', 'one-pager.html', 'nps.html', 'Goodwill-Operating-System-one-pager.pdf',
   'skills/interview-me.md', 'skills/starter-instructions.md', 'skills/red-team.md',
   'claude-instructions.txt', 'vendor/elevenlabs-client.js', 'vendor/xlsx.full.min.js', 'andy.jpg',
-  'emails/nps-survey.html', 'emails/nps-survey.txt']);   // the survey email, so the session that drafts it reads the exact text
+  'emails/nps-survey.html', 'emails/nps-survey.txt', 'emails/face-low.png', 'emails/face-high.png']);   // the survey email, so the session that drafts it reads the exact text
 // One interview page per person: goodwill.thriftly.com/<slug>. Agent IDs live in people.json.
 // /new is the same page for anyone: it asks for an email.
 const PEOPLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'people.json'), 'utf8'));
@@ -162,27 +162,38 @@ function saveTalk(req, res) {
 // Per-person survey links: the token names the email and is signed with TALKS_KEY, so nobody can vote as someone else.
 const b64u = s => Buffer.from(s, 'utf8').toString('base64url');
 const sig = (what) => crypto.createHmac('sha256', TALKS_KEY).update(what).digest('hex');
-const npsToken = (email) => b64u(email.toLowerCase()) + '.' + sig('nps:' + email.toLowerCase()).slice(0, 20);
-function tokenEmail(t) {
-  if (!TALKS_KEY || TALKS_KEY.length < 24 || typeof t !== 'string' || t.length > 400) return '';
-  const [e, s] = t.split('.');
-  if (!e || !s) return '';
-  let email = '';
-  try { email = Buffer.from(e, 'base64url').toString('utf8').toLowerCase(); } catch (err) { return ''; }
-  if (!EMAIL.test(email)) return '';
-  const want = Buffer.from(sig('nps:' + email).slice(0, 20)), got = Buffer.from(s);
-  return want.length === got.length && crypto.timingSafeEqual(want, got) ? email : '';
+const cleanName = (v) => str(v, 80).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim();
+// With a name the token is email.name.signature, and the signature covers both, so neither can be swapped.
+const npsToken = (email, name) => {
+  const e = email.toLowerCase();
+  return name ? `${b64u(e)}.${b64u(name)}.${sig('nps:' + e + '\n' + name).slice(0, 20)}` : `${b64u(e)}.${sig('nps:' + e).slice(0, 20)}`;
+};
+// Who a token names: { email, name }, or null when it is not one this server signed. Links sent before names were added have no name.
+function tokenWho(t) {
+  if (!TALKS_KEY || TALKS_KEY.length < 24 || typeof t !== 'string' || t.length > 400) return null;
+  const parts = t.split('.');
+  if ((parts.length !== 2 && parts.length !== 3) || parts.some(x => !x)) return null;
+  let email = '', name = '';
+  try {
+    email = Buffer.from(parts[0], 'base64url').toString('utf8').toLowerCase();
+    if (parts.length === 3) name = Buffer.from(parts[1], 'base64url').toString('utf8');
+  } catch (err) { return null; }
+  if (!EMAIL.test(email) || (parts.length === 3 && (!name || cleanName(name) !== name))) return null;
+  const want = Buffer.from(sig(name ? 'nps:' + email + '\n' + name : 'nps:' + email).slice(0, 20)), got = Buffer.from(parts[parts.length - 1]);
+  return want.length === got.length && crypto.timingSafeEqual(want, got) ? { email, name } : null;
 }
 // One answer per person: the same email always maps to the same record.
 const emailId = (email) => { const h = sig('npsid:' + email); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`; };
 function saveNps(req, res) {
   posted(req, res, 8 * 1024, (b, size) => {
     let id = str(b && b.id, 40); const score = b && b.score;
-    let email = '';
-    if (b && b.t !== undefined) { email = tokenEmail(b.t); if (!email) return text(res, 400, 'Bad request'); id = emailId(email); }
+    // The name and email come only from the signed token. Anything the page sends in their place is ignored.
+    let email = '', name = '';
+    if (b && b.t !== undefined) { const who = tokenWho(b.t); if (!who) return text(res, 400, 'Bad request'); email = who.email; name = who.name; id = emailId(email); }
     if (!ID.test(id) || !Number.isInteger(score) || score < 0 || score > 10) return text(res, 400, 'Bad request');
     const rec = { id, score, why: str(b.why, 1000).trim() };
     if (email) rec.email = email;
+    if (name) rec.name = name;
     store(res, NPS_DIR, rec, MAX_NPS, 'answer', size);
   });
 }
@@ -231,9 +242,9 @@ function surveyHtml() {
   const pro = recs.filter(r => r.score >= 9).length, det = recs.filter(r => r.score <= 6).length, pas = recs.length - pro - det;
   const nps = Math.round((pro - det) / recs.length * 100);
   const n = (k, one, many) => k + ' ' + (k === 1 ? one : many);
-  const rows = recs.map(r => `<li class="ans"><b class="${r.score >= 9 ? 'pro' : r.score <= 6 ? 'det' : ''}">${r.score}</b><span>${r.why ? esc(r.why) : '<i>No comment</i>'}${r.email ? `<br><i>${esc(r.email)}</i>` : ''}</span><time>${esc(monthDay(r.at))}</time></li>`).join('\n');
+  const rows = recs.map(r => `<li class="ans"><b class="${r.score >= 9 ? 'pro' : r.score <= 6 ? 'det' : ''}">${r.score}</b><span>${r.why ? esc(r.why) : '<i>No comment</i>'}${r.email ? `<br><i>${r.name ? esc(r.name) + ', ' : ''}${esc(r.email)}</i>` : ''}</span><time>${esc(monthDay(r.at))}</time></li>`).join('\n');
   return `<h1>Survey</h1>
-<p class="sub"><b class="nps">NPS ${nps}</b> from ${n(recs.length, 'answer', 'answers')}${total > recs.length ? ' (the newest of ' + total + ')' : ''}. ${n(pro, 'promoter', 'promoters')} (9 or 10), ${n(pas, 'passive', 'passives')} (7 or 8), ${n(det, 'detractor', 'detractors')} (0 to 6). Answers from a personal link show the email here only.</p>
+<p class="sub"><b class="nps">NPS ${nps}</b> from ${n(recs.length, 'answer', 'answers')}${total > recs.length ? ' (the newest of ' + total + ')' : ''}. ${n(pro, 'promoter', 'promoters')} (9 or 10), ${n(pas, 'passive', 'passives')} (7 or 8), ${n(det, 'detractor', 'detractors')} (0 to 6). Answers from a personal link show the email here only. The shared page shows the name.</p>
 <ul>
 ${rows}
 </ul>
@@ -310,77 +321,166 @@ document.addEventListener('click', async (e) => {
   }
 }
 
-// The shared results page at /nps: everyone can see the score and the comments, never a name or email.
+// Line icons, one style: 24 by 24, 1.8 stroke, round ends, in the color of the text around them.
+const ICONS = {
+  low: '<circle cx="12" cy="12" r="9"/><path d="M9 9.5v.5M15 9.5v.5M8.5 16c1-1.3 2.2-2 3.5-2s2.5.7 3.5 2"/>',
+  mid: '<circle cx="12" cy="12" r="9"/><path d="M9 9.5v.5M15 9.5v.5M8.5 15h7"/>',
+  high: '<circle cx="12" cy="12" r="9"/><path d="M9 9.5v.5M15 9.5v.5M8.5 14c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.4-3.4 2.8-5.2 6-5.2s5.6 1.8 6 5.2M15.5 4.9a3.2 3.2 0 0 1 0 6.2M17.5 15.2c2 .7 3.2 2.3 3.5 4.8"/>',
+  chat: '<path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-8l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/>',
+  trend: '<path d="M3 17l5.5-6 4 3.5L20 6M14.5 6H20v5.5"/>',
+  bars: '<path d="M5 20v-6M12 20V4M19 20v-10M3 20h18"/>',
+  gauge: '<path d="M4 17a8.5 8.5 0 1 1 16 0M12 13l4-5"/><circle cx="12" cy="14" r="1.3"/>',
+  pen: '<path d="M4 20l1-4.5L16.5 4a2 2 0 0 1 3 0l.5.5a2 2 0 0 1 0 3L8.5 19z"/><path d="M14.5 6l3.5 3.5"/>',
+  person: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.3-5.5 7-5.5s6.4 1.9 7 5.5"/>',
+};
+const icon = (k, size = 20) => `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+// The shared results page at /nps: the score, the split, and each comment with the name of the person who wrote it. Never an email.
 function npsDashboard(res) {
   const { recs } = newest(NPS_DIR, 1000);
   const n = recs.length;
   const counts = Array.from({ length: 11 }, (_, s) => recs.filter(r => r.score === s).length);
   const pro = counts[9] + counts[10], det = counts.slice(0, 7).reduce((a, b) => a + b, 0), pas = n - pro - det;
   const nps = n ? Math.round((pro - det) / n * 100) : null;
+  const signed = v => (v > 0 ? '+' + v : String(v));
   const top = Math.max(1, ...counts);
   const cls = s => (s >= 9 ? 'pro' : s >= 7 ? 'pas' : 'det');
+  const face = { pro: 'high', pas: 'mid', det: 'low' }, one = { pro: 'Promoter', pas: 'Passive', det: 'Detractor' };
   const bars = counts.map((c, s) => `<div class="col ${cls(s)}"><span class="c">${c || ''}</span><i style="height:${Math.round(c / top * 100)}%"></i><b>${s}</b></div>`).join('');
   const pct = k => (n ? Math.round(k / n * 100) : 0);
-  const share = n ? `<div class="share" role="img" aria-label="${pct(pro)}% promoters, ${pct(pas)}% passives, ${pct(det)}% detractors">
-    ${pro ? `<span class="pro" style="flex:${pro}">Promoters ${pct(pro)}%</span>` : ''}${pas ? `<span class="pas" style="flex:${pas}">Passives ${pct(pas)}%</span>` : ''}${det ? `<span class="det" style="flex:${det}">Detractors ${pct(det)}%</span>` : ''}</div>` : '';
+  const many = (k, a, more) => `${k} ${k === 1 ? a : more}`;
+  const sum = `${many(pro, 'promoter', 'promoters')} (9 or 10), ${many(pas, 'passive', 'passives')} (7 or 8) and ${many(det, 'detractor', 'detractors')} (0 to 6)`;
+  // Three parts, each labeled where it sits: no legend to look up.
+  const seg = (k, name, range, c) => `<div class="seg ${k}"><p class="who">${icon(face[k], 28)}<span><b>${name}</b> <span>${range}</span></span></p><p class="num"><b>${pct(c)}%</b> <span>${many(c, 'answer', 'answers')}</span></p><div class="track"><i style="width:${pct(c)}%"></i></div></div>`;
+  const split = seg('pro', 'Promoters', '9 or 10', pro) + seg('pas', 'Passives', '7 or 8', pas) + seg('det', 'Detractors', '0 to 6', det);
+  // The score after each answer, oldest first, as one small line.
+  let trend = '';
+  if (n >= 3) {
+    let p = 0, d = 0;
+    const run = recs.slice().reverse().map((r, i) => { if (r.score >= 9) p++; else if (r.score <= 6) d++; return Math.round((p - d) / (i + 1) * 100); });
+    const lo = Math.min(...run), hi = Math.max(...run), span = Math.max(1, hi - lo), W = 240, H = 56;
+    const pts = run.map((v, i) => [(5 + i / (run.length - 1) * (W - 10)).toFixed(1), (5 + (hi - v) / span * (H - 10)).toFixed(1)]);
+    const end = pts[pts.length - 1];
+    trend = `<figure class="trend"><figcaption>${icon('trend')}<span>From <b>${signed(run[0])}</b> to <b>${signed(nps)}</b> as answers came in</span></figcaption><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="The score after each answer, from ${signed(run[0])} to ${signed(nps)}"><polyline points="${pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="#1A4790" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${end[0]}" cy="${end[1]}" r="4.5" fill="#E89831" stroke="#12284C" stroke-width="1.5"/></svg></figure>`;
+  }
   const said = recs.filter(r => r.why);
-  const rows = said.map(r => `<li><b class="${cls(r.score)}">${r.score}</b><p>${esc(r.why)}</p><time>${esc(monthDay(r.at))}</time></li>`).join('\n');
+  const initials = name => name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const rows = said.map(r => {
+    const k = cls(r.score), name = cleanName(r.name);
+    return `<li><span class="badge ${k}" aria-label="Score ${r.score}">${r.score}</span><div><p class="by"><span class="av">${name ? esc(initials(name)) : icon('person', 18)}</span><b>${name ? esc(name) : 'Unknown'}</b><span class="tag ${k}">${icon(face[k], 18)}${one[k]}</span><time>${esc(monthDay(r.at))}</time></p><p class="said">${esc(r.why)}</p></div></li>`;
+  }).join('\n');
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
 <title>Survey results · Goodwill Operating System</title>
 <style>
-  :root { --ink: #12284C; --soft: #55606F; --brand: #1A4790; --line: #D5DDEA; --pro: #1A4790; --pas: #8A96A8; --det: #B4532A; --focus: #C26A00; }
+  :root { --ink: #12284C; --soft: #55606F; --brand: #1A4790; --line: #DCE3EE; --tint: #EBF0F9; --orange: #E89831; --pro: #1A4790; --pro-tint: #EBF0F9; --pas: #5F6E87; --pas-tint: #EEF1F5; --det: #B4532A; --det-tint: #FBEFE7; --focus: #C26A00; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Inter, 'Segoe UI', -apple-system, Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; font-size: 17px; }
-  main { max-width: 820px; margin: 0 auto; padding: 0 20px 64px; }
-  .band { height: 6px; background: linear-gradient(90deg, #1A4790 0 70%, #E07B00 70%); }
-  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 32px 0 24px; border-bottom: 1px solid var(--line); }
-  .kick { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--soft); }
-  h1 { margin: 0; font-size: clamp(26px, 5vw, 34px); line-height: 1.15; letter-spacing: -.01em; }
-  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: var(--brand); color: #fff; font-weight: 700; text-decoration: none; }
-  .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 28px 0 8px; }
-  .big { font-size: 96px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
-  .hero p { margin: 0; color: var(--soft); max-width: 420px; }
-  .hero p b { color: var(--ink); }
-  h2 { font-size: 15px; font-weight: 700; color: var(--soft); margin: 36px 0 12px; }
-  .share { display: flex; height: 40px; gap: 2px; }
-  .share span { display: flex; align-items: center; padding: 0 10px; min-width: 0; overflow: hidden; white-space: nowrap; color: #fff; font-size: 14px; font-weight: 700; }
-  .share .pro { background: var(--pro); } .share .pas { background: var(--pas); } .share .det { background: var(--det); }
-  .dist { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; height: 180px; border-bottom: 1px solid var(--ink); }
+  body { margin: 0; font-family: Inter, 'Segoe UI', -apple-system, Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; font-size: 17px; -webkit-font-smoothing: antialiased; }
+  .ic { flex: none; vertical-align: -4px; }
+  .band { height: 8px; background: linear-gradient(to bottom, var(--brand) 0 6px, var(--orange) 6px); }
+  main { max-width: 960px; margin: 0 auto; padding: 0 32px 96px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 24px; padding: 56px 0 0; }
+  .kick { display: inline-block; margin: 0 0 12px; padding-top: 12px; border-top: 4px solid var(--orange); font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--brand); }
+  h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); line-height: 1.12; letter-spacing: -.02em; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 26px; background: var(--brand); color: #fff; font-weight: 700; text-decoration: none; }
+  .btn:hover { background: #12366F; }
+  .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 32px 88px; align-items: end; padding: 72px 0 0; }
+  .lab { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-weight: 700; color: var(--brand); }
+  .big { display: block; font-size: clamp(120px, 30vw, 224px); line-height: .82; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.05em; margin-left: -.04em; color: var(--ink); }
+  .facts { display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-end; padding-bottom: 6px; }
+  .fact { margin: 0; color: var(--soft); line-height: 1.2; }
+  .fact .ic { display: block; margin-bottom: 10px; color: var(--brand); }
+  .fact b { display: block; font-size: 36px; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .trend { margin: 0; flex: 1 1 240px; }
+  .trend figcaption { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; color: var(--soft); }
+  .trend figcaption .ic { color: var(--brand); }
+  .trend figcaption b { color: var(--ink); }
+  .trend svg { display: block; overflow: visible; max-width: 100%; }
+  .split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 72px; }
+  .seg { padding-top: 20px; border-top: 4px solid; }
+  .seg.pro { border-color: var(--pro); color: var(--pro); } .seg.pas { border-color: var(--pas); color: var(--pas); } .seg.det { border-color: var(--det); color: var(--det); }
+  .seg p { margin: 0; }
+  .who { display: flex; align-items: center; gap: 10px; line-height: 1.25; }
+  .who b { display: block; color: var(--ink); }
+  .who span span { font-size: 14px; color: var(--soft); }
+  .num { margin-top: 16px !important; color: var(--soft); }
+  .num b { font-size: 44px; line-height: 1; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .track { height: 8px; margin-top: 16px; border-radius: 4px; background: var(--tint); overflow: hidden; }
+  .track i { display: block; height: 100%; border-radius: 4px; background: currentColor; }
+  h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; letter-spacing: -.01em; margin: 88px 0 24px; }
+  h2 .ic { color: var(--brand); }
+  h2 small { font-size: 15px; font-weight: 400; color: var(--soft); }
+  .dist { display: grid; grid-template-columns: repeat(11, 1fr); gap: 10px; height: 180px; border-bottom: 1px solid var(--ink); }
   .col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
-  .col i { display: block; width: 100%; min-height: 0; }
+  .col i { display: block; width: 100%; max-width: 52px; min-height: 0; border-radius: 4px 4px 0 0; }
   .col.pro i { background: var(--pro); } .col.pas i { background: var(--pas); } .col.det i { background: var(--det); }
-  .col .c { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
-  .col b { position: absolute; bottom: -26px; font-size: 14px; color: var(--soft); font-weight: 600; }
-  .axis { display: flex; justify-content: space-between; margin-top: 30px; font-size: 14px; color: var(--soft); }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); align-items: baseline; }
-  li b { font-size: 20px; font-variant-numeric: tabular-nums; }
-  li b.pro { color: var(--pro); } li b.pas { color: var(--soft); } li b.det { color: var(--det); }
-  li p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  li time, .empty, .note { color: var(--soft); font-size: 15px; }
-  .note { margin-top: 28px; }
-  @media (max-width: 560px) { .big { font-size: 72px; } .dist { gap: 3px; height: 140px; } }
+  .col .c { font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+  .col b { position: absolute; bottom: -28px; font-size: 15px; color: var(--soft); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .axis { display: flex; justify-content: space-between; margin-top: 40px; font-size: 15px; color: var(--soft); }
+  .axis span { display: flex; align-items: center; gap: 6px; }
+  .axis span:first-child { color: var(--det); } .axis span:last-child { color: var(--pro); }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  li { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(18, 40, 76, .04); }
+  .badge { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; color: #fff; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .badge.pro { background: var(--pro); } .badge.pas { background: var(--pas); } .badge.det { background: var(--det); }
+  .by { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; }
+  .av { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--brand); font-size: 12px; font-weight: 700; }
+  .av .ic { vertical-align: 0; }
+  .tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 6px; border-radius: 14px; font-size: 14px; font-weight: 600; }
+  .tag .ic { vertical-align: 0; }
+  .tag.pro { background: var(--pro-tint); color: var(--pro); } .tag.pas { background: var(--pas-tint); color: #47546B; } .tag.det { background: var(--det-tint); color: #8F3F1D; }
+  .by time { margin-left: auto; color: var(--soft); font-size: 15px; }
+  .said { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 64ch; font-size: 18px; line-height: 1.5; }
+  .empty { margin: 72px 0 0; padding: 64px 24px; border-radius: 20px; background: var(--tint); text-align: center; }
+  .empty .ic { color: var(--brand); }
+  .empty b { display: block; margin-top: 12px; font-size: 24px; letter-spacing: -.01em; }
+  .none { margin: 0; color: var(--soft); }
+  .note { margin: 72px 0 0; padding-top: 20px; border-top: 1px solid var(--line); max-width: 64ch; color: var(--soft); font-size: 15px; }
+  @media (max-width: 720px) {
+    main { padding: 0 20px 64px; }
+    header { padding-top: 32px; }
+    .btn { width: 100%; justify-content: center; }
+    .hero { grid-template-columns: 1fr; padding-top: 48px; gap: 36px; }
+    .facts { gap: 24px 40px; }
+    .trend { flex-basis: 100%; }
+    .split { grid-template-columns: 1fr; gap: 28px; margin-top: 48px; }
+    .seg { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: center; }
+    .num { margin-top: 0 !important; text-align: right; }
+    .num b { font-size: 32px; display: block; margin: 0 0 2px; }
+    .track { grid-column: 1 / -1; }
+    h2 { margin: 64px 0 20px; }
+    .dist { gap: 4px; height: 140px; }
+    li { grid-template-columns: 44px 1fr; gap: 14px; padding: 18px 16px; }
+    .badge { width: 44px; height: 44px; border-radius: 12px; font-size: 20px; }
+    .said { font-size: 17px; }
+    h2 small { display: none; }
+    .trend figcaption { font-size: 15px; }
+    .by time { order: 2; }
+    .tag { order: 3; }
+    .by b { max-width: calc(100% - 110px); overflow-wrap: anywhere; }
+  }
 </style></head><body><div class="band"></div><main>
-<header><div><p class="kick">GOODWILL OPERATING SYSTEM</p><h1>How the AI sessions landed</h1></div><a class="btn" href="/nps/answer">Answer the survey</a></header>
-${n ? `<section class="hero" aria-label="Net Promoter Score"><span class="big">${nps > 0 ? '+' + nps : nps}</span><p><b>Net Promoter Score</b> from ${n} ${n === 1 ? 'answer' : 'answers'}: ${pro} ${pro === 1 ? 'promoter' : 'promoters'} (9 or 10), ${pas} ${pas === 1 ? 'passive' : 'passives'} (7 or 8) and ${det} ${det === 1 ? 'detractor' : 'detractors'} (0 to 6).</p></section>
-<h2>Share of answers</h2>${share}
-<h2>Every score, 0 to 10</h2><div class="dist" role="img" aria-label="Answers by score">${bars}</div><div class="axis"><span>Not likely</span><span>Extremely likely</span></div>
-<h2>Why people chose their number${said.length ? ` (${said.length})` : ''}</h2>${said.length ? `<ul>${rows}</ul>` : '<p class="empty">No comments yet.</p>'}`
-  : '<p class="empty" style="padding-top:28px">No answers yet. Be the first.</p>'}
-<p class="note">The question: Based on your experience with AI enablement, how likely are you to recommend it to a friend? Comments show here without names.</p>
+<header><div><p class="kick">GOODWILL OPERATING SYSTEM</p><h1>How the AI sessions landed</h1></div><a class="btn" href="/nps/answer">${icon('pen')}Answer the survey</a></header>
+${n ? `<section class="hero" aria-label="Net Promoter Score ${signed(nps)} from ${many(n, 'answer', 'answers')}: ${sum}."><div><p class="lab">${icon('gauge', 22)}Net Promoter Score</p><span class="big">${signed(nps)}</span></div><div class="facts"><p class="fact">${icon('people', 26)}<b>${n}</b>${n === 1 ? 'answer' : 'answers'}</p><p class="fact">${icon('chat', 26)}<b>${said.length}</b>${said.length === 1 ? 'comment' : 'comments'}</p>${trend}</div></section>
+<div class="split">${split}</div>
+<h2>${icon('bars', 24)}Every answer, 0 to 10</h2><div class="dist" role="img" aria-label="Answers by score: ${counts.map((c, s) => `${s} chosen ${c} ${c === 1 ? 'time' : 'times'}`).join(', ')}">${bars}</div><div class="axis"><span>${icon('low', 18)}Not likely</span><span>Extremely likely${icon('high', 18)}</span></div>
+<h2>${icon('chat', 24)}Why people chose their number${said.length ? ` <small>${many(said.length, 'comment', 'comments')}</small>` : ''}</h2>${said.length ? `<ul>${rows}</ul>` : '<p class="none">No comments yet.</p>'}`
+  : `<p class="empty">${icon('chat', 40)}<b>No answers yet. Be the first.</b></p>`}
+<p class="note">The question: Based on your experience with AI enablement, how likely are you to recommend it to a friend? The score is the share of promoters minus the share of detractors. A comment from a personal link shows the name of the person who wrote it, never an email.</p>
 </main></body></html>`;
   send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }, html);
 }
 // Private: the survey email for one person, with links that carry their signed token.
-function npsEmail(res, to) {
+function npsEmail(res, to, who) {
   const email = String(to || '').trim().toLowerCase();
-  if (!EMAIL.test(email)) return text(res, 400, 'Give one address: ?to=name@example.org');
+  if (!EMAIL.test(email)) return text(res, 400, 'Give one address: ?to=name@example.org&name=First%20Last');
+  const name = cleanName(who);
   fs.readFile(path.join(ROOT, 'emails/nps-survey.html'), 'utf8', (err, html) => {
     if (err) return text(res, 500, 'Error');
-    const tok = npsToken(email);
-    const out = html.replace(/\/nps\?s=(\d{1,2})/g, (m, s) => `/nps?t=${tok}&amp;s=${s}`).replace(/https:\/\/goodwill\.thriftly\.com\/nps(?=["<\s])/g, `https://goodwill.thriftly.com/nps?t=${tok}`);
+    const tok = npsToken(email, name);
+    let out = html.replace(/\/nps\?s=(\d{1,2})/g, (m, s) => `/nps?t=${tok}&amp;s=${s}`).replace(/https:\/\/goodwill\.thriftly\.com\/nps(?=["<\s])/g, `https://goodwill.thriftly.com/nps?t=${tok}`);
+    if (name) out = out.replace("Hi, it's Andy", () => `Hi ${esc(name.split(' ')[0])}, it's Andy`).replace('Comments show on the shared results page without a name.', 'Your answer shows on the shared results page with your name.');
     send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }, out);
   });
 }
@@ -424,7 +524,7 @@ http.createServer((req, res) => {
   if (p.startsWith('/talks/')) {
     const [key, sub] = p.slice(7).split('/');
     if (!keyOk(key) || (sub !== undefined && sub !== 'emails' && sub !== 'nps-email') || p.slice(7).split('/').length > 2) return text(res, 404, 'Not found');
-    return sub === 'emails' ? emailsList(res) : sub === 'nps-email' ? npsEmail(res, url.searchParams.get('to')) : talksPage(res);
+    return sub === 'emails' ? emailsList(res) : sub === 'nps-email' ? npsEmail(res, url.searchParams.get('to'), url.searchParams.get('name')) : talksPage(res);
   }
   if (!isDu(req) && (p === '/nps' || p === '/nps/')) {
     if (!url.searchParams.has('s') && !url.searchParams.has('t')) return npsDashboard(res);

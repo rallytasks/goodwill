@@ -1,5 +1,5 @@
 """The server's save endpoint and Andy's private page, tested directly (no browser)."""
-import json, os, subprocess, sys, tempfile, time, urllib.request, urllib.error, uuid
+import json, os, re, subprocess, sys, tempfile, time, urllib.request, urllib.error, uuid
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # the repo root
 ORIGIN = 'https://goodwill.thriftly.com'
 KEY = 'test-key-0123456789abcdef0123456789'
@@ -308,11 +308,47 @@ with Server() as s:
     req('POST', '/nps', {'id': str(uuid.uuid4()), 'score': 3, 'why': 'Too fast <b>bold</b>'}); req('POST', '/nps', {'id': str(uuid.uuid4()), 'score': 8, 'why': ''})
     st, h, body = req('GET', '/nps', origin=None)
     check('the shared page shows the score and the split', '>+0<' not in body and '<span class="big">0</span>' in body and '1 promoter (9 or 10), 1 passive (7 or 8) and 1 detractor (0 to 6)' in body, body[body.find('class="hero"'):][:300])
+    check('the split is three labeled rows with shares that match', all(x in body for x in ('<b>Promoters</b> <span>9 or 10</span>', '<b>Passives</b> <span>7 or 8</span>', '<b>Detractors</b> <span>0 to 6</span>')) and body.count('<b>33%</b> <span>1 answer</span>') == 3)
+    check('the score line shows from three answers on', 'class="trend"' in body and 'from +100 to 0' in body, body[body.find('class="trend"'):][:200])
     check('the shared page never shows an email', 'pat@goodwill.example' not in body and '@' not in body.split('<main>')[1])
     check('the shared page escapes comments and skips empty ones', 'Too fast &lt;b&gt;bold&lt;/b&gt;' in body and '<b>bold</b>' not in body and body.count('<li>') == 2)
     check('the private page shows the email next to the answer', 'pat@goodwill.example' in req('GET', '/talks/' + KEY, origin=None)[2])
     st, h, mail = req('GET', '/talks/' + KEY + '/nps-email?to=Pat@Goodwill.example', origin=None)
     check('the private email builder signs every number link', st == 200 and mail.count('/nps?t=' + tok('pat@goodwill.example') + '&amp;s=') == 11 and 'nps?s=' not in mail, mail[:200])
+    check('the email is tables with inline styles, numbers 0 to 10 in order, no style block or script', '<style' not in mail and '<script' not in mail and [int(x) for x in re.findall(r'&amp;s=(\d+)"', mail)] == list(range(11)) and mail.count('<table') == 4 and 'class=' not in mail)
+    check('each number in the email is at least 44 by 44', mail.count('display:block;width:40px;height:44px;border:2px solid') == 11)
+    check('with no name the email greets nobody and promises no name', "Hi, it's Andy" in mail and 'without a name' in mail)
+    check('the email icons are served', req('GET', '/emails/face-low.png', origin=None)[0] == 200 and req('GET', '/emails/face-high.png', origin=None)[0] == 200)
+    # A name: the builder takes it, the token carries it, the answer keeps it, the shared page shows it.
+    def ntok(email, name):
+        e = email.lower(); b = lambda x: _b.urlsafe_b64encode(x.encode()).decode().rstrip('=')
+        return b(e) + '.' + b(name) + '.' + _h.new(KEY.encode(), ('nps:' + e + '\n' + name).encode(), _hl.sha256).hexdigest()[:20]
+    st, h, mail = req('GET', '/talks/' + KEY + '/nps-email?to=Sam.Lee@Goodwill.example&name=Sam%20%20Lee%20', origin=None)
+    t2 = ntok('sam.lee@goodwill.example', 'Sam Lee')
+    check('the email builder takes a name and signs it into every number link', st == 200 and mail.count('/nps?t=' + t2 + '&amp;s=') == 11, mail[:300])
+    check('the email greets the person by first name and says the name will show', "Hi Sam, it's Andy" in mail and 'Your answer shows on the shared results page with your name.' in mail and 'without a name' not in mail)
+    check('opening a named link saves nothing', req('GET', '/nps?t=' + t2 + '&s=10', origin=None)[0] == 200 and len(nps_files(s)) == 3)
+    st = req('POST', '/nps', {'t': t2, 'score': 10, 'why': 'Sam says hi.', 'name': 'Somebody Else', 'email': 'else@x.org'})[0]
+    g = [x for x in nps_files(s) if x.get('email') == 'sam.lee@goodwill.example']
+    check('a named link saves the name and email from the token, not from the page', st == 200 and len(g) == 1 and g[0].get('name') == 'Sam Lee' and g[0]['score'] == 10 and not any('Somebody' in json.dumps(x) for x in nps_files(s)), g)
+    body = req('GET', '/nps', origin=None)[2]; main = body.split('<main>')[1]
+    check('the shared page shows the name next to the score and comment', '<b>Sam Lee</b>' in main and 'Sam says hi.' in main and '>SL<' in main, main[main.find('<ul>'):][:400])
+    check('the shared page still never shows an email', '@' not in main and 'sam.lee' not in body and 'pat@goodwill.example' not in body)
+    check('an answer with no name shows Unknown', main.count('<b>Unknown</b>') == 2, main.count('<b>Unknown</b>'))
+    check('the private page shows the name and the email', 'Sam Lee, sam.lee@goodwill.example' in req('GET', '/talks/' + KEY, origin=None)[2])
+    b64 = lambda x: _b.urlsafe_b64encode(x.encode()).decode().rstrip('=')
+    e2, n2, s2 = t2.split('.')
+    bad = (('another name with a copied signature', e2 + '.' + b64('The Boss') + '.' + s2),
+           ('a name added to a link that had none', t1.split('.')[0] + '.' + b64('The Boss') + '.' + t1.split('.')[1]),
+           ('a name signed with the wrong key', b64('eve@x.org') + '.' + b64('The Boss') + '.' + _h.new(b'not-the-key', b'nps:eve@x.org\nThe Boss', _hl.sha256).hexdigest()[:20]),
+           ('another email under a signed name', b64('boss@goodwill.example') + '.' + n2 + '.' + s2),
+           ('the name dropped from a named link', e2 + '.' + s2),
+           ('a named token with no signature', e2 + '.' + n2), ('extra parts', t2 + '.x'))
+    for name, tt in bad:
+        check(f'refused: {name}', req('POST', '/nps', {'t': tt, 'score': 0, 'why': 'forged'})[0] == 400)
+    stt = req('POST', '/nps', {'id': str(uuid.uuid4()), 'score': 0, 'why': 'no token', 'name': 'The Boss', 'email': 'boss@goodwill.example'})[0]
+    body = req('GET', '/nps', origin=None)[2]
+    check('an answer with no token cannot set a name or email', stt == 200 and 'The Boss' not in body and 'boss@' not in body and not any(x.get('name') or x.get('email') for x in nps_files(s) if x['why'] == 'no token') and 'forged' not in body)
     check('the email builder is private', req('GET', '/talks/wrong-key-0123456789abcdef01/nps-email?to=a@b.org', origin=None)[0] == 404)
     check('the email builder wants one plain address', req('GET', '/talks/' + KEY + '/nps-email?to=a@b.org,c@d.org', origin=None)[0] == 400)
 
