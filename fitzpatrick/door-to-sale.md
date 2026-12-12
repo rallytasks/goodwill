@@ -1,5 +1,7 @@
 # Door to sale: getting started
 
+This is the starting point for Andy's AI, not a finished plan. Talk it through at https://goodwill.thriftly.com/fitzpatrick, push back on anything that's wrong, and leave with your updated version.
+
 ## What you wrote (summary of your one-pager)
 
 Product gets handled several times before it sells, which raises labor cost. Too much inventory sits in storage, which delays the sales floor and eats space. Stores aren't linked, so inventory can't move to where it sells best. Nobody can see product from donation to final disposition, so bottlenecks are hard to find. Good, Better, Best is trained and run differently from store to store. Your ideal: a product movement system from donation to sale or disposition, linked stores, product sent straight to the right channel, real-time tracking, and dashboards that improve flow, sales and labor cost.
