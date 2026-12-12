@@ -559,17 +559,14 @@ http.createServer((req, res) => {
     if (!url.searchParams.has('s') && !url.searchParams.has('t')) return npsDashboard(res);
   }
   if (!isDu(req) && (p === '/nps/answer' || p === '/nps/answer/')) p = '/nps';
-  // Until du.thriftly.com's DNS is live, the same DU site also answers under /du on this host.
-  let du = isDu(req), duBase = '';
-  if (!du && (p === '/du' || p.startsWith('/du/'))) { du = true; duBase = '/du'; p = p.slice(3) || '/'; }
-  if (du) {
+  // The DU site answers only on du.thriftly.com, never on the Goodwill host.
+  if (isDu(req)) {
     if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
     if (DU_PAGES[p]) return interviewPage(res, DU_PAGES[p]);
     const rel = DU_ROUTES[p] || (p.startsWith('/img/') ? 'du' + p : p.replace(/^\/+/, ''));
     if (!(DU_ROUTES[p] || /^du\/img\/[a-z0-9-]+\.png$/.test(rel) || ['andy.jpg', 'vendor/elevenlabs-client.js', 'vendor/xlsx.full.min.js'].includes(rel))) return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');
     return fs.readFile(path.join(ROOT, rel), (err, data) => {
       if (err) return send(res, 404, { 'Content-Type': 'text/plain' }, 'Not found');
-      if (duBase && DU_ROUTES[p]) data = Buffer.from(String(data).replace(/href="\/(?!\/)/g, `href="${duBase}/`));
       send(res, 200, { 'Content-Type': TYPES[path.extname(rel)] || 'application/octet-stream', 'Cache-Control': 'public, max-age=300' }, data);
     });
   }

@@ -270,12 +270,10 @@ with Server() as s:
     check('DU talks never go on the Goodwill survey list', 'coach@du.example' not in body and 'gw@example.org' in body, body)
     check('the private page lists the DU talk', 'coach@du.example' in req('GET', '/talks/' + KEY, origin=None)[2])
 
-print('13. DU personal coaches and the /du fallback')
+print('13. DU lives only on du.thriftly.com')
 with Server() as s:
-    for path in ['/du', '/du/', '/du/walkthrough', '/du/instructions', '/du/skill']:
-        check(f'goodwill host {path} serves the DU site', req('GET', path, origin=None)[0] == 200)
-    body = req('GET', '/du', origin=None)[2]
-    check('links on the fallback home stay under /du', 'href="/du/instructions"' in body and 'href="/du/leah"' in body and 'href="/instructions"' not in body, body[:200])
+    for path in ['/du', '/du/', '/du/walkthrough', '/du/instructions', '/du/skill', '/du/billy']:
+        check(f'goodwill host {path} does not serve the DU site', req('GET', path, origin=None)[0] != 200)
     check('the DU home lists the four coaches', all(f'href="/{n}"' in req('GET', '/', origin=None, host=DU)[2] for n in ['billy', 'joshua', 'peter', 'leah']))
     import json as _j
     people = _j.load(open(os.path.join(SITE, 'people.json')))
