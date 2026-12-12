@@ -496,7 +496,7 @@ ${(() => {
   const x = v => ((v + 100) / 2).toFixed(1);
   return `<h2>${icon('trend', 24)}How it compares</h2><ul class="bench">${B.map(([name, v, src, k]) => `<li class="${k}"><p class="bn">${esc(name)}<small>${esc(src)}</small></p><span class="bt"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></span><b>${signed(v)}</b></li>`).join('')}</ul>`;
 })()}
-<p class="note">The question: Based on your experience with AI enablement, how likely are you to recommend it to a friend? The score is the share of promoters minus the share of detractors. A comment from a personal link shows the name of the person who wrote it, never an email.</p>
+<p class="note">The question: Based on your experience with the Thriftly AI enablement, how likely are you to recommend it to a friend? The score is the share of promoters minus the share of detractors. A comment from a personal link shows the name of the person who wrote it, never an email.</p>
 </main></body></html>`;
   send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }, html);
 }
@@ -508,8 +508,7 @@ function npsEmail(res, to, who) {
   fs.readFile(path.join(ROOT, 'emails/nps-survey.html'), 'utf8', (err, html) => {
     if (err) return text(res, 500, 'Error');
     const tok = npsToken(email, name);
-    let out = html.replace(/\/nps\?s=(\d{1,2})/g, (m, s) => `/nps?t=${tok}&amp;s=${s}`).replace(/https:\/\/goodwill\.thriftly\.com\/nps(?=["<\s])/g, `https://goodwill.thriftly.com/nps?t=${tok}`);
-    if (name) out = out.replace("Hi, it's Andy", () => `Hi ${esc(name.split(' ')[0])}, it's Andy`).replace('Comments show on the shared results page without a name.', 'Your response shows on the shared results page with your name.');
+    let out = html.replace(/\/nps\?s=(\d{1,2})/g, (m, s) => `/nps?t=${tok}&amp;s=${s}`).replace(/https:\/\/goodwill\.thriftly\.com\/nps(\/answer)?(?=["<\s])/g, `https://goodwill.thriftly.com/nps?t=${tok}`);
     send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }, out);
   });
 }

@@ -205,7 +205,7 @@ def nps_files(s):
     return sorted([json.load(open(os.path.join(d, n))) for n in os.listdir(d) if n.endswith('.json')], key=lambda t: t['at'])
 with Server() as s:
     st, h, body = req('GET', '/nps/answer', origin=None)
-    check('the survey page opens for anyone with the link', st == 200 and 'Based on your experience with AI enablement, how likely are you to recommend it to a friend?' in body and 'Tell me why you chose' in body and h.get('X-Frame-Options') == 'DENY', st)
+    check('the survey page opens for anyone with the link', st == 200 and 'Based on your experience with the Thriftly AI enablement, how likely are you to recommend it to a friend?' in body and 'Tell me why you chose' in body and h.get('X-Frame-Options') == 'DENY', st)
     check('the private page has no survey part before any answer', '<h1>Survey</h1>' not in req('GET', '/talks/' + KEY, origin=None)[2])
     a = {'id': str(uuid.uuid4()), 'score': 9, 'why': 'It showed me I can build this myself.'}
     check('an answer from another site is refused', req('POST', '/nps', a, origin='https://evil.example')[0] == 403 and req('POST', '/nps', a, origin=None)[0] == 403 and nps_files(s) == [])
@@ -315,9 +315,9 @@ with Server() as s:
     check('the private page shows the email next to the answer', 'pat@goodwill.example' in req('GET', '/talks/' + KEY, origin=None)[2])
     st, h, mail = req('GET', '/talks/' + KEY + '/nps-email?to=Pat@Goodwill.example', origin=None)
     check('the private email builder signs every number link', st == 200 and mail.count('/nps?t=' + tok('pat@goodwill.example') + '&amp;s=') == 11 and 'nps?s=' not in mail, mail[:200])
-    check('the email is tables with inline styles, numbers 0 to 10 in order, no style block or script', '<style' not in mail and '<script' not in mail and [int(x) for x in re.findall(r'&amp;s=(\d+)"', mail)] == list(range(11)) and mail.count('<table') == 4 and 'class=' not in mail)
-    check('each number in the email is at least 44 by 44', mail.count('display:block;width:40px;height:44px;border:2px solid') == 11)
-    check('with no name the email greets nobody and promises no name', "Hi, it's Andy" in mail and 'without a name' in mail)
+    check('the email is tables with inline styles, numbers 0 to 10 in order, no style block or script', '<style' not in mail and '<script' not in mail and [int(x) for x in re.findall(r'&amp;s=(\d+)"', mail)] == list(range(11)) and mail.count('<table') == 3 and 'class=' not in mail)
+    check('the 11 numbers in the email sit in one row, each 44 tall', mail.count('display:block;height:44px;border:2px solid') == 11 and mail.count('<tr><td align="center" style="padding:0 1px;">') == 1)
+    check('the email is one big question and nothing more', 'Thriftly AI enablement, how likely' in mail and 'Hi' not in mail.split('Based on')[0] and 'session' not in mail)
     check('the email icons are served', req('GET', '/emails/face-low.png', origin=None)[0] == 200 and req('GET', '/emails/face-high.png', origin=None)[0] == 200)
     # A name: the builder takes it, the token carries it, the answer keeps it, the shared page shows it.
     def ntok(email, name):
@@ -326,7 +326,7 @@ with Server() as s:
     st, h, mail = req('GET', '/talks/' + KEY + '/nps-email?to=Sam.Lee@Goodwill.example&name=Sam%20%20Lee%20', origin=None)
     t2 = ntok('sam.lee@goodwill.example', 'Sam Lee')
     check('the email builder takes a name and signs it into every number link', st == 200 and mail.count('/nps?t=' + t2 + '&amp;s=') == 11, mail[:300])
-    check('the email greets the person by first name and says the name will show', "Hi Sam, it's Andy" in mail and 'Your response shows on the shared results page with your name.' in mail and 'without a name' not in mail)
+    check('the named email is the same one question, with no greeting', 'Thriftly AI enablement, how likely' in mail and 'Hi Sam' not in mail)
     check('opening a named link saves nothing', req('GET', '/nps?t=' + t2 + '&s=10', origin=None)[0] == 200 and len(nps_files(s)) == 3)
     st = req('POST', '/nps', {'t': t2, 'score': 10, 'why': 'Sam says hi.', 'name': 'Somebody Else', 'email': 'else@x.org'})[0]
     g = [x for x in nps_files(s) if x.get('email') == 'sam.lee@goodwill.example']

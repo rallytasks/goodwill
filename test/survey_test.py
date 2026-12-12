@@ -5,7 +5,7 @@ fails = []
 def check(name, ok, detail=''):
     print(('  ok   ' if ok else '  FAIL ') + name + (('  -> ' + str(detail)[:400]) if detail and not ok else ''))
     if not ok: fails.append(name)
-Q1 = 'Based on your experience with AI enablement, how likely are you to recommend it to a friend?'
+Q1 = 'Based on your experience with the Thriftly AI enablement, how likely are you to recommend it to a friend?'
 
 print('1. on a computer, from a plain link')
 with Page('/nps/answer', wrap=False) as pg:
@@ -68,7 +68,7 @@ print('3. on a phone')
 with Page('/nps/answer', wrap=False, mobile=True, viewport={'width': 375, 'height': 553}) as pg:
     p = pg.p
     boxes = p.evaluate("[...document.querySelectorAll('#scale button')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), Math.round(r.y)]; })")
-    check('two rows of numbers, each at least 44 by 44', len({b[2] for b in boxes}) == 2 and min(b[0] for b in boxes) >= 44 and min(b[1] for b in boxes) >= 44, boxes)
+    check('one row of numbers on a phone, each at least 44 tall and 24 wide', len({b[2] for b in boxes}) == 1 and min(b[0] for b in boxes) >= 24 and min(b[1] for b in boxes) >= 44, boxes)
     w = pg.js('document.documentElement.scrollWidth'); check('no sideways scroll', w <= 375, w)
     check('the question and every number fit on the first screen', pg.js("document.querySelector('#scale button:last-child').getBoundingClientRect().bottom <= innerHeight"), pg.js("document.querySelector('#scale button:last-child').getBoundingClientRect().bottom"))
     p.tap('#scale button >> nth=6'); pg.wait(lambda: len(pg.answers()) == 1, 5)
