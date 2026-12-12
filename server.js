@@ -440,6 +440,16 @@ function npsDashboard(res) {
   .empty .ic { color: var(--brand); }
   .empty b { display: block; margin-top: 12px; font-size: 24px; letter-spacing: -.01em; }
   .none { margin: 0; color: var(--soft); }
+  .bench { gap: 0; }
+  .bench li { display: grid; grid-template-columns: 260px 1fr 56px; gap: 20px; align-items: center; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; background: none; }
+  .bench .bn { margin: 0; font-size: 15px; color: var(--soft); line-height: 1.3; }
+  .bench .bn small { display: block; font-size: 13px; }
+  .bench .bt { height: 6px; border-radius: 3px; background: var(--tint); overflow: hidden; }
+  .bench .bt i { display: block; height: 100%; border-radius: 3px; background: #B9C3D3; }
+  .bench li > b { text-align: right; font-size: 17px; font-variant-numeric: tabular-nums; color: var(--soft); }
+  .bench .ours .bn, .bench .ours > b { color: var(--ink); font-weight: 700; } .bench .ours .bn small { font-weight: 400; color: var(--soft); } .bench .ours i { background: var(--pas); }
+  .bench .now .bn, .bench .now > b { color: var(--brand); font-weight: 700; } .bench .now i { background: var(--brand); }
+  @media (max-width: 720px) { .bench li { grid-template-columns: 1fr 48px; row-gap: 8px; } .bench .bt { grid-column: 1 / -1; grid-row: 2; } }
   .note { margin: 72px 0 0; padding-top: 20px; border-top: 1px solid var(--line); max-width: 64ch; color: var(--soft); font-size: 15px; }
   @media (max-width: 720px) {
     main { padding: 0 20px 64px; }
@@ -471,6 +481,21 @@ ${n ? `<section class="hero" aria-label="Net Promoter Score ${signed(nps)} from 
 <h2>${icon('bars', 24)}Every response, 0 to 10</h2><div class="dist" role="img" aria-label="Responses by score: ${counts.map((c, s) => `${s} chosen ${c} ${c === 1 ? 'time' : 'times'}`).join(', ')}">${bars}</div><div class="axis"><span>${emoji('det', 20)}Not likely</span><span>Extremely likely${emoji('pro', 20)}</span></div>
 <h2>${icon('chat', 24)}Why people chose their number${said.length ? ` <small>${many(said.length, 'comment', 'comments')}</small>` : ''}</h2>${said.length ? `<ul>${rows}</ul>` : '<p class="none">No comments yet.</p>'}`
   : `<p class="empty">${icon('chat', 40)}<b>No responses yet. Be the first.</b></p>`}
+${(() => {
+  // Benchmarks, quiet, below the comments. Our own reference points first, then public ones.
+  const B = [
+    ['Happy Returns, lifetime', 92, 'Tens of millions of returns. Andy was its first product hire; UPS bought it for $465M.', 'ours'],
+    ['Goodwill donor door, Thriftly', 71, '215 donors, Dec 2024 to Mar 2026', 'ours'],
+    ['Apple', 70, '68 to 72, Ringly 2026', ''],
+    ['Costco', 62, 'QuestionPro, Q4 2025', ''],
+    ['Retail average', 42, 'CustomerGauge, 2026', ''],
+    ['Target', 40, 'About 40, Comparably', ''],
+  ];
+  if (n) B.push(['This survey', nps, many(n, 'response', 'responses'), 'now']);
+  B.sort((a, b) => b[1] - a[1]);
+  const x = v => ((v + 100) / 2).toFixed(1);
+  return `<h2>${icon('trend', 24)}How it compares</h2><ul class="bench">${B.map(([name, v, src, k]) => `<li class="${k}"><p class="bn">${esc(name)}<small>${esc(src)}</small></p><span class="bt"><i style="width:${Math.max(0, Math.min(100, v))}%"></i></span><b>${signed(v)}</b></li>`).join('')}</ul>`;
+})()}
 <p class="note">The question: Based on your experience with AI enablement, how likely are you to recommend it to a friend? The score is the share of promoters minus the share of detractors. A comment from a personal link shows the name of the person who wrote it, never an email.</p>
 </main></body></html>`;
   send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }, html);
