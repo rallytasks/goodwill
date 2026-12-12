@@ -1,35 +1,36 @@
 # Payroll timesheets: getting started
 
+## What you wrote (summary of your Dec 9 write-up)
+
+Payroll for grant participants' paper timesheets. Scans arrive by fax, email or text. Coordinator 1 saves to "1st Checks", checks completeness (name, dates, time, lunch, signatures), calculates daily hours with seven-minute rounding, checks minor labor laws, documents, initials, enters hours into ADP and Excel, moves to "2nd Checks". Coordinator 2 verifies and forwards to the Employment Specialist for approval. Systems: Outlook, Adobe PDF Editor, shared drives, DocuSign, ADP, Excel.
+Problem: labor-intensive, error-prone, duplicated effort; grant-specific rules and handwriting need human judgment.
+Ideal: an electronic timekeeping app where participants record hours, worksite supervisors and Employment Specialists approve electronically, it integrates with ADP, applies rounding, flags minor labor law issues, and validates grant rules before payroll.
+
 ## What Andy heard
 
-Coordinators calculate hours from scanned paper timesheets by hand, apply seven-minute rounding and the minor labor rules, then retype everything into ADP.
+Grant participants turn in paper timesheets by fax, email or text. Coordinator 1 checks each one, calculates daily hours with seven-minute rounding, checks minor labor laws and enters hours in ADP and Excel. Coordinator 2 verifies, then the Employment Specialist approves. It's slow, error-prone and duplicated, and grant rules and handwriting take human judgment. You want electronic timekeeping: participants record hours, supervisors and Employment Specialists approve electronically, it connects to ADP, and it checks rounding, minor labor laws and grant rules before payroll.
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
-Goal: People check hours instead of calculating them, and nobody retypes them into ADP.
+## Goal
 
-Principle: Excel is the record. The browser does the website work.
-
-## Your Excel sheet
-
-An Excel sheet of hours: participant ID, date, time in, time out, lunch, rounded hours (formula), rule flags, checked by.
+No paper, no hand calculation, and the rules checked before payroll.
 
 ## Steps
 
-1. **Test the reading (week 1).** Gather 10 scanned timesheets with the hours your team calculated. AI reads each scan into the sheet, and you compare its hours with yours, handwriting included.
-2. **Add the rules (week 1).** Ask Claude to add seven-minute rounding and the minor labor rules as formulas and flags.
-3. **Check, don't calculate (week 2).** Coordinators review the flagged rows and initial the sheet.
-4. **Let the browser enter ADP (week 3).** The browser assistant enters the approved hours into ADP. Payroll approves before it's final.
+1. **Check with funders (day 1).** Confirm they accept electronic time records and signatures.
+2. **Write the rules down (week 1).** With Copilot, turn seven-minute rounding, the minor labor laws and one grant's rules into a plain checklist. No participant names needed.
+3. **Pilot one worksite (weeks 1 to 2).** A short Microsoft Form: participant ID, date, time in, time out, lunch. Paper stays as the fallback.
+4. **Let Excel do the math (week 2).** Form answers land in Excel. Formulas apply the rounding and flag anything that breaks a rule on the checklist.
+5. **Check, don't calculate (weeks 2 to 4).** Coordinators review flagged rows. The supervisor and Employment Specialist still approve. ADP entry stays by hand.
+6. **Later.** Electronic approvals (you already have DocuSign), then the ADP connection.
 
-## Two ways to run the browser steps
+## Questions for the coach to ask
 
-- **My browser assistant.** I've built a tool that runs on your computer, reads your Excel sheet and does the clicking and typing in the website for you. Nothing leaves your computer. Ask me and I'll set you up.
-- **A browser extension.** Claude in Chrome, or Microsoft's own browser agent in Copilot if your license includes it, can do the same steps while you watch.
-
-Either way, you check the work before anything is submitted.
+Do your funders accept electronic time records? Is the seven-minute rule applied to each punch or the daily total? Which minor labor rules do you check? Which grant rules change hours or pay? Do participants have a phone at the worksite? How would a supervisor approve? Which worksite is simplest to try? Have you looked at ADP's own timekeeping?
 
 ## Measure
 
-Minutes per timesheet. Corrections found in second checks. Payroll on time.
+Minutes per timesheet. Corrections found in the second check. Payroll on time.
 
 Talk these through with your computer. You don't need to type it all.

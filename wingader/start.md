@@ -1,32 +1,34 @@
 # Industrial contracts: getting started
 
+## What you wrote (summary of your Dec 9 write-up)
+
+Industrial contracts. They wait for customers to bring work; no process to find new customers; past methods failed. Now trying MAGNET (a manufacturing education nonprofit) to open doors.
+Problem: Goodwill isn't known for industrial work, so prospects doubt capacity from the start.
+Ideal: unsure. "Times we have been able to get industry leaders into our assembly plants they have been amazed."
+Impact: new skills and self-worth for employees, revenue, new machines, mission programs.
+
 ## What Andy heard
 
-You need more industrial contract work, manufacturers tend to say yes once they see your plant, and getting them in the door is the hard part.
+You wait for industrial customers to bring work, and there's no working process to find new ones. Past methods didn't work. Goodwill isn't known for industrial work, so prospects doubt your capacity from the start. When industry leaders have come into your assembly plants, they've been amazed. You're trying MAGNET to open doors, and you're not sure yet what the ideal looks like.
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
-Goal: Get more manufacturers into your plant, because that's when they say yes.
+## Goal
 
-Principle: Excel is the record. The browser does the website work.
-
-## Your Excel sheet
-
-An Excel sheet of prospects: company, location, what they make, whether they outsource assembly or packaging, contact, MAGNET connection, tour status.
+Answer the doubt about capacity before the first conversation, and get more manufacturers into the plants.
 
 ## Steps
 
-1. **Build the list (week 1).** The browser assistant searches manufacturer directories and company websites within 50 miles and fills the sheet.
-2. **Draft invitations (week 1).** Ask Claude to draft a short, specific tour invitation for each company, naming what your team could do for them.
-3. **Warm introductions (week 2).** Mark which prospects MAGNET knows, and ask for those introductions first.
-4. **Track tours (ongoing).** Update the sheet after each tour: what they saw, what they need, next step.
+1. **Say what good looks like (day 1).** How many new customers, what kind of work, by when.
+2. **Write the proof (day 1).** Tell Copilot what the plants do today and what surprised visitors. Ask for a one-page capability sheet in plain manufacturing terms. Only what's true today.
+3. **Write the invitation (day 1).** A short tour invitation that names what your team could do for that company.
+4. **Start warm (week 1).** Ask MAGNET to send both to five manufacturers they know.
+5. **Keep a simple sheet (ongoing).** Company, contact, who introduced them, tour date, what they saw, what they need, next step.
+6. **Widen the list later.** Once the page and the invitation work, build a longer list.
 
-## Two ways to run the browser steps
+## Questions for the coach to ask
 
-- **My browser assistant.** I've built a tool that runs on your computer, reads your Excel sheet and does the clicking and typing in the website for you. Nothing leaves your computer. Ask me and I'll set you up.
-- **A browser extension.** Claude in Chrome, or Microsoft's own browser agent in Copilot if your license includes it, can do the same steps while you watch.
-
-Either way, you check the work before anything is submitted.
+What did you try before, and where did it stall? What work do the plants do today, and for whom? Who has toured, and what did they say? Did any tour lead to work? What do prospects doubt: volume, quality, speed? Where does MAGNET stand? What would a good year look like? Who has time to follow up?
 
 ## Measure
 

@@ -1,35 +1,33 @@
 # Participant engagement: getting started
 
+## What you wrote (summary of your Dec 9 write-up)
+
+Current: Employment Specialists reach non-responsive participants by text, phone, email and sometimes home visits, often many attempts across channels. No tracking system documents outreach attempts or shows time since last contact. Expected to improve when Guideway rolls out.
+Problem: some participants don't seek help; staff make repeated attempts without knowing if the person wants services. Home visits take time, need extra staff, and may still fail. Without contact history, staff may duplicate effort.
+Ideal: a tracking system showing outreach history and time since last contact, automatic tracking of attempts across channels, a central view, and engagement reports that also help funder reporting. Goal: more time for engaged participants.
+
 ## What Andy heard
 
-Staff can't see who hasn't been contacted lately, so some participants go too long without a check-in while others hear from several people.
+Employment Specialists text, call, email and sometimes visit participants who don't respond, and nothing shows how many times someone has been tried or how long it's been. Staff keep trying people who may not want services, sometimes repeating each other, and that time comes away from participants who are engaged.
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
-Goal: See who hasn't been contacted, reach them first, and stop duplicating outreach.
-
-Principle: Excel is the record. The browser does the website work.
-
-## Your Excel sheet
-
-An Excel contact log: participant ID, last contact date, channel (text, call, email, visit), result, next step, and days since last contact (a formula).
-
 ## Steps
 
-1. **Make the log (day 1).** Ask Claude: "Help me design a contact log for participant outreach," and list the fields you track today.
-2. **Sort by days since contact (day 1).** The top of the list is who to reach first.
-3. **Let the browser do the entry (week 2).** When Guideway arrives, the browser assistant can copy each contact from the log into Guideway so nothing is typed twice.
-4. **Report from the log (week 3).** Ask Claude to draft the engagement numbers your funders need.
+1. **Start the log (week 1).** A shared Excel sheet with one row per attempt: participant ID, date, channel (text, call, email, visit), who tried, result.
+2. **Add a summary tab (week 1).** For each participant, attempts so far and days since last contact. Copilot can help write the formulas.
+3. **Look after two weeks.** Where is the effort going? Who has been tried many times with no answer? Agree when a home visit is worth it.
+4. **Report.** Use the log for the engagement numbers your funders ask for.
+5. **Guideway.** The log tells you what to ask of Guideway when it arrives.
 
-## Two ways to run the browser steps
+Use participant IDs, not names, in anything you share with AI.
 
-- **My browser assistant.** I've built a tool that runs on your computer, reads your Excel sheet and does the clicking and typing in the website for you. Nothing leaves your computer. Ask me and I'll set you up.
-- **A browser extension.** Claude in Chrome, or Microsoft's own browser agent in Copilot if your license includes it, can do the same steps while you watch.
+## Questions for the coach to ask
 
-Either way, you check the work before anything is submitted.
+When does Guideway arrive? How many specialists and participants? Where are attempts noted today, if anywhere? What do funders require before a case is closed? What do you do today when someone never responds?
 
 ## Measure
 
-Days since last contact, by participant. Home visits needed. Time spent on repeat outreach.
+Attempts per participant. Home visits made and how many led to engagement. Staff hours with engaged participants.
 
 Talk these through with your computer. You don't need to type it all.

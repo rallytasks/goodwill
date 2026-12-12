@@ -1,35 +1,35 @@
 # Monthly and annual reporting: getting started
 
+## What you wrote (summary of your Dec 9 write-up)
+
+Current: the program manager opens several Excel spreadsheets, finds data points, and copies them into one document for monthly and annual reports, again for each period or request.
+Problems: time; accuracy risk from copying; confidentiality: some spreadsheets hold confidential participant data, so they can't be uploaded to an unapproved AI tool.
+Ideal: a secure connected process that pulls data from approved sources and produces the report on schedule or on demand; data captured once at the source through standard forms.
+Her suggested first step: map the spreadsheets and required report fields, identify confidential data, evaluate a secure automated solution.
+
 ## What Andy heard
 
-Monthly and annual reports are rebuilt by hand from several spreadsheets and portals, and the data is confidential, so you need help that keeps it protected.
+The program manager opens several spreadsheets and copies numbers into the monthly and annual reports by hand, every period and every request. It takes time, copying invites mistakes, and some files hold confidential participant data, so they can't go into an AI tool that isn't approved.
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
-Goal: Reports that build themselves from the data you already keep, with confidential data staying put.
+## Important
 
-Principle: Excel is the record. The browser does the website work.
-
-## Your Excel sheet
-
-One Excel workbook that collects only the numbers each report needs, with participant IDs, not names.
+Andy's AI only needs field names and report layouts. Never paste or upload participant data here.
 
 ## Steps
 
-1. **Map the report (week 1).** List each report field and which spreadsheet it comes from. Claude can help using field names only, with no participant data.
-2. **Build the summary sheet (week 1).** One tab pulls each number from its source file with formulas.
-3. **Let the browser do the portals (week 2).** Where a number lives in a website or funder portal, the browser assistant collects it into the summary sheet. It runs on your computer, so data stays where it is.
-4. **Draft the report (week 3).** Ask Claude to write the monthly report from the summary tab.
+1. **Map one report (week 1).** Your own first step. Pick one monthly report. List every field, the spreadsheet and tab it comes from, and whether that source is confidential.
+2. **Build the summary tab (week 2).** In Excel, link each field to its source with formulas. No AI touches the data, and nothing is copied by hand.
+3. **Ask IT (week 2).** Which AI tools are approved for those files?
+4. **Next.** Capture data once at the source with standard forms, as you described.
 
-## Two ways to run the browser steps
+## Questions for the coach to ask
 
-- **My browser assistant.** I've built a tool that runs on your computer, reads your Excel sheet and does the clicking and typing in the website for you. Nothing leaves your computer. Ask me and I'll set you up.
-- **A browser extension.** Claude in Chrome, or Microsoft's own browser agent in Copilot if your license includes it, can do the same steps while you watch.
-
-Either way, you check the work before anything is submitted.
+Which reports, and for whom? How many spreadsheets, and who owns them? Which fields are confidential? Which tools has IT approved?
 
 ## Measure
 
-Hours per report. Transfer errors found. Reports delivered on schedule.
+Hours per report. Copying errors found. Reports on time.
 
 Talk these through with your computer. You don't need to type it all.

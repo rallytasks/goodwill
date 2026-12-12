@@ -1,37 +1,45 @@
 # Door to sale: getting started
 
+## What you wrote (summary of your one-pager)
+
+Product gets handled several times before it sells, which raises labor cost. Too much inventory sits in storage, which delays the sales floor and eats space. Stores aren't linked, so inventory can't move to where it sells best. Nobody can see product from donation to final disposition, so bottlenecks are hard to find. Good, Better, Best is trained and run differently from store to store. Your ideal: a product movement system from donation to sale or disposition, linked stores, product sent straight to the right channel, real-time tracking, and dashboards that improve flow, sales and labor cost.
+
 ## What Andy heard
 
-Product gets touched and stored too many times, stores can't send inventory where it sells best, and nobody can see an item's path from donation to sale. The biggest opportunity is that path: tying each item back to its donor shows donors what their gift did. Is that right? If not, tell Andy's AI what's different, and start from your version.
+Product gets handled too many times and sits in storage too long. Stores aren't linked, so product doesn't move to where it sells. Nobody can see product from donation to final disposition. So donated goods earn less than they could.
 
-## Yours to run
+Is that right? If not, tell Andy's AI what's different, and start from your version.
 
-Steps 1 and 4 need nothing from Thriftly. You can map the journey and watch the flow with Copilot, Excel and Power BI on your own. Thriftly only shows up at the pricing step, where donor attribution would be piloted.
+## What the OMS gives you
 
-Goal: see every donation from the donation door to final sale or salvage, handle it once, and send it where it sells best.
+The order management system Thriftly is building with Marion puts a label on every Gaylord and bin. Each time a container lands somewhere, it gets two scans: the place, then the container. So you can count how many times each container is handled and see where it waits. It tracks containers, not single items.
 
-Path: manual today → scans at each handoff next month → the OMS routes product on its own later
+## Yours to design
 
-## Step 1. Map the journey (week 1)
+You design the reporting. Thriftly builds what you design into the OMS.
 
-Walk one gaylord from the door to the floor. Ask Claude: "Interview me about every place a donation stops and every time someone touches it. Make a numbered list."
+1. **Describe your first report.** A histogram of how many times each Gaylord is handled, with a filter for Gaylord type. Tell Claude what you want, look at what it draws, and correct it until it's right.
+2. **Find the worst cases.** Which Gaylord types get handled most? Where do they stop? Which stops are just storage?
+3. **Cut touches.** For each high-touch path, what would handling it once look like? Check every idea against how trucks are loaded and unloaded.
+4. **Model it in Excel.** Give Claude your history of supply and demand by day and by location. Build a simple model of where product should go. Change it until it matches what you know. Later it moves into the OMS.
 
-Circle each double-handle and each place product waits.
+## Other reports to consider
 
-## Step 2. Scan at each handoff (weeks 2 to 3)
+- Days from a full label to production or sale, by type and store
+- Where containers wait longest
+- Containers that move back and forth
+- Truck fill against Gaylord spots
+- Shorts by reason and stop
+- Minutes per stop for loading and unloading
 
-The OMS gives each gaylord, bin and bale a label. Scan it at the door, on the truck, at the receiving store and at disposition. Start with one donation door and one store, the same pair as Beth Whitaker's rebalancing pilot.
+## Questions for the coach to ask
 
-## Step 3. Price once, at the workstation (weeks 2 to 3)
-
-Thriftly pricing gives the Good, Better, Best tier, price and destination from one photo, then prints the tag. Best items route to Shop first. Start with shoes.
-
-## Step 4. Watch the flow (week 4)
-
-Power BI shows, by store: days from door to floor, touches per item, stock waiting, and sales by tier. Ask Claude each week: "Where did product wait longest, and why?"
+What counts as a touch? Which Gaylord types matter most? How many touches is the right number? When you see a Gaylord with seven touches, who acts on it? What supply and demand history do you keep today, and where?
 
 ## Measure
 
-Touches per item. Days from door to floor. Storage space freed. Sales per labor hour.
+Touches per Gaylord. Days in storage. Then the three you named: flow, sales and labor cost.
+
+Good, Better, Best is covered with Beth Whitaker. Beth Whitaker owns delivery timing; you own touch reporting. Both use the same supply and demand model.
 
 Talk these through with your computer. You don't need to type it all.

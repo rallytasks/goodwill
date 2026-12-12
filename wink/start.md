@@ -1,35 +1,38 @@
 # Marketing: getting started
 
+## What you wrote (summary of your Dec 9 write-up)
+
+Two-person team, five counties. Five primary workflows, in their order:
+1. Mission storytelling: Mission Services email questionnaires with photos; Marketing follows up, writes, adapts for social, web and SharePoint, makes a graphic, tracks it on a manual sheet. Problems: incomplete submissions, weak photos, repetitive multi-version writing and tracking. Ideal: mobile submission portal with guided questions and photo feedback, permission checks, AI drafts per channel with Marketing review, automatic tracking and archive.
+2. Employee recognition: no consistent notice of hires, promotions, transfers (ADP limits). Ideal: HR records or manager form trigger notices, AI drafts announcements.
+3. Digital communications and reputation: monitoring Google reviews, profiles, social comments and messages; updating hours and closures across locations. Ideal: central inbox, approved knowledge base for draft replies, escalate sensitive items, enter updates once and push everywhere.
+4. Marketing calendar: built by hand in Word and printed. Ideal: generated calendar, keep printable version.
+5. Request management and brand integrity: late or incomplete requests; ideal is a request portal with backward deadlines.
+Principles: build on what works, human approval, evaluate existing tech before buying, Marketing approves all materials; "AI should standardize processes, not creativity." Their own illustrative savings: mission stories 90 hours a year; digital correspondence 195 hours a year.
+
 ## What Andy heard
 
-Store updates like holiday hours get posted one profile and page at a time, which leaves little time for mission stories.
+Two people cover five counties, and too much of the week goes to repeat work. Chasing incomplete story submissions, rewriting one story for each channel, and watching reviews and messages for every location.
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
-Goal: Enter store updates once and let the browser post them everywhere, then start on mission stories.
+## Your principles, which this follows
 
-Principle: Excel is the record. The browser does the website work.
-
-## Your Excel sheet
-
-An Excel sheet of locations: store, hours, holiday hours, closures, Google Business Profile link, Facebook page. Plus a sheet of mission stories: date, program, county, permissions, where it ran.
+Build on what works. A person approves everything. Use existing tools before buying new ones. Marketing approves all materials. AI standardizes the process, not the creativity.
 
 ## Steps
 
-1. **Make the location sheet (day 1).** One row per store, one column per update.
-2. **Let the browser post updates (week 1).** The browser assistant updates each store's Google Business Profile and social pages from the sheet. Marketing approves before anything posts.
-3. **Collect reviews and messages (week 2).** Each morning the assistant copies new reviews and questions into a sheet, sorted by store and urgency, with draft replies for your approval.
-4. **Mission stories (week 3).** Turn the questionnaire into a Microsoft Form. Copilot or Claude drafts the versions for each channel, and the story sheet tracks where each ran.
+1. **Mission stories first (week 1).** Turn the emailed questionnaire into a Microsoft Form that Mission Services fills out on a phone: required questions, photo upload with tips for a good photo, and a permission check.
+2. **One list (week 1).** Form responses land in one list, which becomes your tracking sheet: received, approved, where and when it ran.
+3. **Drafts, not decisions (week 2).** Copilot drafts the social, web and SharePoint versions from each submission. Nothing goes out until Marketing approves.
+4. **Next.** Digital correspondence, your biggest time number: draft replies from an approved knowledge base, with sensitive items sent to a person. Then employee recognition, the calendar and requests.
 
-## Two ways to run the browser steps
+## Questions for the coach to ask
 
-- **My browser assistant.** I've built a tool that runs on your computer, reads your Excel sheet and does the clicking and typing in the website for you. Nothing leaves your computer. Ask me and I'll set you up.
-- **A browser extension.** Claude in Chrome, or Microsoft's own browser agent in Copilot if your license includes it, can do the same steps while you watch.
-
-Either way, you check the work before anything is submitted.
+What does the questionnaire ask today? What goes missing most? How are permissions and photo releases recorded? Which channels does each story go to? What does the tracking sheet hold?
 
 ## Measure
 
-Minutes per holiday-hours update. Response time to reviews. Stories published per month.
+Your own baselines: mission stories (90 hours a year) and digital correspondence (195 hours a year). Time from submission to publication.
 
 Talk these through with your computer. You don't need to type it all.

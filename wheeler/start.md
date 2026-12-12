@@ -1,35 +1,37 @@
 # Mission Operating System: getting started
 
+## What you wrote (summary of your Dec 9 write-up)
+
+Current: many workforce and support programs funded by grants, contracts and partnerships. Each funding source has its own allowable services, documentation, reporting and performance measures. Staff coordinate services, document, track outcomes and report across many systems, spreadsheets, emails, shared docs and case notes. Staff also spend a lot of time helping people learn what services exist.
+Problem: the knowledge lives in funding agreements, policy manuals, reporting requirements, spreadsheets, shared drives and long-tenured staff. Staff search documents and history to learn what is allowable and required. Results: repetitive data entry, documentation and reporting; manual research of compliance; knowledge in people's heads; participants miss services spread across programs; steep learning curve for new staff; grant money limits flexibility. "The biggest challenge is managing the complexity of the systems surrounding the people we serve."
+Ideal: an AI "Mission Operating System". When a person engages, it identifies programs, services and funding that fit; recommends career paths and resources; interprets funding requirements in real time; generates documentation, case notes and reports; answers staff questions on programs, policy and funding instantly; communicates with participants; reports performance and compliance. Also a strategic advisor: find reimbursement and funding opportunities, quantify impact, spot unmet needs, recommend earned-revenue ideas.
+
 ## What Andy heard
 
-Staff can't easily find what each funding agreement allows, and the same service data gets typed into several funder portals.
+The rules for each funding source live in agreements, policy manuals, shared drives and your longest-tenured people, so staff spend hours searching for what's allowed and required. New staff take a long time to learn it, and participants can miss services that sit in another program. You called it "managing the complexity of the systems surrounding the people we serve."
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
-Goal: Answer staff questions from funding rules, and stop retyping the same data into funder portals.
+## Where this is headed
 
-Principle: Excel is the record. The browser does the website work.
-
-## Your Excel sheet
-
-One Excel workbook per program: participants (by ID, no names needed to start), services delivered, dates and the funding source each service counts toward.
+Your Mission Operating System. The first piece is fast, sourced answers for staff.
 
 ## Steps
 
-1. **Load the rules (week 1).** Put one program's funding agreement and policy manual in a SharePoint folder. Ask Copilot or Claude: "What can we pay for under this grant, and what documentation does it require?" Check the answers with your team.
-2. **Make Excel the record (week 1).** Agree on the columns above. Every service gets one row, entered once.
-3. **Let the browser do the portal (week 2).** The browser assistant reads the workbook and enters each row into the funder's portal. You review before it submits.
-4. **Report from the same sheet (week 3).** Ask Claude to draft the monthly report from the workbook.
+1. **Pick one program (day 1).** The one that draws the most staff questions.
+2. **Gather its rules (week 1).** Put its funding agreement, policy manual and reporting requirements in one folder.
+3. **Ask real questions (week 1).** Have Copilot answer the ten questions new staff ask most, with the source shown for each answer. For example: "What can we pay for under this grant, and what documentation does it require?"
+4. **Check with a veteran (week 2).** One long-tenured staff member marks each answer right or wrong. Fix the documents or the question until the answers hold up.
+5. **Next.** Add a second program, then a view of services across programs so participants don't miss any.
 
-## Two ways to run the browser steps
+No participant data is needed for any of this.
 
-- **My browser assistant.** I've built a tool that runs on your computer, reads your Excel sheet and does the clicking and typing in the website for you. Nothing leaves your computer. Ask me and I'll set you up.
-- **A browser extension.** Claude in Chrome, or Microsoft's own browser agent in Copilot if your license includes it, can do the same steps while you watch.
+## Questions for the coach to ask
 
-Either way, you check the work before anything is submitted.
+Which program draws the most questions? What are the ten questions new staff ask most? Who is the go-to veteran? Where do the documents live today? Which Copilot does your team have?
 
 ## Measure
 
-Hours spent on portal entry each month. Questions answered without searching. Reports filed on time.
+Minutes to answer a funding question. Questions answered without asking a veteran. Weeks until a new hire works alone.
 
 Talk these through with your computer. You don't need to type it all.

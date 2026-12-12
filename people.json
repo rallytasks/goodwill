@@ -7,7 +7,11 @@
  "fitzpatrick": {
   "first": "Beth",
   "title": "Beth Fitzpatrick",
-  "agent": "agent_8901m9azxgzde3v94cd6h9mkcjsk"
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "fitzpatrick/door-to-sale.md",
+  "headline": "Beth, let's design your door-to-sale reports.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
  },
  "herr": {
   "first": "Courtney",

@@ -1,35 +1,32 @@
 # Verified Remote Employer System: getting started
 
+## What you wrote (summary of your Dec 9 write-up)
+
+Remote Employment Verification. Employment Specialists research companies to protect participants (including Opportunities for Ohioans with Disabilities clients) from fake remote jobs that harvest personal information. Verifying takes a lot of time and finding a trustworthy remote job can take months.
+Proposed: a centralized Verified Remote Employer System. Shared database of pre-screened employers, standard checklist, employer partnerships, using Microsoft Lists, SharePoint and Power Automate. Checks: employer website, job posting on the company careers page, business registration, recruiter credentials, known scam indicators. Search reputable sources (FlexJobs, AbilityJOBS, Inclusively, OhioMeansJobs, LinkedIn Verified Jobs). Once vetted, everyone can see it instead of repeating research.
+
 ## What Andy heard
 
-Each person checks remote employers on their own, so the same research gets repeated and a scam posting can slip through.
+Employment Specialists spend a lot of time checking whether a remote job is real, because fake listings are after participants' personal information. That checking is part of why a trustworthy remote job can take months to find. When one person vets an employer, the rest of the team can't see it.
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
-Goal: Check each remote employer once, share the result with the whole team.
-
-Principle: Excel is the record. The browser does the website work.
-
-## Your Excel sheet
-
-An Excel sheet of employers: name, website, careers page, business registration found (yes or no), recruiter checked, scam signs, verified by, date.
-
 ## Steps
 
-1. **Make the sheet (day 1).** Ask Claude to turn your verification standards into the columns above and a short checklist.
-2. **Let the browser do the research (week 1).** For each employer, the browser assistant visits the website and careers page, looks up the business registration and checks the job boards you trust, then fills in the row. You make the final call.
-3. **Share it (week 1).** Put the sheet in SharePoint so every Employment Specialist checks it before researching.
-4. **Recheck monthly (week 4).** The assistant rechecks verified employers for changes.
+1. **Make the list (week 1).** A Microsoft List in SharePoint with your checks as columns: employer website, posting on the company careers page, business registration, recruiter credentials, scam signs, plus result, who checked and date.
+2. **Seed it (week 1).** Each specialist adds the employers they've already vetted, including the ones that failed.
+3. **One rule (week 2).** Look at the list before you research.
+4. **Write the checklist (week 2).** Ask Copilot to turn your standards into one checklist everyone follows the same way.
+5. **Later.** Copilot helps with the research on new employers, and a person always makes the call. Power Automate can remind someone when a verification is due again.
 
-## Two ways to run the browser steps
+Your trusted sources stay the starting point: FlexJobs, AbilityJOBS, Inclusively, OhioMeansJobs and LinkedIn Verified Jobs.
 
-- **My browser assistant.** I've built a tool that runs on your computer, reads your Excel sheet and does the clicking and typing in the website for you. Nothing leaves your computer. Ask me and I'll set you up.
-- **A browser extension.** Claude in Chrome, or Microsoft's own browser agent in Copilot if your license includes it, can do the same steps while you watch.
+## Questions for the coach to ask
 
-Either way, you check the work before anything is submitted.
+Who can mark an employer verified? How long does a verification last? Do failed employers stay on the list? How many specialists, and how many employers do you check a month?
 
 ## Measure
 
-Hours spent verifying each employer. Repeat research across staff. Days to place a participant in remote work.
+Hours spent verifying each month. Repeat checks avoided. Weeks to a trustworthy placement.
 
 Talk these through with your computer. You don't need to type it all.

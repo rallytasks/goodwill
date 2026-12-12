@@ -1,35 +1,31 @@
 # Mobile Donation Center scheduling: getting started
 
+## What you wrote (summary of your Dec 9 write-up)
+
+Current: a donor requests a Mobile Donation Center (MDC) trailer on the website; the request arrives in Outlook. Matthew checks the calendar for trailer availability by hand, copies the application into a new HubSpot deal, sends a confirmation email and schedules three more (reminder before delivery, reminder before pickup, survey at 5 PM on pickup day). He creates two Outlook invites through HubSpot (delivery and pickup) with the right employees. Survey responses are checked by hand.
+Problem: repetitive data entry, email scheduling and calendar coordination across systems; errors, missed communications, overlooked recipients; slow awareness of donor feedback.
+Ideal: an integrated reservation system: check trailer availability automatically and fill HubSpot; send the confirmation and schedule all three emails in one step; create both calendar events in one action with the right people; notify him when a survey comes in.
+
 ## What Andy heard
 
-One Mobile Donation Center booking means entering the same details in HubSpot, Outlook and the follow-up emails, and it's easy to double-book a trailer.
+One trailer request means checking the calendar by hand, copying the application into HubSpot, writing a confirmation, scheduling three more emails and building two calendar invites. With that much retyping, an email or a person gets missed, and survey feedback sits until someone looks.
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
-Goal: One reservation, entered once, flows to HubSpot, Outlook and the follow-up emails.
-
-Principle: Excel is the record. The browser does the website work.
-
-## Your Excel sheet
-
-An Excel sheet of reservations: donor, address, trailer, delivery date, pickup date, status. Trailer availability is just a filter on this sheet.
-
 ## Steps
 
-1. **Make the sheet (day 1).** Ask Claude: "Turn my current Mobile Donation Center steps into an Excel sheet with one row per reservation."
-2. **Check availability (day 1).** Ask Claude to add a column that flags when a trailer is already booked on those dates.
-3. **Let the browser do the entry (week 1).** For each new row, the browser assistant creates the HubSpot deal, schedules the three emails and creates both calendar invites. You approve each one.
-4. **Watch for surveys (week 2).** The assistant checks for new survey responses each morning and adds them to the sheet.
+1. **Draft all four emails at once (next booking).** Open the request email and ask Copilot to draft the confirmation, the reminder before delivery, the reminder before pickup and the 5 PM survey email, with dates filled in. You check them and schedule them.
+2. **Fill the HubSpot deal (next booking).** If your license includes Copilot in Edge, it can fill in the HubSpot deal from the same request while you watch. You check it before saving.
+3. **Invites with the right people (week 2).** Write down who goes on the delivery and pickup invites, so nobody gets missed.
+4. **Availability (week 3).** Find a simple way to see trailer availability before you say yes.
+5. **Survey alerts (week 3).** Get notified when a survey comes in, so feedback doesn't wait.
 
-## Two ways to run the browser steps
+## Questions for the coach to ask
 
-- **My browser assistant.** I've built a tool that runs on your computer, reads your Excel sheet and does the clicking and typing in the website for you. Nothing leaves your computer. Ask me and I'll set you up.
-- **A browser extension.** Claude in Chrome, or Microsoft's own browser agent in Copilot if your license includes it, can do the same steps while you watch.
-
-Either way, you check the work before anything is submitted.
+How many trailers and bookings a month? Which HubSpot plan do you have? Where do survey responses land? Which Copilot license do you have? Who are the right employees for each invite, and how do you pick them?
 
 ## Measure
 
-Minutes per reservation. Missed emails or invites. Days to see survey feedback.
+Minutes per booking. Missed emails or invites. Days until you see survey feedback.
 
 Talk these through with your computer. You don't need to type it all.
