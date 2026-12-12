@@ -16,6 +16,7 @@ const DU_PAGES = { '/instructions': 'du-instructions', '/skill': 'du-skill', '/b
 const DATA = process.env.DATA_DIR || path.join(ROOT, 'data');
 const TALKS_DIR = path.join(DATA, 'talks');
 const NPS_DIR = path.join(DATA, 'nps');          // answers to the two-question survey, with no name or email
+const NPS_DU_DIR = path.join(DATA, 'nps-du');    // the DU survey keeps its own answers
 const TALKS_KEY = process.env.TALKS_KEY || '';   // the private link for Andy is /talks/<TALKS_KEY>. With no key, that page is off.
 const KEEP_MS = 30 * 24 * 3600 * 1000;           // talks are deleted after 30 days
 const MAX_BODY = 200 * 1024, MAX_TALKS = 2000, SHOW_TALKS = 200, MAX_NPS = 5000;
@@ -73,7 +74,7 @@ function send(res, status, headers, body) {
 const text = (res, status, body) => send(res, status, { 'Content-Type': 'text/plain', 'Cache-Control': 'no-store' }, body);
 
 // ---- Saved talks ------------------------------------------------------------
-for (const d of [TALKS_DIR, NPS_DIR]) { try { fs.mkdirSync(d, { recursive: true }); } catch (e) { console.error('nothing can be saved here:', e.code); } }
+for (const d of [TALKS_DIR, NPS_DIR, NPS_DU_DIR]) { try { fs.mkdirSync(d, { recursive: true }); } catch (e) { console.error('nothing can be saved here:', e.code); } }
 const str = (v, n) => (typeof v === 'string' ? v : typeof v === 'number' || typeof v === 'boolean' ? String(v) : '').slice(0, n);
 const EMAIL = /^[^\s@,;:<>"'()\[\]\\]+@[^\s@,;:<>"'()\[\]\\]+\.[a-z]{2,}$/i;   // one plain address and nothing else
 const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -185,7 +186,7 @@ function tokenWho(t) {
 }
 // One answer per person: the same email always maps to the same record.
 const emailId = (email) => { const h = sig('npsid:' + email); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`; };
-function saveNps(req, res) {
+function saveNps(req, res, dir) {
   posted(req, res, 8 * 1024, (b, size) => {
     let id = str(b && b.id, 40); const score = b && b.score;
     // The name and email come only from the signed token. Anything the page sends in their place is ignored.
@@ -195,7 +196,7 @@ function saveNps(req, res) {
     const rec = { id, score, why: str(b.why, 1000).trim() };
     if (email) rec.email = email;
     if (name) rec.name = name;
-    store(res, NPS_DIR, rec, MAX_NPS, 'answer', size);
+    store(res, dir, rec, MAX_NPS, 'answer', size);
   });
 }
 const keyOk = (k) => {
@@ -337,8 +338,19 @@ const ICONS = {
 };
 const icon = (k, size = 20) => `<svg class="ic" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
 // The shared results page at /nps: the score, the split, and each comment with the name of the person who wrote it. Never an email.
-function npsDashboard(res) {
-  const { recs } = newest(NPS_DIR, 1000);
+// DU pages reuse the Goodwill survey design in DU crimson and gold.
+const DU_COLORS = [[/#1A4790/gi, '#8A1538'], [/#12366F/gi, '#6B0F2B'], [/#12284C/gi, '#2B1A1E'], [/#E89831/gi, '#A89968'], [/#EBF0F9/gi, '#F7EDEF'], [/#DCE3EE/gi, '#E3E1DC']];
+const duColors = (h) => DU_COLORS.reduce((t, [a, b]) => t.replace(a, b), h);
+function duSurvey(res) {
+  fs.readFile(path.join(ROOT, 'nps.html'), 'utf8', (err, h) => {
+    if (err) return text(res, 404, 'Not found');
+    h = duColors(h).replace('<title>Thriftly AI enablement survey</title>', '<title>Thriftly AI enablement survey · DU Athletics</title>');
+    h = h.replace('<main', '<main data-site="du"').replace(/(<main[^>]*>)/, '$1<p class="du-kick" style="font-size:14px;font-weight:700;letter-spacing:.08em;color:#8A1538;margin:0 0 8px">DU ATHLETICS</p>');
+    send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }, h);
+  });
+}
+function npsDashboard(res, du) {
+  const { recs } = newest(du ? NPS_DU_DIR : NPS_DIR, 1000);
   const n = recs.length;
   const counts = Array.from({ length: 11 }, (_, s) => recs.filter(r => r.score === s).length);
   const pro = counts[9] + counts[10], det = counts.slice(0, 7).reduce((a, b) => a + b, 0), pas = n - pro - det;
@@ -476,7 +488,7 @@ function npsDashboard(res) {
     .by b { max-width: calc(100% - 110px); overflow-wrap: anywhere; }
   }
 </style></head><body><div class="band"></div><main>
-<header><div><p class="kick">GOODWILL OPERATING SYSTEM</p><h1>How the AI sessions landed</h1></div><a class="btn" href="/nps/answer">${icon('pen')}Take the survey</a></header>
+<header><div><p class="kick">${du ? 'DU ATHLETICS' : 'GOODWILL OPERATING SYSTEM'}</p><h1>How the AI ${du ? 'session' : 'sessions'} landed</h1></div><a class="btn" href="/nps/answer">${icon('pen')}Take the survey</a></header>
 ${n ? `<section class="hero" aria-label="Net Promoter Score ${signed(nps)} from ${many(n, 'response', 'responses')}: ${sum}."><div><p class="lab">${icon('gauge', 22)}Net Promoter Score</p><span class="big">${signed(nps)}</span></div><div class="facts"><p class="fact">${icon('people', 26)}<b>${n}</b>${n === 1 ? 'response' : 'responses'}</p><p class="fact">${icon('chat', 26)}<b>${said.length}</b>${said.length === 1 ? 'comment' : 'comments'}</p>${trend}</div></section>
 <div class="split">${split}</div>
 <h2>${icon('bars', 24)}Every response, 0 to 10</h2><div class="dist" role="img" aria-label="Responses by score: ${counts.map((c, s) => `${s} chosen ${c} ${c === 1 ? 'time' : 'times'}`).join(', ')}">${bars}</div><div class="axis"><span>${emoji('det', 20)}Not likely</span><span>Extremely likely${emoji('pro', 20)}</span></div>
@@ -486,7 +498,7 @@ ${(() => {
   // Benchmarks, quiet, below the comments. Our own reference points first, then public ones.
   const B = [
     ['Happy Returns, lifetime', 92, 'Tens of millions of returns. Andy was its first product hire; UPS bought it for $465M.', 'ours'],
-    ['Goodwill donor door, Thriftly', 71, '215 donors, Dec 2024 to Mar 2026', 'ours'],
+    ...(du ? [] : [['Goodwill donor door, Thriftly', 71, '215 donors, Dec 2024 to Mar 2026', 'ours']]),
     ['Apple', 70, '68 to 72, Ringly 2026', ''],
     ['Costco', 62, 'QuestionPro, Q4 2025', ''],
     ['Retail average', 42, 'CustomerGauge, 2026', ''],
@@ -499,7 +511,7 @@ ${(() => {
 })()}
 <p class="note">The question: Based on your experience with the Thriftly AI enablement, how likely are you to recommend it to a friend? The score is the share of promoters minus the share of detractors. A comment from a personal link shows the name of the person who wrote it, never an email.</p>
 </main></body></html>`;
-  send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }, html);
+  send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }, du ? duColors(html) : html);
 }
 // Private: the survey email for one person, with links that carry their signed token.
 function npsEmail(res, to, who) {
@@ -547,7 +559,7 @@ http.createServer((req, res) => {
   let p;
   try { p = decodeURIComponent(url.pathname); } catch (e) { return text(res, 400, 'Bad request'); }
   if (req.method === 'POST' && p === '/save') return saveTalk(req, res);
-  if (req.method === 'POST' && p === '/nps') return saveNps(req, res);
+  if (req.method === 'POST' && p === '/nps') return saveNps(req, res, isDu(req) ? NPS_DU_DIR : NPS_DIR);
   if (req.method !== 'GET' && req.method !== 'HEAD') return text(res, 405, 'Method not allowed');
   if (p === '/health') return send(res, 200, { 'Content-Type': 'text/plain' }, 'ok');
   if (p.startsWith('/talks/')) {
@@ -559,6 +571,8 @@ http.createServer((req, res) => {
     if (!url.searchParams.has('s') && !url.searchParams.has('t')) return npsDashboard(res);
   }
   if (!isDu(req) && (p === '/nps/answer' || p === '/nps/answer/')) p = '/nps';
+  if (isDu(req) && (p === '/nps' || p === '/nps/') && !url.searchParams.has('s') && !url.searchParams.has('t')) return npsDashboard(res, true);
+  if (isDu(req) && (p === '/nps' || p === '/nps/' || p === '/nps/answer' || p === '/nps/answer/')) return duSurvey(res);
   // The DU site answers only on du.thriftly.com, never on the Goodwill host.
   if (isDu(req)) {
     if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);

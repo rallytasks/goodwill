@@ -255,7 +255,7 @@ print('12. du.thriftly.com, the University of Denver site')
 DU = 'du.thriftly.com'
 with Server() as s:
     for path, code in [('/', 200), ('/walkthrough', 200), ('/instructions', 200), ('/skill', 200), ('/andy.jpg', 200), ('/vendor/elevenlabs-client.js', 200),
-                       ('/new', 404), ('/nps', 404), ('/whitaker', 404), ('/one-pager', 404), ('/du/index.html', 404), ('/server.js', 404), ('/people.json', 404), ('/du/img/../index.html', 404)]:
+                       ('/new', 404), ('/whitaker', 404), ('/one-pager', 404), ('/du/index.html', 404), ('/server.js', 404), ('/people.json', 404), ('/du/img/../index.html', 404)]:
         check(f'du {path} is {code}', req('GET', path, origin=None, host=DU)[0] == code, req('GET', path, origin=None, host=DU)[0])
     st, h, body = req('GET', '/instructions', origin=None, host=DU)
     check('the instructions page uses its own agent, copies the text as is, and has no unfilled blanks', "agent_0701m9h63pyff29a3kdpry5pc3ev" in body and "const PASTE = '1'" in body and '{{' not in body and 'DU Athletics' in body and 'Goodwill' not in body.split('<script')[0], body[:300])
@@ -349,6 +349,19 @@ with Server() as s:
     check('an answer with no token cannot set a name or email', stt == 200 and 'The Boss' not in body and 'boss@' not in body and not any(x.get('name') or x.get('email') for x in nps_files(s) if x['why'] == 'no token') and 'forged' not in body)
     check('the email builder is private', req('GET', '/talks/wrong-key-0123456789abcdef01/nps-email?to=a@b.org', origin=None)[0] == 404)
     check('the email builder wants one plain address', req('GET', '/talks/' + KEY + '/nps-email?to=a@b.org,c@d.org', origin=None)[0] == 400)
+
+print('15. the DU survey is its own, in DU colors')
+with Server() as s:
+    st, h, page = req('GET', '/nps/answer', origin=None, host=DU)
+    check('DU survey page loads on the DU host', st == 200 and 'DU Athletics' in page and '#8A1538' in page and 'Goodwill' not in page, page[:300])
+    st = req('POST', '/nps', {'id': str(uuid.uuid4()), 'score': 10, 'why': 'du loved it'}, origin='https://du.thriftly.com', host=DU)[0]
+    check('a DU answer saves', st == 200)
+    du = req('GET', '/nps', origin=None, host=DU)[2]
+    gw = req('GET', '/nps', origin=None)[2]
+    check('the DU results page shows the DU answer', 'du loved it' in du and 'DU ATHLETICS' in du and 'GOODWILL' not in du, du[:300])
+    check('the Goodwill results page never shows a DU answer', 'du loved it' not in gw)
+    req('POST', '/nps', {'id': str(uuid.uuid4()), 'score': 3, 'why': 'goodwill only'})
+    check('a Goodwill answer never shows on DU', 'goodwill only' not in req('GET', '/nps', origin=None, host=DU)[2])
 
 print('\nFAILED: ' + ', '.join(fails) if fails else '\nALL PASSED')
 sys.exit(1 if fails else 0)
