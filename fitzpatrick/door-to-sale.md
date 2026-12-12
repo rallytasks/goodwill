@@ -27,7 +27,7 @@ You design the reporting. Thriftly builds what you design into the OMS.
 
 ## Keep the design consistent
 
-Every report should look like the Marion dashboards Andy's team already designed: https://claude.ai/artifact/JoZybKC8ptv1xXjRCwJxiX
+Every report should look like the Marion dashboards Andy's team already designed: https://marion.insight-q.com
 Paste these rules into the AI you design with, so it follows them:
 
 - Colors: brand navy #1A4790, ink #12284C, accent blue #2E6FD6, orange rule #E89831, page #EBF0F9, lines #DCE3EE, muted text #55606F. Good #2E9E5B, watch #E8A33D, problem #D64550.
