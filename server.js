@@ -346,14 +346,17 @@ function npsDashboard(res) {
   const top = Math.max(1, ...counts);
   const cls = s => (s >= 9 ? 'pro' : s >= 7 ? 'pas' : 'det');
   const face = { pro: 'high', pas: 'mid', det: 'low' }, one = { pro: 'Promoter', pas: 'Passive', det: 'Detractor' };
+  // Emoji-style faces, colored by score band.
+  const EMO = { pro: ['#2FA36B', '<path d="M8 13.5c1 1.8 2.4 2.7 4 2.7s3-.9 4-2.7" fill="none" stroke="#1B3A2A" stroke-width="1.6" stroke-linecap="round"/>'], pas: ['#F2B632', '<path d="M8.5 15h7" stroke="#4A3A10" stroke-width="1.6" stroke-linecap="round"/>'], det: ['#E0533D', '<path d="M8 16.2c1-1.6 2.4-2.4 4-2.4s3 .8 4 2.4" fill="none" stroke="#4A1A12" stroke-width="1.6" stroke-linecap="round"/>'] };
+  const emoji = (k, size = 28) => { const [c, m] = EMO[k], e = k === 'pro' ? '#1B3A2A' : k === 'pas' ? '#4A3A10' : '#4A1A12'; return `<svg class="emo" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="${c}"/><circle cx="8.6" cy="9.6" r="1.3" fill="${e}"/><circle cx="15.4" cy="9.6" r="1.3" fill="${e}"/>${m}</svg>`; };
   const bars = counts.map((c, s) => `<div class="col ${cls(s)}"><span class="c">${c || ''}</span><i style="height:${Math.round(c / top * 100)}%"></i><b>${s}</b></div>`).join('');
   const pct = k => (n ? Math.round(k / n * 100) : 0);
   const many = (k, a, more) => `${k} ${k === 1 ? a : more}`;
   const sum = `${many(pro, 'promoter', 'promoters')} (9 or 10), ${many(pas, 'passive', 'passives')} (7 or 8) and ${many(det, 'detractor', 'detractors')} (0 to 6)`;
   // Three parts, each labeled where it sits: no legend to look up.
-  const seg = (k, name, range, c) => `<div class="seg ${k}"><p class="who">${icon(face[k], 28)}<span><b>${name}</b> <span>${range}</span></span></p><p class="num"><b>${pct(c)}%</b> <span>${many(c, 'answer', 'answers')}</span></p><div class="track"><i style="width:${pct(c)}%"></i></div></div>`;
+  const seg = (k, name, range, c) => `<div class="seg ${k}"><p class="who">${emoji(k, 32)}<span><b>${name}</b> <span>${range}</span></span></p><p class="num"><b>${pct(c)}%</b> <span>${many(c, 'response', 'responses')}</span></p><div class="track"><i style="width:${pct(c)}%"></i></div></div>`;
   const split = seg('pro', 'Promoters', '9 or 10', pro) + seg('pas', 'Passives', '7 or 8', pas) + seg('det', 'Detractors', '0 to 6', det);
-  // The score after each answer, oldest first, as one small line.
+  // The score after each response, oldest first, as one small line.
   let trend = '';
   if (n >= 3) {
     let p = 0, d = 0;
@@ -361,13 +364,13 @@ function npsDashboard(res) {
     const lo = Math.min(...run), hi = Math.max(...run), span = Math.max(1, hi - lo), W = 240, H = 56;
     const pts = run.map((v, i) => [(5 + i / (run.length - 1) * (W - 10)).toFixed(1), (5 + (hi - v) / span * (H - 10)).toFixed(1)]);
     const end = pts[pts.length - 1];
-    trend = `<figure class="trend"><figcaption>${icon('trend')}<span>From <b>${signed(run[0])}</b> to <b>${signed(nps)}</b> as answers came in</span></figcaption><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="The score after each answer, from ${signed(run[0])} to ${signed(nps)}"><polyline points="${pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="#1A4790" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${end[0]}" cy="${end[1]}" r="4.5" fill="#E89831" stroke="#12284C" stroke-width="1.5"/></svg></figure>`;
+    trend = `<figure class="trend"><figcaption>${icon('trend')}<span>From <b>${signed(run[0])}</b> to <b>${signed(nps)}</b> as responses came in</span></figcaption><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="The score after each response, from ${signed(run[0])} to ${signed(nps)}"><polyline points="${pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="#1A4790" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${end[0]}" cy="${end[1]}" r="4.5" fill="#E89831" stroke="#12284C" stroke-width="1.5"/></svg></figure>`;
   }
   const said = recs.filter(r => r.why);
   const initials = name => name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
   const rows = said.map(r => {
     const k = cls(r.score), name = cleanName(r.name);
-    return `<li><span class="badge ${k}" aria-label="Score ${r.score}">${r.score}</span><div><p class="by"><span class="av">${name ? esc(initials(name)) : icon('person', 18)}</span><b>${name ? esc(name) : 'Unknown'}</b><span class="tag ${k}">${icon(face[k], 18)}${one[k]}</span><time>${esc(monthDay(r.at))}</time></p><p class="said">${esc(r.why)}</p></div></li>`;
+    return `<li><span class="badge ${k}" aria-label="Score ${r.score}">${emoji(k, 26)}<span>${r.score}</span></span><div><p class="by"><span class="av">${name ? esc(initials(name)) : icon('person', 18)}</span><b>${name ? esc(name) : 'Unknown'}</b><span class="tag ${k}">${emoji(k, 18)}${one[k]}</span><time>${esc(monthDay(r.at))}</time></p><p class="said">${esc(r.why)}</p></div></li>`;
   }).join('\n');
   const html = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
@@ -422,8 +425,9 @@ function npsDashboard(res) {
   .axis span:first-child { color: var(--det); } .axis span:last-child { color: var(--pro); }
   ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
   li { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(18, 40, 76, .04); }
-  .badge { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; color: #fff; font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .badge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 56px; height: 72px; border-radius: 14px; color: #fff; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
   .badge.pro { background: var(--pro); } .badge.pas { background: var(--pas); } .badge.det { background: var(--det); }
+  .emo { flex: none; vertical-align: -6px; }
   .by { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0; }
   .av { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--tint); color: var(--brand); font-size: 12px; font-weight: 700; }
   .av .ic { vertical-align: 0; }
@@ -452,7 +456,7 @@ function npsDashboard(res) {
     h2 { margin: 64px 0 20px; }
     .dist { gap: 4px; height: 140px; }
     li { grid-template-columns: 44px 1fr; gap: 14px; padding: 18px 16px; }
-    .badge { width: 44px; height: 44px; border-radius: 12px; font-size: 20px; }
+    .badge { width: 44px; height: 60px; border-radius: 12px; font-size: 18px; }
     .said { font-size: 17px; }
     h2 small { display: none; }
     .trend figcaption { font-size: 15px; }
@@ -461,12 +465,12 @@ function npsDashboard(res) {
     .by b { max-width: calc(100% - 110px); overflow-wrap: anywhere; }
   }
 </style></head><body><div class="band"></div><main>
-<header><div><p class="kick">GOODWILL OPERATING SYSTEM</p><h1>How the AI sessions landed</h1></div><a class="btn" href="/nps/answer">${icon('pen')}Answer the survey</a></header>
-${n ? `<section class="hero" aria-label="Net Promoter Score ${signed(nps)} from ${many(n, 'answer', 'answers')}: ${sum}."><div><p class="lab">${icon('gauge', 22)}Net Promoter Score</p><span class="big">${signed(nps)}</span></div><div class="facts"><p class="fact">${icon('people', 26)}<b>${n}</b>${n === 1 ? 'answer' : 'answers'}</p><p class="fact">${icon('chat', 26)}<b>${said.length}</b>${said.length === 1 ? 'comment' : 'comments'}</p>${trend}</div></section>
+<header><div><p class="kick">GOODWILL OPERATING SYSTEM</p><h1>How the AI sessions landed</h1></div><a class="btn" href="/nps/answer">${icon('pen')}Take the survey</a></header>
+${n ? `<section class="hero" aria-label="Net Promoter Score ${signed(nps)} from ${many(n, 'response', 'responses')}: ${sum}."><div><p class="lab">${icon('gauge', 22)}Net Promoter Score</p><span class="big">${signed(nps)}</span></div><div class="facts"><p class="fact">${icon('people', 26)}<b>${n}</b>${n === 1 ? 'response' : 'responses'}</p><p class="fact">${icon('chat', 26)}<b>${said.length}</b>${said.length === 1 ? 'comment' : 'comments'}</p>${trend}</div></section>
 <div class="split">${split}</div>
-<h2>${icon('bars', 24)}Every answer, 0 to 10</h2><div class="dist" role="img" aria-label="Answers by score: ${counts.map((c, s) => `${s} chosen ${c} ${c === 1 ? 'time' : 'times'}`).join(', ')}">${bars}</div><div class="axis"><span>${icon('low', 18)}Not likely</span><span>Extremely likely${icon('high', 18)}</span></div>
+<h2>${icon('bars', 24)}Every response, 0 to 10</h2><div class="dist" role="img" aria-label="Responses by score: ${counts.map((c, s) => `${s} chosen ${c} ${c === 1 ? 'time' : 'times'}`).join(', ')}">${bars}</div><div class="axis"><span>${emoji('det', 20)}Not likely</span><span>Extremely likely${emoji('pro', 20)}</span></div>
 <h2>${icon('chat', 24)}Why people chose their number${said.length ? ` <small>${many(said.length, 'comment', 'comments')}</small>` : ''}</h2>${said.length ? `<ul>${rows}</ul>` : '<p class="none">No comments yet.</p>'}`
-  : `<p class="empty">${icon('chat', 40)}<b>No answers yet. Be the first.</b></p>`}
+  : `<p class="empty">${icon('chat', 40)}<b>No responses yet. Be the first.</b></p>`}
 <p class="note">The question: Based on your experience with AI enablement, how likely are you to recommend it to a friend? The score is the share of promoters minus the share of detractors. A comment from a personal link shows the name of the person who wrote it, never an email.</p>
 </main></body></html>`;
   send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }, html);
@@ -480,7 +484,7 @@ function npsEmail(res, to, who) {
     if (err) return text(res, 500, 'Error');
     const tok = npsToken(email, name);
     let out = html.replace(/\/nps\?s=(\d{1,2})/g, (m, s) => `/nps?t=${tok}&amp;s=${s}`).replace(/https:\/\/goodwill\.thriftly\.com\/nps(?=["<\s])/g, `https://goodwill.thriftly.com/nps?t=${tok}`);
-    if (name) out = out.replace("Hi, it's Andy", () => `Hi ${esc(name.split(' ')[0])}, it's Andy`).replace('Comments show on the shared results page without a name.', 'Your answer shows on the shared results page with your name.');
+    if (name) out = out.replace("Hi, it's Andy", () => `Hi ${esc(name.split(' ')[0])}, it's Andy`).replace('Comments show on the shared results page without a name.', 'Your response shows on the shared results page with your name.');
     send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }, out);
   });
 }

@@ -29,7 +29,7 @@ with Page('/nps/answer', wrap=False) as pg:
     p.click('#send'); ok = pg.wait(lambda: pg.vis('#step3'), 5); a = pg.answers()
     check('Send saves the comment and says thank you', bool(ok) and len(a) == 1 and a[0]['score'] == 8 and a[0]['why'] == 'It showed me I can build this myself. <b>Really</b>.' and p.inner_text('#q3') == 'Thank you.' and p.inner_text('#count') == 'Done' and not pg.vis('#anon'), a)
     first = a[0]['id']
-    check('the thank you has one main button, to the shared results', p.get_attribute('#step3 a.btn', 'href') == '/nps' and p.inner_text('#step3 a.btn') == 'See how everyone answered' and p.locator('#step3 .btn').count() == 1)
+    check('the thank you has one main button, to the shared results', p.get_attribute('#step3 a.btn', 'href') == '/nps' and p.inner_text('#step3 a.btn') == 'See all responses' and p.locator('#step3 .btn').count() == 1)
     check('both progress marks are filled at the end', pg.js("document.querySelectorAll('.steps i.on').length") == 2)
     p.reload(); p.wait_for_timeout(400)
     check('coming back later shows the thank you', pg.vis('#step3') and not pg.vis('#step1'))
@@ -88,7 +88,7 @@ with Page('/nps?t=' + _tk + '&s=8', wrap=False) as pg:
 _nt = _b.urlsafe_b64encode(b'sam@goodwill.example').decode().rstrip('=') + '.' + _b.urlsafe_b64encode(b'Sam Lee').decode().rstrip('=') + '.' + _h.new(KEY.encode(), b'nps:sam@goodwill.example\nSam Lee', _hl.sha256).hexdigest()[:20]
 with Page('/nps?t=' + _nt + '&s=10', wrap=False) as pg:
     p = pg.p; p.wait_for_timeout(1200)
-    check('a link with a name says the name will show', p.inner_text('#anon') == 'Your name shows with your answer on the shared results page.', p.inner_text('#anon'))
+    check('a link with a name says the name will show', p.inner_text('#anon') == 'Your name shows with your response on the shared results page.', p.inner_text('#anon'))
     d = _o.path.join(pg.data, 'nps')
     check('opening a named link saves nothing', not _o.path.isdir(d) or _o.listdir(d) == [])
     p.fill('#why', 'Named link works.'); p.click('#send'); pg.wait(lambda: pg.vis('#step3'), 5)

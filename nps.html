@@ -108,10 +108,10 @@
     <div id="step3" class="thanks" hidden>
       <div class="heart"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></div>
       <h1 id="q3" tabindex="-1">Thank you.</h1>
-      <p>Your answers went to Andy. They mean a lot.</p>
+      <p>Your response went to Andy. They mean a lot.</p>
       <div class="acts">
-        <a class="btn" href="/nps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20v-10M3 20h18"/></svg>See how everyone answered</a>
-        <button class="linkish" id="again" type="button">Change my answers</button>
+        <a class="btn" href="/nps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V4M19 20v-10M3 20h18"/></svg>See all responses</a>
+        <button class="linkish" id="again" type="button">Change my response</button>
       </div>
     </div>
 
@@ -181,8 +181,8 @@
   else if (sent) show(3, false);
   else if (score !== null) show(2, false);
   else show(1, false);
-  if (TOKEN) $('anon').textContent = TOKEN.split('.').length === 3 ? 'Your name shows with your answer on the shared results page.'   // this link carries the person's name
-    : 'Andy sees your name with your answer. Everyone else sees your comment without your name.';
+  if (TOKEN) $('anon').textContent = TOKEN.split('.').length === 3 ? 'Your name shows with your response on the shared results page.'   // this link carries the person's name
+    : 'Andy sees your name with your response. Everyone else sees your comment without your name.';
 })();
 </script>
 </body>
