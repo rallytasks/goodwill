@@ -85,5 +85,86 @@
   "lede": "Your coach already knows your project. About 10 minutes, by voice. Use earbuds.",
   "copystep": "Copy for Copilot",
   "next": "Copied. Paste it into the Instructions box of a new Copilot agent. The walkthrough shows where."
+ },
+ "wheeler": {
+  "first": "Zach",
+  "title": "Zach Wheeler",
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "wheeler/start.md",
+  "headline": "Zach, let's brainstorm your first version.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
+ },
+ "tway": {
+  "first": "Matthew",
+  "title": "Matthew Tway",
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "tway/start.md",
+  "headline": "Matthew, let's brainstorm your first version.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
+ },
+ "miller": {
+  "first": "Josalyn",
+  "title": "Josalyn Miller",
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "miller/start.md",
+  "headline": "Josalyn, let's brainstorm your first version.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
+ },
+ "butler": {
+  "first": "Bryce",
+  "title": "Bryce Butler",
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "butler/start.md",
+  "headline": "Bryce, let's brainstorm your first version.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
+ },
+ "mathias": {
+  "first": "Beth",
+  "title": "Beth Mathias",
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "mathias/start.md",
+  "headline": "Beth, let's brainstorm your first version.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
+ },
+ "grimm": {
+  "first": "Lucas",
+  "title": "Lucas Grimm",
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "grimm/start.md",
+  "headline": "Lucas, let's brainstorm your first version.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
+ },
+ "wingader": {
+  "first": "Devin",
+  "title": "Devin Wingader",
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "wingader/start.md",
+  "headline": "Devin, let's brainstorm your first version.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
+ },
+ "wink": {
+  "first": "Kathy",
+  "title": "Kathy Wink",
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "wink/start.md",
+  "headline": "Kathy, let's brainstorm your first version.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
+ },
+ "cunningham": {
+  "first": "Tricia",
+  "title": "Tricia Cunningham",
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "cunningham/start.md",
+  "headline": "Tricia, let's brainstorm your first version.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
  }
 }

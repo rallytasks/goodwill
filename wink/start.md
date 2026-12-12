@@ -1,5 +1,11 @@
 # Marketing: getting started
 
+## What Andy heard
+
+Store updates like holiday hours get posted one profile and page at a time, which leaves little time for mission stories.
+
+Is that right? If not, tell Andy's AI what's different, and start from your version.
+
 Goal: Enter store updates once and let the browser post them everywhere, then start on mission stories.
 
 Principle: Excel is the record. The browser does the website work.

@@ -546,6 +546,7 @@ function interviewPage(res, slug) {
       EMAILWHY: du ? 'So Andy can send your result if you lose it.' : 'So Andy can send your brief if you lose it, and two questions a week later.',
       HEADLINE: person.headline ? esc(person.headline) : 'Plan the first version of your <span class="nb">AI-built</span> solution.',
       COPYSTEP: esc(person.copystep || 'Copy brief'),
+      GUIDE: person.guide && ALLOWED.has(person.guide) ? '/' + person.guide : '',
       NEXT: esc(person.next || 'Copied. Paste it into a new chat in your Goodwill work account. Your AI takes it from there, one step at a time.'),
     };
     const out = html.replace(/{{(\w+)}}/g, (m, k) => (k in fill ? fill[k] : m));

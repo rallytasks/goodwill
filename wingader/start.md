@@ -1,5 +1,11 @@
 # Industrial contracts: getting started
 
+## What Andy heard
+
+You need more industrial contract work, manufacturers tend to say yes once they see your plant, and getting them in the door is the hard part.
+
+Is that right? If not, tell Andy's AI what's different, and start from your version.
+
 Goal: Get more manufacturers into your plant, because that's when they say yes.
 
 Principle: Excel is the record. The browser does the website work.

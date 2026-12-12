@@ -1,5 +1,11 @@
 # Monthly and annual reporting: getting started
 
+## What Andy heard
+
+Monthly and annual reports are rebuilt by hand from several spreadsheets and portals, and the data is confidential, so you need help that keeps it protected.
+
+Is that right? If not, tell Andy's AI what's different, and start from your version.
+
 Goal: Reports that build themselves from the data you already keep, with confidential data staying put.
 
 Principle: Excel is the record. The browser does the website work.

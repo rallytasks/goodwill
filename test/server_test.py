@@ -363,5 +363,13 @@ with Server() as s:
     req('POST', '/nps', {'id': str(uuid.uuid4()), 'score': 3, 'why': 'goodwill only'})
     check('a Goodwill answer never shows on DU', 'goodwill only' not in req('GET', '/nps', origin=None, host=DU)[2])
 
+print('16. a coach page that starts from the guide')
+with Server() as s:
+    st, h, body = req('GET', '/grimm', origin=None)
+    check('/grimm is a coach page that loads the guide', st == 200 and "const GUIDE = '/grimm/start.md'" in body and 'Lucas' in body, body[:200])
+    st2, h2, g = req('GET', '/grimm/start.md', origin=None)
+    check('the guide opens with what Andy heard', st2 == 200 and 'What Andy heard' in g)
+    check('a coach page with no guide loads none', "const GUIDE = ''" in req('GET', '/whitaker', origin=None)[2])
+
 print('\nFAILED: ' + ', '.join(fails) if fails else '\nALL PASSED')
 sys.exit(1 if fails else 0)

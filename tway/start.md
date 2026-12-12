@@ -1,5 +1,11 @@
 # Mobile Donation Center scheduling: getting started
 
+## What Andy heard
+
+One Mobile Donation Center booking means entering the same details in HubSpot, Outlook and the follow-up emails, and it's easy to double-book a trailer.
+
+Is that right? If not, tell Andy's AI what's different, and start from your version.
+
 Goal: One reservation, entered once, flows to HubSpot, Outlook and the follow-up emails.
 
 Principle: Excel is the record. The browser does the website work.

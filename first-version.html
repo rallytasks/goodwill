@@ -180,7 +180,8 @@ import { Conversation } from '/vendor/elevenlabs-client.js';
 const AGENT_ID = '{{AGENT_ID}}';
 const SLUG = '{{SLUG}}';
 const OPEN = '{{OPEN}}' === '1';   // the page anyone can use: it asks for an email
-const PASTE = '{{PASTE}}' === '1';   // the brief IS the text to paste, as is
+const PASTE = '{{PASTE}}' === '1';
+const GUIDE = '{{GUIDE}}';   // a person's guide, sent to Andy's AI as context when the call starts   // the brief IS the text to paste, as is
 const KEY = 'gos-transcript-' + SLUG;
 const MAX_BYTES = 10 * 1024 * 1024, MAX_TEXT = 60000, RETRY_MS = 15000;
 const $ = id => document.getElementById(id);
@@ -332,6 +333,8 @@ try {
   if (lines.length) { if (old.finished === false) showDropped(); else showDone(false); }   // a reload in the middle of a talk: offer Keep talking
 } catch (e) {}
 if (!lines.length) $('who').hidden = !OPEN;
+// A person with a guide starts from it: the page sends it to Andy's AI as context when the call starts.
+if (GUIDE && !lines.length) fetch(GUIDE).then(r => r.ok ? r.text() : '').then(t => { if (t && !ctx.some(c => c.name === 'my-guide.md')) { ctx.push({ name: 'my-guide.md', file: asText('my-guide.md', t) }); drawCtx(); } }).catch(() => {});
 if (OPEN && email) $('email').value = email;
 
 // ---- Files: make each one a type Andy's AI can read ---------------------------

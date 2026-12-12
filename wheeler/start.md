@@ -1,5 +1,11 @@
 # Mission Operating System: getting started
 
+## What Andy heard
+
+Staff can't easily find what each funding agreement allows, and the same service data gets typed into several funder portals.
+
+Is that right? If not, tell Andy's AI what's different, and start from your version.
+
 Goal: Answer staff questions from funding rules, and stop retyping the same data into funder portals.
 
 Principle: Excel is the record. The browser does the website work.

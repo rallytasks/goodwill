@@ -1,5 +1,11 @@
 # Participant engagement: getting started
 
+## What Andy heard
+
+Staff can't see who hasn't been contacted lately, so some participants go too long without a check-in while others hear from several people.
+
+Is that right? If not, tell Andy's AI what's different, and start from your version.
+
 Goal: See who hasn't been contacted, reach them first, and stop duplicating outreach.
 
 Principle: Excel is the record. The browser does the website work.

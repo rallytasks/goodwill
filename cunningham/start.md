@@ -1,5 +1,11 @@
 # Payroll timesheets: getting started
 
+## What Andy heard
+
+Coordinators calculate hours from scanned paper timesheets by hand, apply seven-minute rounding and the minor labor rules, then retype everything into ADP.
+
+Is that right? If not, tell Andy's AI what's different, and start from your version.
+
 Goal: People check hours instead of calculating them, and nobody retypes them into ADP.
 
 Principle: Excel is the record. The browser does the website work.

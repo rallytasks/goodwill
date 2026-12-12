@@ -1,5 +1,11 @@
 # Card receipt coding: getting started
 
+## What Andy heard
+
+Employees code every card purchase to an account, department and location by hand, even though most vendors repeat.
+
+Is that right? If not, tell Andy's AI what's different, and start from your version.
+
 Goal: Suggest the right account, department and location for every card purchase, and the employee just confirms.
 
 Principle: Excel is the record. The browser does the website work.

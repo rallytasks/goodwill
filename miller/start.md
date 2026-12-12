@@ -1,5 +1,11 @@
 # Verified Remote Employer System: getting started
 
+## What Andy heard
+
+Each person checks remote employers on their own, so the same research gets repeated and a scam posting can slip through.
+
+Is that right? If not, tell Andy's AI what's different, and start from your version.
+
 Goal: Check each remote employer once, share the result with the whole team.
 
 Principle: Excel is the record. The browser does the website work.
