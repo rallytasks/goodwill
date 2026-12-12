@@ -14,7 +14,7 @@ Is that right? If not, tell Andy's AI what's different, and start from your vers
 
 ## What the OMS gives you
 
-The order management system Thriftly is building with Marion puts a label on every Gaylord and bin. Each time a container lands somewhere, it gets two scans: the place, then the container. So you can count how many times each container is handled and see where it waits. It tracks containers, not single items.
+The order management system Thriftly is building with Marion puts a label on every Gaylord and bin. Each time a container lands somewhere, it gets two scans: the place, then the container. So you can count how many times each container is handled and see where it waits. It tracks containers, not single items. Two scans at one stop are one handling event, not two. Define what counts as a touch before you chart it.
 
 ## Yours to design
 

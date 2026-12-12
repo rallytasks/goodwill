@@ -11,11 +11,13 @@ Employment Specialists spend a lot of time checking whether a remote job is real
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
+Use made-up examples with Andy's AI, never real participant, client or payroll records.
+
 ## Steps
 
 1. **Make the list (week 1).** A Microsoft List in SharePoint with your checks as columns: employer website, posting on the company careers page, business registration, recruiter credentials, scam signs, plus result, who checked and date.
 2. **Seed it (week 1).** Each specialist adds the employers they've already vetted, including the ones that failed.
-3. **One rule (week 2).** Look at the list before you research.
+3. **One rule (week 2).** Look at the list before you research. Check the employer, the listing and the recruiter separately, since a real company's name can be faked.
 4. **Write the checklist (week 2).** Ask Copilot to turn your standards into one checklist everyone follows the same way.
 5. **Later.** Copilot helps with the research on new employers, and a person always makes the call. Power Automate can remind someone when a verification is due again.
 

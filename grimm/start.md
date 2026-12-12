@@ -15,6 +15,8 @@ Is that right? If not, tell Andy's AI what's different, and start from your vers
 
 Fewer corrections for you. The employee confirms a suggestion and doesn't have to guess.
 
+Use made-up examples with Andy's AI, never real participant, client or payroll records.
+
 ## Steps
 
 1. **Gather (day 1).** Put the sheets you've already corrected into one Excel file. Those are your right answers.

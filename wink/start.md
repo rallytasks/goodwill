@@ -20,6 +20,8 @@ Is that right? If not, tell Andy's AI what's different, and start from your vers
 
 Build on what works. A person approves everything. Use existing tools before buying new ones. Marketing approves all materials. AI standardizes the process, not the creativity.
 
+Use made-up examples with Andy's AI, never real participant, client or payroll records.
+
 ## Steps
 
 1. **Mission stories first (week 1).** Turn the emailed questionnaire into a Microsoft Form that Mission Services fills out on a phone: required questions, photo upload with tips for a good photo, and a permission check.

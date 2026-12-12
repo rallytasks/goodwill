@@ -16,9 +16,11 @@ Is that right? If not, tell Andy's AI what's different, and start from your vers
 
 No paper, no hand calculation, and the rules checked before payroll.
 
+Use made-up examples with Andy's AI, never real participant, client or payroll records.
+
 ## Steps
 
-1. **Check with funders (day 1).** Confirm they accept electronic time records and signatures.
+1. **Check with funders and ADP (day 1).** Confirm funders accept electronic time records and signatures, and see what ADP already offers for timekeeping.
 2. **Write the rules down (week 1).** With Copilot, turn seven-minute rounding, the minor labor laws and one grant's rules into a plain checklist. No participant names needed.
 3. **Pilot one worksite (weeks 1 to 2).** A short Microsoft Form: participant ID, date, time in, time out, lunch. Paper stays as the fallback.
 4. **Let Excel do the math (week 2).** Form answers land in Excel. Formulas apply the rounding and flag anything that breaks a rule on the checklist.

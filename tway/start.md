@@ -12,6 +12,8 @@ One trailer request means checking the calendar by hand, copying the application
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
+Use made-up examples with Andy's AI, never real participant, client or payroll records.
+
 ## Steps
 
 1. **Draft all four emails at once (next booking).** Open the request email and ask Copilot to draft the confirmation, the reminder before delivery, the reminder before pickup and the 5 PM survey email, with dates filled in. You check them and schedule them.

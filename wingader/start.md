@@ -17,6 +17,8 @@ Is that right? If not, tell Andy's AI what's different, and start from your vers
 
 Answer the doubt about capacity before the first conversation, and get more manufacturers into the plants.
 
+Use made-up examples with Andy's AI, never real participant, client or payroll records.
+
 ## Steps
 
 1. **Say what good looks like (day 1).** How many new customers, what kind of work, by when.

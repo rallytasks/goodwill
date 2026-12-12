@@ -12,9 +12,11 @@ Employment Specialists text, call, email and sometimes visit participants who do
 
 Is that right? If not, tell Andy's AI what's different, and start from your version.
 
+Use made-up examples with Andy's AI, never real participant, client or payroll records.
+
 ## Steps
 
-1. **Start the log (week 1).** A shared Excel sheet with one row per attempt: participant ID, date, channel (text, call, email, visit), who tried, result.
+1. **Start the log (week 1).** A shared Excel sheet with one row per attempt: participant ID, date, channel (text, call, email, visit), who tried, result. Keep the last attempt separate from the last response.
 2. **Add a summary tab (week 1).** For each participant, attempts so far and days since last contact. Copilot can help write the formulas.
 3. **Look after two weeks.** Where is the effort going? Who has been tried many times with no answer? Agree when a home visit is worth it.
 4. **Report.** Use the log for the engagement numbers your funders ask for.

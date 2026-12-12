@@ -16,6 +16,8 @@ Is that right? If not, tell Andy's AI what's different, and start from your vers
 
 Your Mission Operating System. The first piece is fast, sourced answers for staff.
 
+Use made-up examples with Andy's AI, never real participant, client or payroll records.
+
 ## Steps
 
 1. **Pick one program (day 1).** The one that draws the most staff questions.
