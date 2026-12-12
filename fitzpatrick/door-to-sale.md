@@ -1,6 +1,6 @@
 # Door to sale: getting started
 
-This is the starting point for Andy's AI, not a finished plan. Talk it through at https://goodwill.thriftly.com/fitzpatrick, push back on anything that's wrong, and leave with your updated version.
+This is the starting point for Andy's AI, not a finished plan. Talk it through at https://goodwill.thriftly.com/fitzpatrick, push back on anything that's wrong, and leave with your updated plan. Then take that plan to the AI of your choice to design the reports. Copilot Pages can draw interactive charts and dashboards from a prompt.
 
 ## What you wrote (summary of your one-pager)
 
@@ -20,10 +20,10 @@ The order management system Thriftly is building with Marion puts a label on eve
 
 You design the reporting. Thriftly builds what you design into the OMS.
 
-1. **Describe your first report.** A histogram of how many times each Gaylord is handled, with a filter for Gaylord type. Tell Claude what you want, look at what it draws, and correct it until it's right.
+1. **Describe your first report.** A histogram of how many times each Gaylord is handled, with a filter for Gaylord type. Plan it here with Andy's AI. Then give the plan to the AI of your choice (Copilot Pages works), look at what it draws, and correct it until it's right.
 2. **Find the worst cases.** Which Gaylord types get handled most? Where do they stop? Which stops are just storage?
 3. **Cut touches.** For each high-touch path, what would handling it once look like? Check every idea against how trucks are loaded and unloaded.
-4. **Model it in Excel.** Give Claude your history of supply and demand by day and by location. Build a simple model of where product should go. Change it until it matches what you know. Later it moves into the OMS.
+4. **Model it in Excel.** Give your AI your history of supply and demand by day and by location. Build a simple model of where product should go. Change it until it matches what you know. Later it moves into the OMS.
 
 ## Other reports to consider
 
