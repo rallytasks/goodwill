@@ -159,11 +159,31 @@ function saveTalk(req, res) {
     });
   });
 }
+// Per-person survey links: the token names the email and is signed with TALKS_KEY, so nobody can vote as someone else.
+const b64u = s => Buffer.from(s, 'utf8').toString('base64url');
+const sig = (what) => crypto.createHmac('sha256', TALKS_KEY).update(what).digest('hex');
+const npsToken = (email) => b64u(email.toLowerCase()) + '.' + sig('nps:' + email.toLowerCase()).slice(0, 20);
+function tokenEmail(t) {
+  if (!TALKS_KEY || TALKS_KEY.length < 24 || typeof t !== 'string' || t.length > 400) return '';
+  const [e, s] = t.split('.');
+  if (!e || !s) return '';
+  let email = '';
+  try { email = Buffer.from(e, 'base64url').toString('utf8').toLowerCase(); } catch (err) { return ''; }
+  if (!EMAIL.test(email)) return '';
+  const want = Buffer.from(sig('nps:' + email).slice(0, 20)), got = Buffer.from(s);
+  return want.length === got.length && crypto.timingSafeEqual(want, got) ? email : '';
+}
+// One answer per person: the same email always maps to the same record.
+const emailId = (email) => { const h = sig('npsid:' + email); return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-8${h.slice(17, 20)}-${h.slice(20, 32)}`; };
 function saveNps(req, res) {
   posted(req, res, 8 * 1024, (b, size) => {
-    const id = str(b && b.id, 40), score = b && b.score;
+    let id = str(b && b.id, 40); const score = b && b.score;
+    let email = '';
+    if (b && b.t !== undefined) { email = tokenEmail(b.t); if (!email) return text(res, 400, 'Bad request'); id = emailId(email); }
     if (!ID.test(id) || !Number.isInteger(score) || score < 0 || score > 10) return text(res, 400, 'Bad request');
-    store(res, NPS_DIR, { id, score, why: str(b.why, 1000).trim() }, MAX_NPS, 'answer', size);
+    const rec = { id, score, why: str(b.why, 1000).trim() };
+    if (email) rec.email = email;
+    store(res, NPS_DIR, rec, MAX_NPS, 'answer', size);
   });
 }
 const keyOk = (k) => {
@@ -211,9 +231,9 @@ function surveyHtml() {
   const pro = recs.filter(r => r.score >= 9).length, det = recs.filter(r => r.score <= 6).length, pas = recs.length - pro - det;
   const nps = Math.round((pro - det) / recs.length * 100);
   const n = (k, one, many) => k + ' ' + (k === 1 ? one : many);
-  const rows = recs.map(r => `<li class="ans"><b class="${r.score >= 9 ? 'pro' : r.score <= 6 ? 'det' : ''}">${r.score}</b><span>${r.why ? esc(r.why) : '<i>No comment</i>'}</span><time>${esc(monthDay(r.at))}</time></li>`).join('\n');
+  const rows = recs.map(r => `<li class="ans"><b class="${r.score >= 9 ? 'pro' : r.score <= 6 ? 'det' : ''}">${r.score}</b><span>${r.why ? esc(r.why) : '<i>No comment</i>'}${r.email ? `<br><i>${esc(r.email)}</i>` : ''}</span><time>${esc(monthDay(r.at))}</time></li>`).join('\n');
   return `<h1>Survey</h1>
-<p class="sub"><b class="nps">NPS ${nps}</b> from ${n(recs.length, 'answer', 'answers')}${total > recs.length ? ' (the newest of ' + total + ')' : ''}. ${n(pro, 'promoter', 'promoters')} (9 or 10), ${n(pas, 'passive', 'passives')} (7 or 8), ${n(det, 'detractor', 'detractors')} (0 to 6). Answers have no name.</p>
+<p class="sub"><b class="nps">NPS ${nps}</b> from ${n(recs.length, 'answer', 'answers')}${total > recs.length ? ' (the newest of ' + total + ')' : ''}. ${n(pro, 'promoter', 'promoters')} (9 or 10), ${n(pas, 'passive', 'passives')} (7 or 8), ${n(det, 'detractor', 'detractors')} (0 to 6). Answers from a personal link show the email here only.</p>
 <ul>
 ${rows}
 </ul>
@@ -290,6 +310,81 @@ document.addEventListener('click', async (e) => {
   }
 }
 
+// The shared results page at /nps: everyone can see the score and the comments, never a name or email.
+function npsDashboard(res) {
+  const { recs } = newest(NPS_DIR, 1000);
+  const n = recs.length;
+  const counts = Array.from({ length: 11 }, (_, s) => recs.filter(r => r.score === s).length);
+  const pro = counts[9] + counts[10], det = counts.slice(0, 7).reduce((a, b) => a + b, 0), pas = n - pro - det;
+  const nps = n ? Math.round((pro - det) / n * 100) : null;
+  const top = Math.max(1, ...counts);
+  const cls = s => (s >= 9 ? 'pro' : s >= 7 ? 'pas' : 'det');
+  const bars = counts.map((c, s) => `<div class="col ${cls(s)}"><span class="c">${c || ''}</span><i style="height:${Math.round(c / top * 100)}%"></i><b>${s}</b></div>`).join('');
+  const pct = k => (n ? Math.round(k / n * 100) : 0);
+  const share = n ? `<div class="share" role="img" aria-label="${pct(pro)}% promoters, ${pct(pas)}% passives, ${pct(det)}% detractors">
+    ${pro ? `<span class="pro" style="flex:${pro}">Promoters ${pct(pro)}%</span>` : ''}${pas ? `<span class="pas" style="flex:${pas}">Passives ${pct(pas)}%</span>` : ''}${det ? `<span class="det" style="flex:${det}">Detractors ${pct(det)}%</span>` : ''}</div>` : '';
+  const said = recs.filter(r => r.why);
+  const rows = said.map(r => `<li><b class="${cls(r.score)}">${r.score}</b><p>${esc(r.why)}</p><time>${esc(monthDay(r.at))}</time></li>`).join('\n');
+  const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Survey results · Goodwill Operating System</title>
+<style>
+  :root { --ink: #12284C; --soft: #55606F; --brand: #1A4790; --line: #D5DDEA; --pro: #1A4790; --pas: #8A96A8; --det: #B4532A; --focus: #C26A00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, 'Segoe UI', -apple-system, Arial, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; font-size: 17px; }
+  main { max-width: 820px; margin: 0 auto; padding: 0 20px 64px; }
+  .band { height: 6px; background: linear-gradient(90deg, #1A4790 0 70%, #E07B00 70%); }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 32px 0 24px; border-bottom: 1px solid var(--line); }
+  .kick { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--soft); }
+  h1 { margin: 0; font-size: clamp(26px, 5vw, 34px); line-height: 1.15; letter-spacing: -.01em; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: var(--brand); color: #fff; font-weight: 700; text-decoration: none; }
+  .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .hero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; padding: 28px 0 8px; }
+  .big { font-size: 96px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+  .hero p { margin: 0; color: var(--soft); max-width: 420px; }
+  .hero p b { color: var(--ink); }
+  h2 { font-size: 15px; font-weight: 700; color: var(--soft); margin: 36px 0 12px; }
+  .share { display: flex; height: 40px; gap: 2px; }
+  .share span { display: flex; align-items: center; padding: 0 10px; min-width: 0; overflow: hidden; white-space: nowrap; color: #fff; font-size: 14px; font-weight: 700; }
+  .share .pro { background: var(--pro); } .share .pas { background: var(--pas); } .share .det { background: var(--det); }
+  .dist { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; height: 180px; border-bottom: 1px solid var(--ink); }
+  .col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative; }
+  .col i { display: block; width: 100%; min-height: 0; }
+  .col.pro i { background: var(--pro); } .col.pas i { background: var(--pas); } .col.det i { background: var(--det); }
+  .col .c { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+  .col b { position: absolute; bottom: -26px; font-size: 14px; color: var(--soft); font-weight: 600; }
+  .axis { display: flex; justify-content: space-between; margin-top: 30px; font-size: 14px; color: var(--soft); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; padding: 14px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  li b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  li b.pro { color: var(--pro); } li b.pas { color: var(--soft); } li b.det { color: var(--det); }
+  li p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  li time, .empty, .note { color: var(--soft); font-size: 15px; }
+  .note { margin-top: 28px; }
+  @media (max-width: 560px) { .big { font-size: 72px; } .dist { gap: 3px; height: 140px; } }
+</style></head><body><div class="band"></div><main>
+<header><div><p class="kick">GOODWILL OPERATING SYSTEM</p><h1>How the AI sessions landed</h1></div><a class="btn" href="/nps/answer">Answer the survey</a></header>
+${n ? `<section class="hero" aria-label="Net Promoter Score"><span class="big">${nps > 0 ? '+' + nps : nps}</span><p><b>Net Promoter Score</b> from ${n} ${n === 1 ? 'answer' : 'answers'}: ${pro} ${pro === 1 ? 'promoter' : 'promoters'} (9 or 10), ${pas} ${pas === 1 ? 'passive' : 'passives'} (7 or 8) and ${det} ${det === 1 ? 'detractor' : 'detractors'} (0 to 6).</p></section>
+<h2>Share of answers</h2>${share}
+<h2>Every score, 0 to 10</h2><div class="dist" role="img" aria-label="Answers by score">${bars}</div><div class="axis"><span>Not likely</span><span>Extremely likely</span></div>
+<h2>Why people chose their number${said.length ? ` (${said.length})` : ''}</h2>${said.length ? `<ul>${rows}</ul>` : '<p class="empty">No comments yet.</p>'}`
+  : '<p class="empty" style="padding-top:28px">No answers yet. Be the first.</p>'}
+<p class="note">The question: Based on your experience with AI enablement, how likely are you to recommend it to a friend? Comments show here without names.</p>
+</main></body></html>`;
+  send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' }, html);
+}
+// Private: the survey email for one person, with links that carry their signed token.
+function npsEmail(res, to) {
+  const email = String(to || '').trim().toLowerCase();
+  if (!EMAIL.test(email)) return text(res, 400, 'Give one address: ?to=name@example.org');
+  fs.readFile(path.join(ROOT, 'emails/nps-survey.html'), 'utf8', (err, html) => {
+    if (err) return text(res, 500, 'Error');
+    const tok = npsToken(email);
+    const out = html.replace(/\/nps\?s=(\d{1,2})/g, (m, s) => `/nps?t=${tok}&amp;s=${s}`).replace(/https:\/\/goodwill\.thriftly\.com\/nps(?=["<\s])/g, `https://goodwill.thriftly.com/nps?t=${tok}`);
+    send(res, 200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }, out);
+  });
+}
+
 // The interview page, filled in for one person or one DU tool.
 function interviewPage(res, slug) {
   const person = PEOPLE[slug];
@@ -328,9 +423,13 @@ http.createServer((req, res) => {
   if (p === '/health') return send(res, 200, { 'Content-Type': 'text/plain' }, 'ok');
   if (p.startsWith('/talks/')) {
     const [key, sub] = p.slice(7).split('/');
-    if (!keyOk(key) || (sub !== undefined && sub !== 'emails') || p.slice(7).split('/').length > 2) return text(res, 404, 'Not found');
-    return sub === 'emails' ? emailsList(res) : talksPage(res);
+    if (!keyOk(key) || (sub !== undefined && sub !== 'emails' && sub !== 'nps-email') || p.slice(7).split('/').length > 2) return text(res, 404, 'Not found');
+    return sub === 'emails' ? emailsList(res) : sub === 'nps-email' ? npsEmail(res, url.searchParams.get('to')) : talksPage(res);
   }
+  if (!isDu(req) && (p === '/nps' || p === '/nps/')) {
+    if (!url.searchParams.has('s') && !url.searchParams.has('t')) return npsDashboard(res);
+  }
+  if (!isDu(req) && (p === '/nps/answer' || p === '/nps/answer/')) p = '/nps';
   // Until du.thriftly.com's DNS is live, the same DU site also answers under /du on this host.
   let du = isDu(req), duBase = '';
   if (!du && (p === '/du' || p.startsWith('/du/'))) { du = true; duBase = '/du'; p = p.slice(3) || '/'; }

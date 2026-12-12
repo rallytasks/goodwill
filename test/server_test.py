@@ -204,7 +204,7 @@ def nps_files(s):
     d = os.path.join(s.data, 'nps')
     return sorted([json.load(open(os.path.join(d, n))) for n in os.listdir(d) if n.endswith('.json')], key=lambda t: t['at'])
 with Server() as s:
-    st, h, body = req('GET', '/nps', origin=None)
+    st, h, body = req('GET', '/nps/answer', origin=None)
     check('the survey page opens for anyone with the link', st == 200 and 'Based on your experience with AI enablement, how likely are you to recommend it to a friend?' in body and 'Tell me why you chose' in body and h.get('X-Frame-Options') == 'DENY', st)
     check('the private page has no survey part before any answer', '<h1>Survey</h1>' not in req('GET', '/talks/' + KEY, origin=None)[2])
     a = {'id': str(uuid.uuid4()), 'score': 9, 'why': 'It showed me I can build this myself.'}
@@ -225,7 +225,7 @@ with Server() as s:
     for sc, why in ((10, ''), (9, 'Great.'), (8, 'Fine <script>alert(1)</script> & "quotes"'), (3, 'Too fast.\nSecond line.')):
         req('POST', '/nps', {'id': str(uuid.uuid4()), 'score': sc, 'why': why}); time.sleep(0.02)
     body = req('GET', '/talks/' + KEY, origin=None)[2]
-    check('the private page shows the score, the count and the split', '<h1>Survey</h1>' in body and '<b class="nps">NPS 25</b> from 4 answers. 2 promoters (9 or 10), 1 passive (7 or 8), 1 detractor (0 to 6). Answers have no name.' in body, body[body.find('<h1>Survey'):][:300])
+    check('the private page shows the score, the count and the split', '<h1>Survey</h1>' in body and '<b class="nps">NPS 25</b> from 4 answers. 2 promoters (9 or 10), 1 passive (7 or 8), 1 detractor (0 to 6). Answers from a personal link show the email here only.' in body, body[body.find('<h1>Survey'):][:300])
     check('answers are listed newest first, with comments escaped', body.index('Too fast.') < body.index('Fine &lt;script&gt;') < body.index('Great.') and '<script>alert' not in body and '<i>No comment</i>' in body and body.count('class="ans"') == 4)
     check('the survey comes before the talks', body.index('<h1>Survey</h1>') < body.index('<h1>Saved talks</h1>'))
 with Server() as s:
@@ -284,6 +284,37 @@ with Server() as s:
         st, h, body = req('GET', '/' + n, origin=None, host=DU)
         check(f'/{n} on DU is {want} and uses its own agent', st == want and (want == 404 or (people['du-' + n]['agent'] in body and n.capitalize() in body and '{{' not in body)))
     check('a coach page is not on the Goodwill host root', req('GET', '/leah', origin=None)[0] != 200)
+
+print('14. personal survey links and the shared results page')
+import hmac as _h, hashlib as _hl, base64 as _b
+def tok(email):
+    e = email.lower()
+    return _b.urlsafe_b64encode(e.encode()).decode().rstrip('=') + '.' + _h.new(KEY.encode(), ('nps:' + e).encode(), _hl.sha256).hexdigest()[:20]
+with Server() as s:
+    st, h, body = req('GET', '/nps', origin=None)
+    check('the shared page opens with no answers and asks people to answer', st == 200 and 'No answers yet' in body and 'href="/nps/answer"' in body and 'Based on your experience' in body, st)
+    check('a link with a number still opens the survey', 'Tell me why you chose' in req('GET', '/nps?s=9', origin=None)[2] and 'Tell me why you chose' in req('GET', '/nps?t=x&s=9', origin=None)[2])
+    check('opening a survey link saves nothing (a mail scanner never counts)', req('GET', '/nps?t=' + tok('pat@goodwill.example') + '&s=2', origin=None)[0] == 200 and nps_files(s) == [])
+    t1 = tok('Pat@Goodwill.example')
+    st = req('POST', '/nps', {'t': t1, 'score': 9, 'why': 'Loved it.'})[0]; g = nps_files(s)
+    check('a personal link saves the score with that email', st == 200 and len(g) == 1 and g[0]['email'] == 'pat@goodwill.example' and g[0]['score'] == 9, g)
+    time.sleep(0.03); req('POST', '/nps', {'t': t1, 'score': 10, 'why': 'Even better.', 'id': str(uuid.uuid4())}); g = nps_files(s)
+    check('the same person answering twice updates one answer, whatever id the page sends', len(g) == 1 and g[0]['score'] == 10 and g[0]['why'] == 'Even better.', g)
+    forged = tok('pat@goodwill.example')[:-1] + ('0' if tok('pat@goodwill.example')[-1] != '0' else '1')
+    other = _b.urlsafe_b64encode(b'boss@goodwill.example').decode().rstrip('=') + '.' + t1.split('.')[1]
+    for name, tt in (('a forged signature', forged), ('another email with a copied signature', other), ('junk', 'abc'), ('an empty token', ''), ('a token that is a list', ['x'])):
+        check(f'refused: {name}', req('POST', '/nps', {'t': tt, 'score': 9})[0] == 400)
+    check('nothing extra was written', len(nps_files(s)) == 1)
+    req('POST', '/nps', {'id': str(uuid.uuid4()), 'score': 3, 'why': 'Too fast <b>bold</b>'}); req('POST', '/nps', {'id': str(uuid.uuid4()), 'score': 8, 'why': ''})
+    st, h, body = req('GET', '/nps', origin=None)
+    check('the shared page shows the score and the split', '>+0<' not in body and '<span class="big">0</span>' in body and '1 promoter (9 or 10), 1 passive (7 or 8) and 1 detractor (0 to 6)' in body, body[body.find('class="hero"'):][:300])
+    check('the shared page never shows an email', 'pat@goodwill.example' not in body and '@' not in body.split('<main>')[1])
+    check('the shared page escapes comments and skips empty ones', 'Too fast &lt;b&gt;bold&lt;/b&gt;' in body and '<b>bold</b>' not in body and body.count('<li>') == 2)
+    check('the private page shows the email next to the answer', 'pat@goodwill.example' in req('GET', '/talks/' + KEY, origin=None)[2])
+    st, h, mail = req('GET', '/talks/' + KEY + '/nps-email?to=Pat@Goodwill.example', origin=None)
+    check('the private email builder signs every number link', st == 200 and mail.count('/nps?t=' + tok('pat@goodwill.example') + '&amp;s=') == 11 and 'nps?s=' not in mail, mail[:200])
+    check('the email builder is private', req('GET', '/talks/wrong-key-0123456789abcdef01/nps-email?to=a@b.org', origin=None)[0] == 404)
+    check('the email builder wants one plain address', req('GET', '/talks/' + KEY + '/nps-email?to=a@b.org,c@d.org', origin=None)[0] == 400)
 
 print('\nFAILED: ' + ', '.join(fails) if fails else '\nALL PASSED')
 sys.exit(1 if fails else 0)

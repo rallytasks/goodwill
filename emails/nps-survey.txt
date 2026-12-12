@@ -4,9 +4,9 @@ Last week you talked with my AI on goodwill.thriftly.com and planned the first v
 
 Based on your experience with AI enablement, how likely are you to recommend it to a friend?
 
-Answer here: https://goodwill.thriftly.com/nps
+Answer here: https://goodwill.thriftly.com/nps/answer
 
-Your answers are anonymous.
+Comments show on the shared results page without your name: https://goodwill.thriftly.com/nps
 
 Thank you,
 Andy

@@ -65,16 +65,17 @@
 
     <div id="step3" class="thanks" hidden>
       <h1 id="q3" tabindex="-1">Thank you.</h1>
-      <p>Your answers went to Andy.</p>
+      <p>Your answers went to Andy. <a href="/nps">See how everyone answered</a>.</p>
       <button class="linkish" id="again" type="button">Change my answers</button>
     </div>
 
-    <span class="hint" id="anon">Your answers are anonymous.</span>
+    <span class="hint" id="anon">Your comment shows on the shared results page without your name.</span>
   </section>
 </main>
 <script>
 (() => {
   const KEY = 'gos-nps';
+  const TOKEN = (new URLSearchParams(location.search).get('t') || '').slice(0, 400);   // a personal link from the email: the answer is tied to that person
   const $ = id => document.getElementById(id);
   const newId = () => crypto.randomUUID ? crypto.randomUUID()
     : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16));
@@ -85,7 +86,7 @@
   let unsaved = false;   // a number that came from the email link waits for a tap, a key or a mouse move, so a mail scanner that opens the link never counts
   const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ id, score, why, sent })); } catch (e) {} };
   const post = async () => {
-    const r = await fetch('/nps', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, score, why }) });
+    const r = await fetch('/nps', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(TOKEN ? { t: TOKEN, score, why } : { id, score, why }) });
     if (!r.ok) throw new Error('save ' + r.status);
     unsaved = false;
   };
@@ -128,6 +129,7 @@
   else if (sent) show(3, false);
   else if (score !== null) show(2, false);
   else show(1, false);
+  if (TOKEN) $('anon').textContent = 'Andy sees your name with your answer. Everyone else sees your comment without your name.';
 })();
 </script>
 </body>

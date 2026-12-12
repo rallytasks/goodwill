@@ -1,6 +1,6 @@
 """The two-question survey page: each step, what is saved and when, the email link, a phone."""
 import sys
-from harness import Page, ORIGIN, SITE
+from harness import Page, ORIGIN, SITE, TALKS_KEY as KEY
 fails = []
 def check(name, ok, detail=''):
     print(('  ok   ' if ok else '  FAIL ') + name + (('  -> ' + str(detail)[:400]) if detail and not ok else ''))
@@ -8,11 +8,11 @@ def check(name, ok, detail=''):
 Q1 = 'Based on your experience with AI enablement, how likely are you to recommend it to a friend?'
 
 print('1. on a computer, from a plain link')
-with Page('/nps', wrap=False) as pg:
+with Page('/nps/answer', wrap=False) as pg:
     p = pg.p
     check('question 1 is in Andy\'s words', p.inner_text('#q1') == Q1 and p.inner_text('#count') == 'Question 1 of 2', p.inner_text('#q1'))
     check('eleven numbers, 0 to 10, in one row', [b.strip() for b in p.locator('#scale button').all_inner_texts()] == [str(n) for n in range(11)] and len({round(b['y']) for b in p.evaluate("[...document.querySelectorAll('#scale button')].map(b => b.getBoundingClientRect())")}) == 1)
-    check('the ends are named, and it says the answers are anonymous', p.inner_text('#step1 .hint') == '0 is not likely. 10 is extremely likely.' and p.inner_text('#anon') == 'Your answers are anonymous.')
+    check('the ends are named, and it says comments show without a name', p.inner_text('#step1 .hint') == '0 is not likely. 10 is extremely likely.' and p.inner_text('#anon') == 'Your comment shows on the shared results page without your name.')
     check('Andy\'s photo and name are on it', pg.js("document.querySelector('.whois img').naturalWidth > 0") and p.inner_text('.whois b') == 'Andy Downard')
     check('only question 1 shows', pg.vis('#step1') and not pg.vis('#step2') and not pg.vis('#step3') and pg.answers() == [])
     p.click('#scale button >> nth=9'); ok = pg.wait(lambda: len(pg.answers()) == 1, 5)
@@ -61,7 +61,7 @@ for bad in ('11', '-1', '9.5', 'x', ''):
         check(f'a bad number in the link ({bad or "empty"}) shows question 1', pg.vis('#step1') and not pg.vis('#step2') and pg.answers() == [])
 
 print('3. on a phone')
-with Page('/nps', wrap=False, mobile=True, viewport={'width': 375, 'height': 553}) as pg:
+with Page('/nps/answer', wrap=False, mobile=True, viewport={'width': 375, 'height': 553}) as pg:
     p = pg.p
     boxes = p.evaluate("[...document.querySelectorAll('#scale button')].map(b => { const r = b.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), Math.round(r.y)]; })")
     check('two rows of numbers, each at least 44 by 44', len({b[2] for b in boxes}) == 2 and min(b[0] for b in boxes) >= 44 and min(b[1] for b in boxes) >= 44, boxes)
@@ -69,6 +69,17 @@ with Page('/nps', wrap=False, mobile=True, viewport={'width': 375, 'height': 553
     check('the question and every number fit on the first screen', pg.js("document.querySelector('#scale button:last-child').getBoundingClientRect().bottom <= innerHeight"), pg.js("document.querySelector('#scale button:last-child').getBoundingClientRect().bottom"))
     p.tap('#scale button >> nth=6'); pg.wait(lambda: len(pg.answers()) == 1, 5)
     check('Send is on screen on question 2', pg.js("(() => { const r = document.getElementById('send').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })()"))
+
+import hmac as _h, hashlib as _hl, base64 as _b
+_tk = _b.urlsafe_b64encode(b'pat@goodwill.example').decode().rstrip('=') + '.' + _h.new(KEY.encode(), b'nps:pat@goodwill.example', _hl.sha256).hexdigest()[:20]
+with Page('/nps?t=' + _tk + '&s=8', wrap=False) as pg:
+    p = pg.p; p.wait_for_timeout(600)
+    check('a personal link says Andy sees the name', 'Andy sees your name' in p.inner_text('#anon'))
+    p.mouse.move(40, 40); p.mouse.move(80, 90); p.wait_for_timeout(800)
+    p.fill('#why', 'Personal link works.'); p.click('#send'); p.wait_for_timeout(800)
+    import json as _j, os as _o
+    d = _o.path.join(pg.data, 'nps'); saved = [_j.load(open(_o.path.join(d, n))) for n in _o.listdir(d) if n.endswith('.json')]
+    check('a personal link answer is saved under that email', 'Thank you' in p.inner_text('#q3') and len(saved) == 1 and saved[0].get('email') == 'pat@goodwill.example' and saved[0]['why'] == 'Personal link works.', saved)
 
 print('\nFAILED: ' + ', '.join(fails) if fails else '\nALL PASSED')
 sys.exit(1 if fails else 0)
