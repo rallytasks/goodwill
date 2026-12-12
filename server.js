@@ -53,7 +53,7 @@ const ALLOWED = new Set(['index.html', 'skill.html', 'one-pager.html', 'nps.html
   'skills/interview-me.md', 'skills/starter-instructions.md', 'skills/red-team.md',
   'claude-instructions.txt', 'vendor/elevenlabs-client.js', 'vendor/xlsx.full.min.js', 'andy.jpg',
   'emails/nps-survey.html', 'emails/nps-survey.txt', 'emails/face-low.png', 'emails/face-high.png',
-  'beth/marion-lift.png', 'beth/rebalancing-options.md', 'beth/rebalancing-build.md']);   // the survey email, so the session that drafts it reads the exact text
+  'beth/marion-lift.png', 'beth/rebalancing-options.md', 'beth/rebalancing-build.md', 'brandon/getting-started.md']);   // the survey email, so the session that drafts it reads the exact text
 // One interview page per person: goodwill.thriftly.com/<slug>. Agent IDs live in people.json.
 // /new is the same page for anyone: it asks for an email.
 const PEOPLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'people.json'), 'utf8'));
