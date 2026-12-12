@@ -1,5 +1,13 @@
 # Door to sale: getting started
 
+## What Andy heard
+
+Product gets touched and stored too many times, stores can't send inventory where it sells best, and nobody can see an item's path from donation to sale. The biggest opportunity is that path: tying each item back to its donor shows donors what their gift did. Is that right? If not, tell Andy's AI what's different, and start from your version.
+
+## Yours to run
+
+Steps 1 and 4 need nothing from Thriftly. You can map the journey and watch the flow with Copilot, Excel and Power BI on your own. Thriftly only shows up at the pricing step, where donor attribution would be piloted.
+
 Goal: see every donation from the donation door to final sale or salvage, handle it once, and send it where it sells best.
 
 Path: manual today → scans at each handoff next month → the OMS routes product on its own later
