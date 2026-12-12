@@ -20,7 +20,8 @@ Use made-up examples with Andy's AI, never real participant, client or payroll r
 2. **Add a summary tab (week 1).** For each participant, attempts so far and days since last contact. Copilot can help write the formulas.
 3. **Look after two weeks.** Where is the effort going? Who has been tried many times with no answer? Agree when a home visit is worth it.
 4. **Report.** Use the log for the engagement numbers your funders ask for.
-5. **Guideway.** The log tells you what to ask of Guideway when it arrives.
+5. **One place to look.** Bring the log into Power BI next to your other reporting, so leaders see engagement in the same place as everything else.
+6. **Guideway.** The log tells you what to ask of Guideway when it arrives.
 
 Use participant IDs, not names, in anything you share with AI.
 

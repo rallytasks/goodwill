@@ -25,7 +25,8 @@ Use made-up examples with Andy's AI, never real participant, client or payroll r
 3. **Pilot one worksite (weeks 1 to 2).** A short Microsoft Form: participant ID, date, time in, time out, lunch. Paper stays as the fallback.
 4. **Let Excel do the math (week 2).** Form answers land in Excel. Formulas apply the rounding and flag anything that breaks a rule on the checklist.
 5. **Check, don't calculate (weeks 2 to 4).** Coordinators review flagged rows. The supervisor and Employment Specialist still approve. ADP entry stays by hand.
-6. **Later.** Electronic approvals (you already have DocuSign), then the ADP connection.
+6. **Or keep the paper and use photos.** A coordinator snaps each timesheet. AI reads the hours, applies the rounding and flags rule problems. A coordinator reviews, and approved hours go to ADP automatically. Ask Beth Whitaker or Beth Fitzpatrick to show you the donor tally in manager.thriftly.com, which reads photos the same way.
+7. **Later.** Electronic approvals (you already have DocuSign), then the ADP connection.
 
 ## Questions for the coach to ask
 

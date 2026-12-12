@@ -25,8 +25,10 @@ Use made-up examples with Andy's AI, never real participant, client or payroll r
 2. **Write the proof (day 1).** Tell Copilot what the plants do today and what surprised visitors. Ask for a one-page capability sheet in plain manufacturing terms. Only what's true today.
 3. **Write the invitation (day 1).** A short tour invitation that names what your team could do for that company.
 4. **Start warm (week 1).** Ask MAGNET to send both to five manufacturers they know.
-5. **Keep a simple sheet (ongoing).** Company, contact, who introduced them, tour date, what they saw, what they need, next step.
-6. **Widen the list later.** Once the page and the invitation work, build a longer list.
+5. **Run the funnel in Excel (ongoing).** One row per company: contact, who introduced them, stage (contacted, toured, quoted, won), what they need, next step.
+6. **Reach executives on LinkedIn (month 2).** A targeted campaign to area manufacturing leaders, with short videos from inside the plant and from employees who learned a new skill there.
+7. **Tell impact stories.** Each contract changes someone's life. Those stories also travel through Goodwill's donor loyalty program, so donors and local businesses hear what the plants do.
+8. **Widen the list later.** Once the page and the invitation work, build a longer list.
 
 ## Questions for the coach to ask
 

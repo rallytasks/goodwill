@@ -24,6 +24,7 @@ Use made-up examples with Andy's AI, never real participant, client or payroll r
 3. **Add it to the employee sheet (week 1).** Typing a vendor shows the suggested codes. Dropdown lists hold only valid accounts, departments and locations.
 4. **Pilot (weeks 2 to 4).** Three or four employees, one cycle.
 5. **Learn from fixes (ongoing).** Each correction updates the lookup.
+6. **Then automate (later).** Once the lookup is trusted, Power Automate can watch the inbox where card statements and receipts arrive, add the suggested codes to each employee's sheet, and email the employee to confirm. You review only what they change or leave blank.
 
 ## Questions for the coach to ask
 

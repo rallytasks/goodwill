@@ -20,7 +20,7 @@ Andy's AI only needs field names and report layouts. Never paste or upload parti
 ## Steps
 
 1. **Map one report (week 1).** Your own first step. Pick one monthly report. List every field, the spreadsheet and tab it comes from, and whether that source is confidential.
-2. **Build the summary tab (week 2).** In Excel, link each field to its source with formulas. No AI touches the data, and nothing is copied by hand.
+2. **Build the summary tab (week 2).** Ask Copilot to write an Excel macro from your field map, using field names only. The macro copies each number from its source file into one summary tab with one click. AI writes the macro; it never sees the data.
 3. **Ask IT (week 2).** Which AI tools are approved for those files?
 4. **Next.** Capture data once at the source with standard forms, as you described.
 

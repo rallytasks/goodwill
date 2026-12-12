@@ -25,6 +25,25 @@ You design the reporting. Thriftly builds what you design into the OMS.
 3. **Cut touches.** For each high-touch path, what would handling it once look like? Check every idea against how trucks are loaded and unloaded.
 4. **Model it in Excel.** Give your AI your history of supply and demand by day and by location. Build a simple model of where product should go. Change it until it matches what you know. Later it moves into the OMS.
 
+## Keep the design consistent
+
+Every report should look like the Marion dashboards Andy's team already designed: https://claude.ai/artifact/JoZybKC8ptv1xXjRCwJxiX
+Paste these rules into the AI you design with, so it follows them:
+
+- Colors: brand navy #1A4790, ink #12284C, accent blue #2E6FD6, orange rule #E89831, page #EBF0F9, lines #DCE3EE, muted text #55606F. Good #2E9E5B, watch #E8A33D, problem #D64550.
+- Font: Segoe UI only. Plain words. No emoji, no exclamation marks.
+- Label data directly. No legends, no 3D, no gridline clutter.
+- One message per chart, written as the chart title.
+
+## Build it so Power BI can show it
+
+The OMS reports end up in Power BI, so design within what Power BI does well:
+
+- Standard visuals only: column and bar charts, lines, tables, cards and slicers. A histogram is a column chart of binned counts.
+- Filters are slicers, such as Gaylord type, store, week.
+- Every number comes from a scan table: one row per scan with container ID, type, place, time and who scanned. Ask for measures that can be calculated from that.
+- Keep each page to one question and five visuals or fewer.
+
 ## Other reports to consider
 
 - Days from a full label to production or sale, by type and store

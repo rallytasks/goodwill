@@ -24,7 +24,8 @@ Use made-up examples with Andy's AI, never real participant, client or payroll r
 2. **Gather its rules (week 1).** Put its funding agreement, policy manual and reporting requirements in one folder.
 3. **Ask real questions (week 1).** Have Copilot answer the ten questions new staff ask most, with the source shown for each answer. For example: "What can we pay for under this grant, and what documentation does it require?"
 4. **Check with a veteran (week 2).** One long-tenured staff member marks each answer right or wrong. Fix the documents or the question until the answers hold up.
-5. **Next.** Add a second program, then a view of services across programs so participants don't miss any.
+5. **Or stand up a small website.** Once the answers hold up, the same documents can power a simple internal site where staff type a question and get a sourced answer. Talk to Andy if you want to try this.
+6. **Next.** Add a second program, then a view of services across programs so participants don't miss any.
 
 No participant data is needed for any of this.
 

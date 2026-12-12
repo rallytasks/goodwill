@@ -17,7 +17,7 @@ Use made-up examples with Andy's AI, never real participant, client or payroll r
 ## Steps
 
 1. **Draft all four emails at once (next booking).** Open the request email and ask Copilot to draft the confirmation, the reminder before delivery, the reminder before pickup and the 5 PM survey email, with dates filled in. You check them and schedule them.
-2. **Fill the HubSpot deal (next booking).** If your license includes Copilot in Edge, it can fill in the HubSpot deal from the same request while you watch. You check it before saving.
+2. **Fill the HubSpot deal (next booking).** Try Copilot in Edge. If your license includes it, it can fill in the HubSpot deal from the same request while you watch. You check it before saving. If that doesn't work, talk to Andy about a tool that securely enters the data on the web for you.
 3. **Invites with the right people (week 2).** Write down who goes on the delivery and pickup invites, so nobody gets missed.
 4. **Availability (week 3).** Find a simple way to see trailer availability before you say yes.
 5. **Survey alerts (week 3).** Get notified when a survey comes in, so feedback doesn't wait.

@@ -19,7 +19,8 @@ Use made-up examples with Andy's AI, never real participant, client or payroll r
 2. **Seed it (week 1).** Each specialist adds the employers they've already vetted, including the ones that failed.
 3. **One rule (week 2).** Look at the list before you research. Check the employer, the listing and the recruiter separately, since a real company's name can be faked.
 4. **Write the checklist (week 2).** Ask Copilot to turn your standards into one checklist everyone follows the same way.
-5. **Later.** Copilot helps with the research on new employers, and a person always makes the call. Power Automate can remind someone when a verification is due again.
+5. **Another option to explore.** A Copilot agent where a specialist pastes a job link. It checks the shared list, runs your checklist against public sources, and returns the evidence and a suggested verdict. The specialist decides, and the result goes on the list.
+6. **Later.** Copilot helps with the research on new employers, and a person always makes the call. Power Automate can remind someone when a verification is due again.
 
 Your trusted sources stay the starting point: FlexJobs, AbilityJOBS, Inclusively, OhioMeansJobs and LinkedIn Verified Jobs.
 
