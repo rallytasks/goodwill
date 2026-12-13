@@ -170,5 +170,14 @@
   "guide": "cunningham/start.md",
   "headline": "Tricia, let's brainstorm your first version.",
   "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
+ },
+ "payton": {
+  "first": "Ryan",
+  "title": "VP of Human Resources",
+  "agent": "agent_3601m9azxkhaf7xbt64btrsx2p0s",
+  "open": true,
+  "guide": "payton/start.md",
+  "headline": "Ryan, let's design your internal gig pool.",
+  "lede": "Andy's AI already has your guide. Talk or type, add files, and leave with an updated plan. About 15 minutes."
  }
 }
