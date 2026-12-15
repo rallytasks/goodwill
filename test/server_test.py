@@ -371,5 +371,12 @@ with Server() as s:
     check('the guide opens with what Andy heard', st2 == 200 and 'What Andy heard' in g)
     check('a coach page with no guide loads none', "const GUIDE = ''" in req('GET', '/whitaker', origin=None)[2])
 
+print('17. the setup guide downloads when asked')
+with Server() as s:
+    st, h, body = req('GET', '/skills/add-20-iq-points-to-your-ai.md?download=1', origin=None)
+    check('?download=1 sends the guide as a download', st == 200 and h.get('Content-Disposition', '').startswith('attachment;') and len(body) > 100, h.get('Content-Disposition'))
+    st2, h2, _ = req('GET', '/skills/add-20-iq-points-to-your-ai.md', origin=None)
+    check('without it the guide still opens in the browser', st2 == 200 and h2.get('Content-Disposition', '').startswith('inline;'))
+
 print('\nFAILED: ' + ', '.join(fails) if fails else '\nALL PASSED')
 sys.exit(1 if fails else 0)

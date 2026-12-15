@@ -1,18 +1,18 @@
 # Add 20 IQ Points to Your AI
 
-A step-by-step guide to set up ChatGPT, Gemini and Claude on your Mac so they check each other's work, know how you work, and run your meetings. You need no technical background. Do one step at a time.
+A step-by-step guide to set up ChatGPT, Gemini and Claude on your Mac or Windows PC so they check each other's work, know how you work, and run your meetings. You need no technical background. Do one step at a time.
 
 **IQ is the AI's job. EQ is still yours.** This setup adds raw brainpower: research, checking, drafting, remembering. It cannot read the room, earn trust, sense what someone is not saying, or care about the people you serve. That is emotional intelligence, and it stays with people. It matters more now than ever, because when everyone has a smart AI, how you treat people is what sets you apart. Let the AI carry the busywork so you have more time and attention for people.
 
 **What you end up with**
 
 1. **Three top AI models working together.** ChatGPT, Gemini and Claude, each on its best model at its highest effort. When you ask for a review, all three weigh in, then three more attack the result before you see it. Each model catches what the others miss, and when they agree, you can trust it.
-2. **AI that knows you.** One rules file that every AI on your Mac reads: who you are, how you work, and the decisions you have made.
+2. **AI that knows you.** One rules file that every AI on your computer reads: who you are, how you work, and the decisions you have made.
 3. **Your apps connected.** Email, calendar, files, chat and meetings, so the AI works from your real information.
 4. **Your own skills.** Step-by-step playbooks the AI builds by studying how you already work: how you write, how you decide, and the tasks you repeat.
 5. **Magical meetings.** Every meeting prepped before it starts, followed while it runs, and wrapped up with notes and a drafted follow-up when it ends.
 
-**Everything here is optional.** Each part says what you get and what it costs, so you can stop after any part. Part 1 alone gives you ChatGPT on your Mac. Most people find the full setup worth it.
+**Everything here is optional.** Each part says what you get and what it costs, so you can stop after any part. Part 1 alone gives you ChatGPT on your computer. Most people find the full setup worth it.
 
 **Time:** plan on two or three sittings. Parts 1 and 2 take about an hour. Parts 3 to 7 take an hour or two. You can stop after any part and pick up later. The agent saves your place.
 
@@ -30,21 +30,27 @@ A step-by-step guide to set up ChatGPT, Gemini and Claude on your Mac so they ch
 
 **Turn off training.** Personal plans may use your chats to train future models unless you turn that off. The guide shows you where, right after you buy each plan.
 
+**Mac or Windows.** Every step works on both. Where they differ, the step says **On Windows:**. Everything else is the same.
+
+**If you pasted this file into an AI and said "Run this":** AI, start at Part 1 and walk the person through it one step at a time, as the agent instructions below say. First work out whether they are on a Mac or Windows, as agent rule 0 says, and show only that computer's steps.
+
 **How this works:** You do Part 1 by hand (about 15 minutes). Then you hand this file to ChatGPT, and it walks you through everything else, one step at a time, and checks each step.
 
-**Stuck anywhere?** Take a screenshot (press **Command+Shift+4**, then drag a box around what you see) and drag the picture into the ChatGPT chat. Ask "what do I click?"
+**Stuck anywhere?** Take a screenshot (press **Command+Shift+4**, then drag a box around what you see) and drag the picture into the ChatGPT chat. Ask "what do I click?" **On Windows:** press **Windows+Shift+S**, drag a box, then click in the chat and press **Ctrl+V**.
 
 ---
 
 ## Part 1: You do this by hand
 
-> **What you get:** ChatGPT on your Mac, able to work with files and walk you through the rest of this guide. **Cost:** $20 a month. **Time:** about 15 minutes.
+> **What you get:** ChatGPT on your computer, able to work with files and walk you through the rest of this guide. **Cost:** $20 a month. **Time:** about 15 minutes.
 
-### Step 0. Check your Mac (before you buy anything)
+### Step 0. Check your computer (before you buy anything)
 
 1. Click the **Apple menu** in the top left corner, then **About This Mac**.
 2. Look at the line that says **Chip**. It should say **Apple M1** or newer (M2, M3 and so on). If it says **Intel**, stop here: the ChatGPT Mac app and these tools need an Apple chip.
 3. Open **System Settings**, then **Users & Groups**. Under your name it should say **Admin**. If not, ask IT or whoever set up your Mac before Part 2. Part 1 still works.
+
+**On Windows:** click **Start**, then **Settings**, then **System**, then **About**. **System type** should say **64-bit**, and **Windows specifications** should say **Windows 10** or **Windows 11**. Then go to **Accounts**, then **Your info**. Under your name it should say **Administrator**. If not, ask IT before Part 2. Part 1 still works.
 
 ### Step 1. Buy ChatGPT Plus
 
@@ -65,6 +71,8 @@ You can upgrade to **Pro, $100 a month**, later, in the same place.
 2. Open the file you downloaded. It is in your **Downloads** folder. If it asks, drag **ChatGPT** into **Applications**.
 3. Open **ChatGPT** from your Applications folder. Sign in with the **same personal email** as in Step 1.
 
+**On Windows:** at **chatgpt.com/download**, download the Windows app. It installs from the Microsoft Store. Then open **ChatGPT** from the **Start** menu and sign in with the same personal email.
+
 ### Step 3. Make a folder for this setup and put this file in it
 
 1. Open **Finder**. In the left sidebar, click **Documents**.
@@ -72,11 +80,13 @@ You can upgrade to **Pro, $100 a month**, later, in the same place.
 3. Find this guide in your **Downloads** folder. It ends in `.md`.
 4. Drag it into the **Panel Setup** folder. Keep only this one file in that folder. You do not need to open it.
 
+**On Windows:** open **File Explorer** and click **Documents**. Right-click an empty spot, choose **New**, then **Folder**, and name it `Panel Setup`. Drag this guide from **Downloads** into it.
+
 ### Step 4. Hand this file to ChatGPT
 
-1. In the ChatGPT app, open **Codex** in the sidebar. This is the part of ChatGPT that can work on your Mac.
+1. In the ChatGPT app, open **Codex** in the sidebar. This is the part of ChatGPT that can work on your computer.
 2. When it asks for a folder or project, choose **Documents**, then **Panel Setup**. Make sure the task runs **on your computer**, not in the cloud.
-3. Type this and press Return:
+3. Type this and press **Return** (**Enter** on Windows):
 
    > Read the .md guide in this folder and walk me through it after Part 1, one step at a time. I have never used Terminal.
 
@@ -88,27 +98,29 @@ You can upgrade to **Pro, $100 a month**, later, in the same place.
 >
 > You are guiding someone who has never used Terminal through Parts 2 to 7. Follow these rules the whole way.
 >
+> 0. **Work out the computer yourself; do not ask.** If you can run a command, run `uname -s` (`Darwin` means Mac; `MINGW` or `MSYS` means Windows). If that fails, run `echo $env:OS` (`Windows_NT` means Windows). If you cannot run commands, look at a screenshot the person sent or at file paths you can see (`C:\Users\...` means Windows, `/Users/...` means Mac). Ask only if none of these tell you. Then give only that computer's steps: on a Mac, skip every **On Windows:** line; on Windows, use the **On Windows:** line in place of the Mac step above it.
 > 1. **One step at a time.** Before each step, say in one or two plain sentences what it does and why. Wait for the person to say "done" before you check it and move on.
 > 2. **Check every step yourself** with its check, and move on only when it passes. If it fails, explain the problem simply and fix it first.
 > 3. **The person does every password, sign-in, payment and browser step.** Never ask them to type a password, code or key into this chat.
-> 4. **One command per message** when they must paste one, in its own code box, with: "Click the Copy button on the box above. Click the Terminal window. Press Command+V. Check that what you pasted matches the box. Press Return. When the `%` line comes back, come back here and type done."
+> 4. **One command per message** when they must paste one, in its own code box, with: "Click the Copy button on the box above. Click the Terminal window. Press Command+V. Check that what you pasted matches the box. Press Return. When the `%` line comes back, come back here and type done." On Windows, say the window's name (PowerShell or Git Bash), right-click to paste, press Enter, and wait for the line ending in `>` or `$`.
 > 5. Run install and check commands yourself when your sandbox allows. Ask for approval when a command needs network access or writes outside this folder. Never use flags that skip permissions or approvals.
 > 6. **Write the files in this guide exactly as given.** Where a file has a part marked FILL IN, fill only that part, from what the person tells you or what you read in Part 5.
 > 7. **Back up before you overwrite.** If a file you are about to create exists and is not a link, rename it to end in `.backup` and say so.
 > 8. **Keep a short checklist** at the top of each reply, for example: ✅ Homebrew, ⏳ Gemini sign-in, ⬜ Claude sign-in.
 > 9. **Save progress** to `progress.md` in this folder after each step, so a new chat can pick up where this one stopped. If the person comes back later, read `progress.md` first.
-> 10. **Ask before real work content leaves this Mac for another AI.** Before Part 3, ask the person which information they may use with these personal AI accounts. For anything else, use made-up examples. Before a panel reviews something that holds real work content, ask first, because it sends that content to three AI services.
+> 10. **Ask before real work content leaves this computer for another AI.** Before Part 3, ask the person which information they may use with these personal AI accounts. For anything else, use made-up examples. Before a panel reviews something that holds real work content, ask first, because it sends that content to three AI services.
 > 11. **Private data stays private.** Never put passwords, keys, account numbers, health or money details, or other people's private information into any file you write. Summarize patterns; do not copy whole emails or messages.
 > 12. **Draft, never send.** You never send, post, share, pay, accept, invite or delete anything on the person's behalf during this setup.
 > 13. App menus change. If a button in this guide is not where it says, ask for a screenshot and find it with them.
 > 14. **Everything is optional.** Before you start, tell the person in a few plain lines what each part gives them and what it costs, and ask which parts they want. Before each part, remind them they can skip it.
-> 15. **If they skip Part 2 (ChatGPT only),** skip Terminal. Write only `AGENTS.md` from Step 2.7, without the whole "Panel and red team" section, and link it into ChatGPT alone: `mkdir -p ~/.codex && ln -s ~/.agents/AGENTS.md ~/.codex/AGENTS.md` (back up a real file there first). Never run `link-all.sh`; when a later step says to, link that one skill into `~/.codex/skills/` instead. Skip every step that runs `frontier-panel`, Step 2.10 and Part 7; show the person the draft instead.
+> 15. **If they skip Part 2 (ChatGPT only),** skip Terminal. Write only `AGENTS.md` from Step 2.7, without the whole "Panel and red team" section, and link it into ChatGPT alone: `mkdir -p ~/.codex && ln -s ~/.agents/AGENTS.md ~/.codex/AGENTS.md` (back up a real file there first; on Windows, copy it with `cp` instead, and copy it again after each edit). Never run `link-all.sh`; when a later step says to, link that one skill into `~/.codex/skills/` instead. Skip every step that runs `frontier-panel`, Step 2.10 and Part 7; show the person the draft instead.
+> 16. **On Windows,** do Steps 2.2, 2.3 and 2.5 in **PowerShell** as written under **On Windows:**. Every other command and script in this guide is bash: run it in **Git Bash** (Step 2.2 installs it), from PowerShell as `& "$env:ProgramFiles\Git\bin\bash.exe" -lc '<command>'`. Never use the `bash` in `C:\Windows\System32`, which is WSL. `~` is the person's user folder, `C:\Users\<name>`. Windows does not link files, so `link-all.sh` copies them instead: run it again after every edit to `AGENTS.md` or a skill. Where a step says Terminal, use PowerShell or Git Bash; where it says Command, use Ctrl.
 
 ---
 
 ## Part 2: Install the tools and the review panel
 
-> **Optional.** **What you get:** ChatGPT, Gemini and Claude all on your Mac, plus a "review panel" that has all three check any important plan or document before you use it. **Cost:** about $40 a month more (Gemini and Claude at $20 each), and you buy them only after the install works. **Time:** about 45 minutes. **Skip it if** you only want ChatGPT. Then go to Part 3.
+> **Optional.** **What you get:** ChatGPT, Gemini and Claude all on your computer, plus a "review panel" that has all three check any important plan or document before you use it. **Cost:** about $40 a month more (Gemini and Claude at $20 each), and you buy them only after the install works. **Time:** about 45 minutes. **Skip it if** you only want ChatGPT. Then go to Part 3.
 
 ### Step 2.1. Open Terminal
 
@@ -120,7 +132,9 @@ Terminal is an app where you type commands instead of clicking.
 
 How to run a command: in the ChatGPT chat, click the **Copy** button on the gray box. Click the Terminal window. Press **Command+V** to paste. Check that it matches the box. Press **Return**. Wait until the `%` line comes back, then go back to ChatGPT and type **done**. Installs are slow and quiet, so if it looks stuck, wait a few minutes.
 
-### Step 2.2. Check your Mac, then install Homebrew
+**On Windows:** click **Start**, type `PowerShell` and press **Enter**. Its line ends in `>`. Right-click in the window to paste, then press **Enter**. After Step 2.2 you also have **Git Bash** (Start, type `Git Bash`). The agent tells you which window each command goes in.
+
+### Step 2.2. Check your computer, then install the basics
 
 *Agent: first check the Mac yourself:* `id -Gn | grep -qw admin && echo admin-ok; uname -m; echo $SHELL`. *If `admin-ok` does not print, this account cannot install software. Stop: the person needs IT or an admin account before Part 2. Nothing has been bought yet.*
 
@@ -147,6 +161,14 @@ B=$(ls /opt/homebrew/bin/brew /usr/local/bin/brew 2>/dev/null | head -1); grep -
 
 **Check (agent runs this):** `export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"; brew --version` prints a line that starts with `Homebrew`.
 
+**On Windows:** skip Homebrew. Paste this into PowerShell. It installs Git (which brings Git Bash) and Python. Click **Yes** if Windows asks to allow changes. Then close PowerShell and open it again.
+
+```powershell
+winget install -e --id Git.Git; winget install -e --id Python.Python.3.14
+```
+
+*Agent: first check the account can install software:* `whoami /groups | findstr /c:"S-1-5-32-544"` *prints a line. If not, stop: the person needs IT or an admin account before Part 2.* **Check (agent runs this):** `& "$env:ProgramFiles\Git\bin\bash.exe" --version; py -3 --version` *prints both versions.*
+
 ### Step 2.3. Install the three command line tools
 
 Paste this into Terminal. It installs the command line versions of ChatGPT (Codex), Gemini (Antigravity) and Claude (Claude Code).
@@ -164,6 +186,16 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"; codex --version; agy --ver
 ```
 
 All three print a version number.
+
+**On Windows:** paste these three lines into PowerShell, one at a time. Then close PowerShell and open it again.
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://chatgpt.com/codex/install.ps1 | iex"
+irm https://antigravity.google/cli/install.ps1 | iex
+irm https://claude.ai/install.ps1 | iex
+```
+
+**Check (agent runs this in PowerShell):** `codex --version; agy --version; claude --version` prints three version numbers.
 
 ### Step 2.4. Buy the other two plans
 
@@ -191,7 +223,7 @@ Later, if you keep hitting limits, upgrade Gemini to **Google AI Ultra, $99.99**
 
 ### Step 2.5. Sign in to all three
 
-Do these in Terminal, one at a time. Each opens your web browser. Sign in with your **personal email**, approve, then come back to Terminal.
+Do these in Terminal (on Windows, PowerShell), one at a time. Each opens your web browser. Sign in with your **personal email**, approve, then come back to Terminal.
 
 **ChatGPT (Codex).** First check whether the desktop app already signed it in:
 
@@ -244,9 +276,9 @@ Everything lives in one folder, `~/.agents`. One rules file, `~/.agents/AGENTS.m
 #### File: `~/.agents/AGENTS.md`
 
 ```markdown
-# My rules for every AI agent on this Mac
+# My rules for every AI agent on this computer
 
-This is the one rules file for every AI agent on this Mac. ChatGPT (the desktop app and Codex) reads it as `~/.codex/AGENTS.md`, Claude Code as `~/.claude/CLAUDE.md`, and Gemini (Antigravity) as `~/.gemini/GEMINI.md`. All three are links to `~/.agents/AGENTS.md`. Edit only this file. My skills live in `~/.agents/my-skills`. After adding one, run `~/.agents/link-all.sh`.
+This is the one rules file for every AI agent on this computer. ChatGPT (the desktop app and Codex) reads it as `~/.codex/AGENTS.md`, Claude Code as `~/.claude/CLAUDE.md`, and Gemini (Antigravity) as `~/.gemini/GEMINI.md`. All three are links to `~/.agents/AGENTS.md` (copies on Windows). Edit only this file. My skills live in `~/.agents/my-skills`. After adding a skill, and on Windows after any edit, run `~/.agents/link-all.sh`.
 
 ## About me
 
@@ -329,11 +361,23 @@ FILL IN: none yet.
 #!/usr/bin/env bash
 # Links the rules file into all three tools, and every skill in
 # ~/.agents/my-skills into ChatGPT (Codex) and Claude. Safe to run again.
+# Windows cannot link these files, so there it copies them. Run it again after every edit.
 set -euo pipefail
-shopt -s nullglob   # with no skills yet, the loop below does nothing
+shopt -s nullglob   # with no skills yet, the loops below do nothing
+env=~/.agents/my-skills/frontier-panel/scripts/env.sh; [ -f "$env" ] && . "$env"
+win=0; case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) win=1 ;; esac
+copies=~/.agents/.copies   # on Windows, the copies this script made and may overwrite
+backup() { b="$1.backup-$(date +%Y%m%d-%H%M%S)"; mv "$1" "$b"; echo "backed up $1 to $b"; }
 link() {  # link <source> <target>: back up a real file, then point target at source
-  if [ -e "$2" ] && [ ! -L "$2" ]; then b="$2.backup-$(date +%Y%m%d-%H%M%S)"; mv "$2" "$b"; echo "backed up $2 to $b"; fi
-  mkdir -p "$(dirname "$2")"; ln -sfn "$1" "$2"
+  mkdir -p "$(dirname "$2")"
+  if [ "$win" = 1 ]; then
+    if [ -e "$2" ] && ! grep -qxF "$2" "$copies" 2>/dev/null; then backup "$2"; fi
+    rm -rf "$2"; cp -R "$1" "$2"
+    grep -qxF "$2" "$copies" 2>/dev/null || echo "$2" >> "$copies"
+  else
+    if [ -e "$2" ] && [ ! -L "$2" ]; then backup "$2"; fi
+    ln -sfn "$1" "$2"
+  fi
 }
 link ~/.agents/AGENTS.md ~/.codex/AGENTS.md
 link ~/.agents/AGENTS.md ~/.claude/CLAUDE.md
@@ -347,10 +391,21 @@ done
 chmod +x ~/.agents/my-skills/*/scripts/*.sh 2>/dev/null || true
 # The Claude app takes skills as zip uploads. Make one per skill, ready to upload.
 mkdir -p ~/.agents/claude-app-uploads
-for d in ~/.agents/my-skills/*/; do
-  n=$(basename "$d"); rm -f ~/.agents/claude-app-uploads/"$n".zip
-  (cd ~/.agents/my-skills && zip -qr ~/.agents/claude-app-uploads/"$n".zip "$n" -x "$n/scripts/*" "$n/connector/*")
-done
+python3 -I - ~/.agents/my-skills ~/.agents/claude-app-uploads <<'PY'
+import os, sys, zipfile
+src, dst = sys.argv[1], sys.argv[2]
+for n in sorted(os.listdir(src)):
+    d = os.path.join(src, n)
+    if not os.path.isdir(d):
+        continue
+    with zipfile.ZipFile(os.path.join(dst, n + ".zip"), "w", zipfile.ZIP_DEFLATED) as z:
+        for root, dirs, files in os.walk(d):
+            rel = os.path.relpath(root, src)
+            if rel.split(os.sep)[1:2] in (["scripts"], ["connector"]):
+                continue  # scripts and the connector stay on this computer
+            for f in files:
+                z.write(os.path.join(root, f), os.path.join(rel, f))
+PY
 ```
 
 #### File: `~/.agents/my-skills/frontier-panel/SKILL.md`
@@ -391,10 +446,10 @@ Run `scripts/pick-models.sh` to see today's picks. Never hard-code a model name 
 
 ## In the Claude app: the panel connector
 
-When the `start_panel` and `panel_result` tools are available (Claude Chat or Cowork on this Mac, after Step 2.10), use them. They run the ChatGPT and Gemini seats with the scripts below. You, Claude, are the third seat.
+When the `start_panel` and `panel_result` tools are available (Claude Chat or Cowork on this computer, after Step 2.10), use them. They run the ChatGPT and Gemini seats with the scripts below. You, Claude, are the third seat.
 
 1. Decide whether the work is nontrivial (see `~/.agents/AGENTS.md`). Skip the panel for trivial work or when I say "do it fast".
-2. Call `start_panel` with a short `title`; a `brief` (what the work is, who it is for, what I asked for in my words, what to look for); the work as `document` text or as `paths` to files on this Mac; and two `roles` that fit the work, for the ChatGPT and Gemini seats.
+2. Call `start_panel` with a short `title`; a `brief` (what the work is, who it is for, what I asked for in my words, what to look for); the work as `document` text or as `paths` to files on this computer; and two `roles` that fit the work, for the ChatGPT and Gemini seats.
 3. Tell me it started and its name. Then write your own review, in a third role, before you read theirs. Their reviews take 5 to 30 minutes. Check `panel_result` when I ask or when you come back to the work, never over and over. Every panel is saved in `~/Claude/panels/<name>/`, with the reviews in `result.md`.
 4. Weigh all three reviews with my `my-perspective` skill and make the fixes. Anything that would reverse one of my decisions comes back to me.
 5. Red team: call `start_panel` again on the revised version, with roles "an expert who disagrees" and "the person who will receive this". You attack it as a skeptical customer.
@@ -421,10 +476,14 @@ When the `start_panel` and `panel_result` tools are available (Claude Chat or Co
 ```bash
 # Sourced by every panel script. Apps often start without Homebrew on
 # PATH, which hides codex, agy and claude and makes seats look signed out.
-for d in /opt/homebrew/bin /usr/local/bin; do
+for d in /opt/homebrew/bin /usr/local/bin "$HOME/.local/bin" "$HOME/AppData/Local/agy/bin"; do
   case ":$PATH:" in *":$d:"*) ;; *) [ -d "$d" ] && PATH="$d:$PATH" ;; esac
 done
 export PATH
+# On Windows, Python is "py" or "python", not "python3".
+if ! python3 -c '' 2>/dev/null; then
+  if command -v py >/dev/null 2>&1; then python3() { py -3 "$@"; }; else python3() { python "$@"; }; fi
+fi
 
 # load_picks <codex|gemini>: set that seat's model variables from pick-models.sh.
 # Reads NAME=value lines and keeps only plain model names. Never evals.
@@ -545,7 +604,7 @@ cd "$dir" && claude -p --model "$MODEL" --fallback-model sonnet --effort max \
 chmod +x ~/.agents/link-all.sh && ~/.agents/link-all.sh
 ```
 
-**Check:** `ls -l ~/.codex/AGENTS.md ~/.claude/CLAUDE.md ~/.gemini/GEMINI.md ~/.codex/skills/frontier-panel ~/.claude/skills/frontier-panel` shows five arrows (`->`) pointing into `~/.agents`.
+**Check:** `ls -l ~/.codex/AGENTS.md ~/.claude/CLAUDE.md ~/.gemini/GEMINI.md ~/.codex/skills/frontier-panel ~/.claude/skills/frontier-panel` shows five arrows (`->`) pointing into `~/.agents`. On Windows they are copies, not arrows: check that all five exist.
 
 ### Step 2.9. Test all three seats (agent does this)
 
@@ -564,9 +623,9 @@ done
 
 ### Step 2.10. Run panels from the Claude app too (optional)
 
-> **Optional.** **What you get:** say "run a panel on this" in the Claude desktop app, in Chat or Cowork, without Terminal. ChatGPT and Gemini review in the background and Claude reviews too. **Cost:** free. **Time:** about 10 minutes. **Needs:** the Claude desktop app. If you don't have it, download it from **claude.ai/download**, drag it into **Applications**, open it and sign in with your personal email.
+> **Optional.** **What you get:** say "run a panel on this" in the Claude desktop app, in Chat or Cowork, without Terminal. ChatGPT and Gemini review in the background and Claude reviews too. **Cost:** free. **Time:** about 10 minutes. **Needs:** the Claude desktop app. If you don't have it, download it from **claude.ai/download**, drag it into **Applications** (on Windows, run the installer), open it and sign in with your personal email.
 
-*Agent: write the file below exactly as given, then register it in the Claude desktop app's settings file, `~/Library/Application Support/Claude/claude_desktop_config.json`. Back that file up first (rule 7). Add this under its `mcpServers` key, keeping everything else in the file: `"frontier-panel": {"command": "/usr/bin/python3", "args": ["-I", "<full path to panel_server.py>"]}`, with the real full path, not `~`. Then run* `~/.agents/link-all.sh`*, which makes an upload zip for every skill in `~/.agents/claude-app-uploads`.*
+*Agent: write the file below exactly as given, then register it in the Claude desktop app's settings file, `~/Library/Application Support/Claude/claude_desktop_config.json`. Back that file up first (rule 7). Add this under its `mcpServers` key, keeping everything else in the file: `"frontier-panel": {"command": "/usr/bin/python3", "args": ["-I", "<full path to panel_server.py>"]}`, with the real full path, not `~`. On Windows, the settings file is `%LOCALAPPDATA%\Packages\Claude_<letters>\LocalCache\Roaming\Claude\claude_desktop_config.json` if that folder exists, else `%APPDATA%\Claude\claude_desktop_config.json`; the command is the full path that `py -3 -c "import sys; print(sys.executable)"` prints, and the path to `panel_server.py` uses `\\` between folders. Then run* `~/.agents/link-all.sh`*, which makes an upload zip for every skill in `~/.agents/claude-app-uploads`.*
 
 #### File: `~/.agents/my-skills/frontier-panel/connector/panel_server.py`
 
@@ -594,6 +653,10 @@ DEFAULT_ROLES = {
     "gemini": "the person who will receive and use this work",
 }
 SEAT_TIMEOUT = 30 * 60
+# On Windows, run the seat scripts with Git Bash, never the WSL bash in System32.
+BASH = (os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "Git", "bin", "bash.exe")
+        if os.name == "nt" else "bash")
+DETACH = (subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP) if os.name == "nt" else 0
 MAX_TOTAL = 50 * 1024 * 1024  # all files in one panel together
 LOCK = threading.Lock()
 ASK = ("Rank your top 5 fixes, most important first, each with evidence "
@@ -620,7 +683,7 @@ def panel_dir(name):
 
 def copy_in(path, dest, budget):
     """Copy a file or folder into the panel. Skips hidden files and links, so
-    keys and settings never leave this Mac, and caps the total size."""
+    keys and settings never leave this computer, and caps the total size."""
     src = os.path.realpath(os.path.expanduser(path))
     home = os.path.realpath(os.path.expanduser("~"))
     if not src.startswith(home + os.sep):
@@ -682,7 +745,7 @@ def start_panel(args):
                     "these files:\n%s\n\n%s\n\n%s\n" % (role, "\n".join("- " + x for x in listing), brief, ASK))
     subprocess.Popen([sys.executable, "-I", os.path.abspath(__file__), "--run", d],
                      stdin=subprocess.DEVNULL, stdout=open(os.path.join(d, "runner.log"), "w"),
-                     stderr=subprocess.STDOUT, start_new_session=True)
+                     stderr=subprocess.STDOUT, start_new_session=True, creationflags=DETACH)
     return ("Panel started: %s\nFolder: %s\nChatGPT and Gemini are reviewing it now. Write your own review as the Claude seat meanwhile, before you read theirs. "
             "This usually takes 5 to 30 minutes. Call panel_result with name \"%s\" to check.\n"
             "Files sent to ChatGPT and Gemini:\n%s" % (name, d, name, "\n".join("- " + x for x in listing)))
@@ -700,7 +763,7 @@ def run_seat(d, seat, status):
     try:
         with open(os.path.join(d, "brief-%s.md" % seat)) as brief, \
              open(os.path.join(d, "%s.log" % seat), "w") as log:
-            r = subprocess.run(["bash", os.path.join(SCRIPTS, "run-%s.sh" % seat),
+            r = subprocess.run([BASH, os.path.join(SCRIPTS, "run-%s.sh" % seat),
                                 os.path.join(d, "input"), out],
                                stdin=brief, stdout=log, stderr=log, timeout=SEAT_TIMEOUT)
         set_status(d, status, seat, "done" if r.returncode == 0 else "failed (exit %d)" % r.returncode)
@@ -768,7 +831,7 @@ TOOLS = [
          "brief": {"type": "string", "description": "What the work is, who it is for, what to look for."},
          "document": {"type": "string", "description": "The work to review, as text or markdown."},
          "paths": {"type": "array", "items": {"type": "string"},
-                   "description": "Files or folders on this Mac (inside the home folder) to review. Hidden files and links are skipped; 50 MB in all at most."},
+                   "description": "Files or folders on this computer (inside the home folder) to review. Hidden files and links are skipped; 50 MB in all at most."},
          "roles": {"type": "array", "items": {"type": "string"},
                    "description": "Optional roles for the ChatGPT and Gemini seats, in that order, e.g. 'a skeptical customer'."}},
          "required": ["title", "brief"]}},
@@ -826,8 +889,8 @@ if __name__ == "__main__":
 
 Then you do three things:
 
-1. Quit the Claude app (Command+Q) and open it again. It loads the panel tools when it starts.
-2. In the Claude app, click your name, then **Settings**, then **Capabilities** (it may say **Skills**). Click upload, press **Command+Shift+G**, type `~/.agents/claude-app-uploads` and press Return. Upload each zip there (start with `frontier-panel.zip`) and turn each one on. This teaches the Claude app your skills, including when and how to run a panel. After you make new skills in Part 5, upload their zips the same way.
+1. Quit the Claude app (Command+Q; on Windows, right-click the Claude icon near the clock and choose **Quit**) and open it again. It loads the panel tools when it starts.
+2. In the Claude app, click your name, then **Settings**, then **Capabilities** (it may say **Skills**). Click upload, press **Command+Shift+G**, type `~/.agents/claude-app-uploads` and press Return. On Windows, type `%USERPROFILE%\.agents\claude-app-uploads` in the file box's address bar and press Enter. Upload each zip there (start with `frontier-panel.zip`) and turn each one on. This teaches the Claude app your skills, including when and how to run a panel. After you make new skills in Part 5, upload their zips the same way.
 3. In a new chat, type: "Run a quick panel on this sentence: The sky is green." Claude starts the panel and tells you its name. A few minutes later, say "check the panel". You see ChatGPT's and Gemini's reviews.
 
 *Agent: if `start_panel` does not appear in the Claude app, check the settings file is valid JSON and the path is right. Panels are saved in `~/Claude/panels`.*
@@ -982,11 +1045,11 @@ Every meeting gets prepped before it starts, followed while it runs, and wrapped
 
 ### Step 6.1. Install Granola to capture meetings
 
-Granola writes notes and a transcript of your meetings on your Mac, without a bot joining the call.
+Granola writes notes and a transcript of your meetings on your computer, without a bot joining the call.
 
-1. Go to **granola.ai**, download the Mac app, and install it like ChatGPT.
-2. Sign in, connect the calendar your meetings are on, and allow microphone and screen recording access when your Mac asks. After you allow screen recording, quit Granola (Command+Q) and open it again, or it will not hear the other people on the call.
-3. If this is a work Mac or work meetings, check that your company allows Granola first.
+1. Go to **granola.ai**, download the Mac or Windows app, and install it like ChatGPT.
+2. Sign in, connect the calendar your meetings are on, and allow microphone and screen recording access when your Mac asks. After you allow screen recording, quit Granola (Command+Q) and open it again, or it will not hear the other people on the call. On Windows, allow microphone access when it asks.
+3. If this is a work computer or work meetings, check that your company allows Granola first.
 4. **Always tell people when a meeting is recorded.** Some states and countries require everyone's consent.
 5. To record a meeting, open its note in Granola when the meeting starts. Check that the small audio bars move as people talk.
 6. Connect Granola to your AI apps. In **Claude**, it is in **Settings**, then **Connectors** (search "Granola"). In **ChatGPT**, check **Settings**, then **Apps**. If it is not listed in one of them, that AI uses your calendar and notes instead.
@@ -1124,7 +1187,7 @@ git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.cl
 
 ## Done. Restart and try it
 
-1. Quit the ChatGPT app fully (**Command+Q**) and reopen it, so it loads your rules and skills. Do the same for Claude.
+1. Quit the ChatGPT app fully (**Command+Q**; on Windows, right-click its icon near the clock and choose **Quit**) and reopen it, so it loads your rules and skills. Do the same for Claude.
 2. Start a new Codex task and type:
 
    > Run a frontier panel on this idea: [describe any plan; a paragraph is fine].
@@ -1154,4 +1217,4 @@ Everything is the same except who leads. In Part 1, buy Claude Pro ($20) instead
 - **A seat says signed out:** in Terminal run `codex login`, `agy login` or `claude auth login`.
 - **A connected app stopped working:** reconnect it in that AI's **Settings**, then **Apps** or **Connectors**.
 - **A new skill does not show up:** run `~/.agents/link-all.sh` in Terminal, then restart the app.
-- **Monthly upkeep:** in Terminal run `brew upgrade --cask codex antigravity-cli claude-code`.
+- **Monthly upkeep:** in Terminal run `brew upgrade --cask codex antigravity-cli claude-code`. On Windows, paste Step 2.3's three install lines into PowerShell again.

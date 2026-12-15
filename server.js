@@ -606,7 +606,8 @@ http.createServer((req, res) => {
       data = Buffer.from(data.toString('utf8').replace('{{SKILL}}', () => esc));
     }
     const type = TYPES[path.extname(file)] || 'application/octet-stream';
-    const extra = rel.endsWith('.md') ? { 'Content-Disposition': `inline; filename="${path.basename(rel)}"` } : {};
+    const how = url.searchParams.get('download') === '1' ? 'attachment' : 'inline';
+    const extra = rel.endsWith('.md') ? { 'Content-Disposition': `${how}; filename="${path.basename(rel)}"` } : {};
     send(res, 200, { 'Content-Type': type, 'Cache-Control': 'public, max-age=300', ...extra }, data);
   });
 }).listen(PORT, () => console.log(`goodwill site on ${PORT}`));
