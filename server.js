@@ -32,7 +32,11 @@ const TYPES = {
   '.ico': 'image/x-icon',
 };
 const ROUTES = {
-  '/': 'index.html',
+  '/': 'deck/index.html',
+  '/deck': 'deck/index.html',
+  '/deck/': 'deck/index.html',
+  '/resources': 'index.html',
+  '/resources/': 'index.html',
   '/one-pager': 'one-pager.html',
   '/nps': 'nps.html',
   '/one-pager.pdf': 'Goodwill-Operating-System-one-pager.pdf',
@@ -45,12 +49,10 @@ const ROUTES = {
 const REDIRECTS = {
   '/march': 'https://wireframes.thriftly.com/deck/',
   '/march/': 'https://wireframes.thriftly.com/deck/',
-  '/deck': 'https://claude.ai/artifact/PsKFHkQUDuNRH769mLNJsD',
-  '/deck/': 'https://claude.ai/artifact/PsKFHkQUDuNRH769mLNJsD',
   '/interview': '/new',
   '/interview/': '/new',
 };
-const ALLOWED = new Set(['index.html', 'skill.html', 'one-pager.html', 'nps.html', 'Goodwill-Operating-System-one-pager.pdf',
+const ALLOWED = new Set(['index.html', 'deck/index.html', ...fs.readdirSync(path.join(__dirname, 'deck/img')).map(f => 'deck/img/' + f), 'skill.html', 'one-pager.html', 'nps.html', 'Goodwill-Operating-System-one-pager.pdf',
   'skills/interview-me.md', 'skills/starter-instructions.md', 'skills/red-team.md', 'skills/add-20-iq-points-to-your-ai.md',
   'claude-instructions.txt', 'vendor/elevenlabs-client.js', 'vendor/xlsx.full.min.js', 'andy.jpg',
   'emails/nps-survey.html', 'emails/nps-survey.txt', 'emails/face-low.png', 'emails/face-high.png',

@@ -1,0 +1,1585 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goodwill Operating System</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+* { margin:0 }
+html,body { height:100%; background:#12284C; overflow:hidden }
+body { font:32px/1.2 Inter,'Segoe UI',Arial,sans-serif }
+#stage { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; counter-reset:page }
+#stage > section { position:absolute !important; left:0; top:0; width:1920px !important; height:1080px !important; overflow:hidden !important; box-sizing:border-box !important; isolation:isolate; visibility:hidden }
+#stage > section.on { visibility:visible }
+#stage > section:not(.on) * { animation:none !important }
+aside, noscript { display:none !important }
+h1 { font-size:96px; font-weight:600 } h2 { font-size:64px; font-weight:600 } h3 { font-size:44px; font-weight:600 }
+p, li, h1, h2, h3, td, th { overflow-wrap:break-word; text-wrap:pretty }
+x-shape, x-icon, x-embed { display:block }
+x-icon svg { display:block }
+x-connector { display:inline-block; position:relative; flex:none; border-top:3px solid #6B7A8D; height:0 !important; align-self:center }
+x-connector::after { content:""; position:absolute; right:-2px; top:-9px; border:7.5px solid transparent; border-left:12px solid #6B7A8D; border-right:0 }
+:root {
+  --brand: #1A4790;
+  --brand-ink: #12284C;
+  --on-brand: #FFFFFF;
+  --on-brand-soft: #C9D6EE;
+  --text-muted: #55606F;
+  --text-subtle: #6B7A8D;
+  --accent: #2E6FD6;
+  --accent-sky: #5B9BD5;
+  --header-rule: #E89831;
+  --teal: #1F9E8F;
+  --surface-page: #EBF0F9;
+  --surface-card: #FFFFFF;
+  --surface-band: #EEF1F5;
+  --surface-mgmt: #E8EEF7;
+  --line: #DCE3EE;
+  --success: #2E9E5B;
+  --success-ink: #186A3B;
+  --success-tint: #E4F5EA;
+  --info-ink: #1F4E9E;
+  --danger: #D64550;
+  --danger-ink: #8B1E28;
+}
+
+body { font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #12284C; }
+
+section {
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: linear-gradient(to bottom, #1A4790 0%, #1A4790 1.2%, #E89831 1.2%, #E89831 1.6%, #FFFFFF 1.6%);
+  color: #12284C;
+  display: flex;
+  flex-direction: column;
+  counter-increment: page;
+}
+section.dark { background: linear-gradient(to bottom, #E89831 0%, #E89831 0.6%, #1A4790 0.6%); color: #FFFFFF; }
+
+/* Type scale: 112 / 56 / 36 / 28 / 24 */
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #1A4790; margin: 0 0 24px 0; align-self: flex-start; border-top: 6px solid #E89831; padding-top: 16px; }
+.dark .eyebrow { color: #C9D6EE; border-top: none; padding-top: 0; }
+.title { font-size: 56px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; color: #12284C; margin: 0; max-width: 1600px; }
+.dark .title { color: #FFFFFF; }
+.statement { font-size: 96px; font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; color: #FFFFFF; margin: 0; }
+.lead { font-size: 36px; line-height: 1.3; color: #C9D6EE; margin: 0; }
+.body { font-size: 28px; line-height: 1.4; color: #12284C; margin: 0; }
+.muted { font-size: 32px; line-height: 1.4; color: #55606F; margin: 0; }
+.small { font-size: 24px; line-height: 1.35; color: #55606F; margin: 0; }
+.caps { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #55606F; margin: 0; }
+.accent-text { color: #2E6FD6; }
+
+/* Footer row */
+.foot { position: absolute; left: 128px; bottom: 56px; width: 1664px; height: 48px; box-sizing: border-box; border-top: 2px solid #DCE3EE; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+.foot .brand { color: #1A4790; font-weight: 700; letter-spacing: 0.02em; }
+.src { font-size: 24px; color: #6B7A8D; margin: 0; }
+.pnum { font-size: 24px; color: #6B7A8D; margin: 0; }
+.pnum::after { content: counter(page); }
+.dark .src, .dark .pnum { color: #C9D6EE; }
+
+/* Cover and closing */
+.band { position: absolute; left: 0; top: 0; width: 1920px; height: 700px; background: #1A4790; }
+.band-rule { position: absolute; left: 0; top: 700px; width: 1920px; height: 8px; background: #E89831; }
+.cover-kicker { position: absolute; left: 128px; top: 200px; width: 1200px; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #C9D6EE; margin: 0; }
+.cover-title { position: absolute; left: 128px; top: 250px; width: 1664px; font-size: 96px; font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; color: #FFFFFF; margin: 0; }
+.cover-sub { position: absolute; left: 128px; top: 520px; width: 1500px; font-size: 36px; line-height: 1.3; color: #C9D6EE; margin: 0; }
+.cover-name { position: absolute; left: 128px; top: 790px; width: 1200px; font-size: 36px; font-weight: 700; color: #12284C; margin: 0; }
+.cover-role { position: absolute; left: 128px; top: 846px; width: 1200px; font-size: 28px; color: #55606F; margin: 0; }
+
+/* Cards */
+.card { background: #EBF0F9; border-radius: 10px; padding: 28px; box-sizing: border-box; }
+.card-strip { border-top: 5px solid #1A4790; }
+.card-title { font-size: 36px; font-weight: 700; line-height: 1.2; color: #12284C; margin: 0 0 10px 0; }
+.card-text { font-size: 32px; line-height: 1.35; color: #12284C; margin: 0; }
+.card-note { font-size: 28px; line-height: 1.35; color: #55606F; margin: 12px 0 0 0; }
+.step-label { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #2E6FD6; margin: 0 0 10px 0; }
+
+/* Agenda */
+.agenda { display: flex; flex-direction: column; margin-top: 56px; width: 1664px; }
+.agenda-row { display: flex; align-items: center; border-top: 1px solid #DCE3EE; padding: 22px 0; }
+.agenda-num { font-size: 36px; font-weight: 700; color: #2E6FD6; width: 90px; margin: 0; }
+.agenda-label { font-size: 36px; font-weight: 600; color: #12284C; margin: 0; flex: 1; }
+.agenda-time { font-size: 28px; color: #55606F; margin: 0; }
+
+/* Store map */
+.room { position: absolute; box-sizing: border-box; border-radius: 10px; padding: 18px 20px; display: flex; flex-direction: column; }
+.room-done { background: #E4F5EA; border: 2px solid #2E9E5B; }
+.room-now { background: #FFFFFF; border: 3px dashed #2E6FD6; }
+.room-tag-done { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #186A3B; margin: 0 0 6px 0; }
+.room-tag-now { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #1F4E9E; margin: 0 0 6px 0; }
+.room-name { font-size: 28px; font-weight: 700; line-height: 1.2; color: #12284C; margin: 0; }
+.room-detail { font-size: 24px; line-height: 1.3; color: #55606F; margin: 4px 0 0 0; }
+.store-outline { position: absolute; box-sizing: border-box; border: 2px solid #B8C4D6; border-radius: 12px; }
+.map-label { position: absolute; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #55606F; margin: 0; }
+x-connector.map-arrow { color: #6B7A8D; border-width: 3px; }
+
+/* Bio rows */
+.bio-row { display: flex; flex-direction: column; border-top: 1px solid #DCE3EE; padding: 14px 0; }
+.bio-org { font-size: 28px; font-weight: 700; color: #12284C; margin: 0; }
+.bio-detail { font-size: 24px; line-height: 1.35; color: #55606F; margin: 2px 0 0 0; }
+
+/* Why now chart labels */
+.era { position: absolute; width: 180px; font-size: 24px; color: #55606F; text-align: center; margin: 0; }
+.era-social { position: absolute; width: 200px; font-size: 24px; font-weight: 700; color: #8B1E28; text-align: center; margin: 0; }
+.era-ai { position: absolute; width: 180px; font-size: 24px; font-weight: 700; color: #1A4790; text-align: center; margin: 0; }
+.chart-axis { position: absolute; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #6B7A8D; margin: 0; }
+.here { position: absolute; font-size: 24px; font-weight: 700; color: #1A4790; margin: 0; }
+.face-row { position: absolute; display: flex; align-items: center; }
+.face { width: 140px; height: 140px; box-sizing: border-box; border: 2px dashed #B8C4D6; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-right: 24px; }
+.face-hint { font-size: 24px; color: #6B7A8D; margin: 0; }
+.face-name { font-size: 28px; font-weight: 700; color: #12284C; margin: 0; }
+.face-org { font-size: 24px; color: #55606F; margin: 2px 0 0 0; }
+
+/* Big numbers */
+.big { font-size: 112px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: #1A4790; margin: 0; }
+.big-label { font-size: 28px; line-height: 1.3; color: #12284C; margin: 6px 0 0 0; }
+
+/* Hub */
+.hub-text { position: absolute; width: 150px; font-size: 28px; font-weight: 700; color: #FFFFFF; text-align: center; margin: 0; }
+
+/* Code card */
+.code { background: #12284C; border-radius: 10px; padding: 32px 36px; box-sizing: border-box; }
+.code-line { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.5; color: #E8EEF7; margin: 0; }
+.code-head { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 28px; line-height: 1.5; font-weight: 700; color: #F2B66A; margin: 0 0 8px 0; }
+
+/* Numbered steps */
+.step { display: flex; align-items: flex-start; margin-bottom: 28px; }
+.step-num { width: 56px; height: 56px; border-radius: 28px; background: #1A4790; color: #FFFFFF; font-size: 28px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 24px 0 0; }
+.step-text { font-size: 32px; line-height: 1.35; color: #12284C; margin: 0; flex: 1; }
+
+/* Path track */
+.track { background: #E8EEF7; border-radius: 10px; padding: 20px 28px; box-sizing: border-box; display: flex; align-items: center; }
+.today { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #FFFFFF; background: #2E6FD6; border-radius: 10px; padding: 2px 12px; margin: 0 0 10px 0; }
+
+/* Region tiles */
+.region { background: #EBF0F9; border-radius: 10px; border-top: 5px solid #1A4790; padding: 20px 16px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; }
+.region-name { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #55606F; margin: 0; }
+.region-amt { font-size: 36px; font-weight: 700; color: #12284C; margin: 6px 0 0 0; }
+.region-per { font-size: 24px; color: #55606F; margin: 0; }
+
+/* Glossary */
+.term { font-size: 32px; font-weight: 700; color: #12284C; margin: 0; }
+.def { font-size: 28px; color: #55606F; margin: 2px 0 16px 0; }
+.col-head { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: #2E6FD6; margin: 0 0 16px 0; padding-bottom: 10px; border-bottom: 2px solid #DCE3EE; }
+
+/* Motion: content rises in on arrival */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0px); } }
+.rise { animation: rise 500ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.fade { animation: fadein 700ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+/* Share rows */
+.share-row { display: flex; align-items: baseline; border-top: 1px solid #DCE3EE; padding: 32px 0; }
+.share-num { font-size: 44px; font-weight: 700; color: #2E6FD6; width: 100px; margin: 0; }
+.share-label { font-size: 44px; font-weight: 700; color: #12284C; width: 620px; margin: 0; }
+.share-desc { font-size: 36px; color: #55606F; margin: 0; flex: 1; }
+
+/* Dec 15 slides */
+:root { --paper: #FBFBF8; --ink: #12284C; --soft: #55606F; --sky: #C9D6EE; --orange: #E89831; --orange-ink: #9A5A0A; --tint: #EBF0F9; }
+.tiles { display: flex; gap: 24px; margin-top: 48px; flex: 1; }
+.tile { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--tint); border-radius: 12px; overflow: hidden; }
+.tile-art { height: 240px; display: flex; align-items: center; justify-content: center; background: var(--brand); }
+.tile-ic { width: 112px; height: 112px; color: #FBFBF8; }
+.tile-body { padding: 22px 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+.tile-kicker { font-size: 24px; font-weight: 700; letter-spacing: 0.06em; color: var(--orange-ink); margin: 0; }
+.tile-name { font-size: 32px; font-weight: 700; line-height: 1.15; color: var(--ink); margin: 0; }
+.tile-text { font-size: 24px; line-height: 1.35; color: var(--soft); margin: 0; }
+.map { position: relative; width: 1664px; height: 520px; margin-top: 44px; }
+.map-lines { position: absolute; left: 0; top: 0; width: 1664px; height: 520px; }
+.site { position: absolute; left: 1000px; width: 664px; box-sizing: border-box; padding: 0; }
+.site-name { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--ink); margin: 0 0 6px 0; }
+.site-text { font-size: 24px; line-height: 1.3; color: var(--soft); margin: 0; }
+.hub { position: absolute; left: 0px; top: 428px; width: 370px; box-sizing: border-box; background: #FBFBF8; border: 3px solid var(--line); border-radius: 12px; border-bottom: 6px solid var(--orange); padding: 12px 20px; display: flex; flex-direction: column; gap: 2px; }
+.hub-logo { display: block; width: 186px; height: 60px; margin: 4px 0 6px 0; }
+.n-hub-text { font-size: 24px; color: var(--soft); margin: 0; }
+.stack { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+.exec { display: flex; align-items: baseline; gap: 24px; background: var(--tint); border-radius: 12px; padding: 20px 28px; }
+.exec-name { font-size: 28px; font-weight: 700; color: var(--brand); margin: 0; }
+.exec-text { font-size: 24px; color: var(--soft); margin: 0; }
+.core { display: grid; grid-template-columns: 1fr 1fr 1.5fr 1fr 1fr; gap: 20px; }
+.core-card { background: #FBFBF8; border: 3px solid var(--line); border-radius: 12px; padding: 24px; display: flex; align-items: center; }
+.core-name { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--ink); margin: 0; }
+.core-heart { background: var(--brand); border-top: 8px solid var(--orange); border-radius: 12px; padding: 24px 28px; display: flex; flex-direction: column; gap: 8px; }
+.heart-name { font-size: 36px; font-weight: 700; line-height: 1.15; color: #FBFBF8; margin: 0; }
+.heart-text { font-size: 24px; line-height: 1.3; color: var(--sky); margin: 0; }
+.heart-tag { font-size: 24px; font-weight: 700; color: var(--ink); background: var(--orange); border-radius: 999px; padding: 4px 16px; margin: 6px 0 0 0; align-self: flex-start; }
+.edge { border: 3px dashed var(--sky); border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+.edge-label { font-size: 24px; font-weight: 700; color: var(--brand); margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { font-size: 24px; color: var(--ink); background: var(--tint); border-radius: 999px; padding: 8px 20px; margin: 0; }
+.habits { display: flex; gap: 48px; margin-top: 56px; flex: 1; }
+.habit { flex: 1; display: flex; flex-direction: column; gap: 18px; border-top: 8px solid var(--brand); padding-top: 28px; }
+.habit .ic { width: 72px; height: 72px; color: var(--brand); }
+.habit-name { font-size: 44px; font-weight: 700; line-height: 1.15; color: var(--ink); margin: 0; }
+.habit-text { font-size: 32px; line-height: 1.4; color: var(--soft); margin: 0; }
+.habit-try { font-size: 28px; line-height: 1.4; color: var(--ink); margin: 12px 0 0 0; background: var(--tint); border-radius: 10px; padding: 20px 24px; }
+.habit-try b { color: var(--brand); }
+.rows { display: flex; flex-direction: column; gap: 36px; margin-top: 48px; flex: 1; }
+.row { display: flex; align-items: stretch; }
+.row-label { width: 210px; flex: none; font-size: 28px; font-weight: 700; margin: 0; padding-top: 22px; }
+.row-today .row-label { color: var(--soft); }
+.row-new .row-label { color: var(--brand); }
+.n-step { flex: 1; min-width: 0; background: #F0EFEA; border-radius: 10px; padding: 18px 22px; display: flex; flex-direction: column; gap: 6px; }
+.row-new .n-step { background: #FBFBF8; border: 3px solid var(--brand); }
+.n-step .ic-sm { width: 40px; height: 40px; color: var(--soft); }
+.row-new .n-step .ic-sm { color: var(--brand); }
+.n-step-head { font-size: 28px; font-weight: 700; line-height: 1.2; color: var(--ink); margin: 0; }
+.n-step-text { font-size: 24px; line-height: 1.3; color: var(--soft); margin: 0; }
+.arrow { width: 56px; height: 0px; align-self: center; color: var(--soft); border-width: 3px; flex: none; }
+.row-new .arrow { color: var(--brand); }
+.payoff { font-size: 28px; line-height: 1.4; color: var(--ink); margin: 0; padding-left: 210px; }
+.payoff b { color: var(--brand); }
+.together { background: var(--brand); color: #FBFBF8; }
+.together::before { background: var(--orange); }
+.together .eyebrow { color: var(--sky); border-top-color: var(--orange); }
+.together .title { color: #FBFBF8; }
+.asks { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin-top: 56px; }
+.ask { display: flex; gap: 22px; align-items: flex-start; border-top: 2px solid rgba(201,214,238,0.5); padding-top: 22px; }
+.ask .ic { width: 56px; height: 56px; color: var(--orange); flex: none; }
+.ask-name { font-size: 36px; font-weight: 700; line-height: 1.2; color: #FBFBF8; margin: 0 0 6px 0; }
+.ask-text { font-size: 28px; line-height: 1.35; color: var(--sky); margin: 0; }
+.together .foot { border-top-color: rgba(201,214,238,0.4); }
+.together .foot p, .together .foot .brand { color: var(--sky); }
+.model { display: flex; flex-direction: column; gap: 20px; margin-top: 36px; }
+.boss { display: flex; align-items: center; gap: 24px; background: var(--brand); border-radius: 12px; padding: 18px 28px; }
+.boss .ic { width: 56px; height: 56px; color: #FBFBF8; flex: none; }
+.boss-words { display: flex; flex-direction: column; gap: 2px; }
+.boss-name { font-size: 32px; font-weight: 700; color: #FBFBF8; margin: 0; }
+.boss-text { font-size: 24px; color: var(--sky); margin: 0; }
+.shift { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.shift-cell { background: var(--tint); border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+.shift-from { font-size: 24px; color: var(--soft); margin: 0; }
+.shift-to { font-size: 28px; font-weight: 700; line-height: 1.25; color: var(--ink); margin: 0; }
+.blur-note { font-size: 24px; color: var(--soft); margin: 0; }
+.paths { display: flex; align-items: stretch; gap: 0; margin-top: 56px; flex: 1; }
+.path { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; background: var(--tint); border-top: 8px solid var(--sky); border-radius: 12px; padding: 28px; }
+.path-bold { border-top-color: var(--orange); }
+.path .ic { width: 64px; height: 64px; color: var(--brand); }
+.path-name { font-size: 40px; font-weight: 700; line-height: 1.15; color: var(--ink); margin: 0; }
+.path-who { font-size: 24px; font-weight: 700; color: var(--brand); margin: 0; }
+.path-text { font-size: 28px; line-height: 1.4; color: var(--soft); margin: 0; }
+.path-pace { font-size: 24px; font-weight: 700; color: var(--orange-ink); margin: auto 0 0 0; }
+.path-arrow { width: 64px; align-self: center; color: var(--brand); border-width: 3px; flex: none; }
+.sw { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+.sw-top { display: flex; align-items: center; gap: 20px; background: var(--brand); border-radius: 12px; padding: 18px 28px; }
+.sw-ic { width: 52px; height: 52px; color: #FBFBF8; flex: none; }
+.sw-ic-right { margin-left: 64px; }
+.sw-top-text { font-size: 24px; color: var(--sky); margin: 0 0 0 12px; }
+.sw-bi { display: flex; align-items: center; gap: 18px; background: var(--tint); border-radius: 12px; padding: 14px 28px; }
+.bi-ic { width: 44px; height: 44px; color: var(--brand); flex: none; }
+.bi-name { font-size: 28px; font-weight: 700; color: var(--brand); margin: 0; }
+.bi-text { font-size: 24px; color: var(--soft); margin: 0 0 0 8px; }
+.sw-top-name { font-size: 36px; font-weight: 700; color: #FBFBF8; margin: 0; }
+.sw-apps { display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px; }
+.app { display: flex; flex-direction: column; align-items: center; gap: 8px; background: var(--tint); border-radius: 12px; padding: 12px 8px; }
+.app-next { background: #FBFBF8; border: 3px dashed var(--sky); }
+.sw-erp { display: flex; align-items: center; gap: 18px; border: 3px dashed var(--orange); border-radius: 12px; padding: 12px 24px; }
+.erp-ic { width: 52px; height: 52px; flex: none; }
+.erp-name { font-size: 32px; font-weight: 700; color: var(--ink); margin: 0; }
+.erp-text { font-size: 24px; color: var(--soft); margin: 0; }
+.erp-tag { font-size: 24px; font-weight: 700; color: var(--ink); background: var(--orange); border-radius: 999px; padding: 4px 16px; margin: 0 0 0 auto; }
+.next-apps { margin-top: 48px; }
+.app-ic { width: 52px; height: 52px; color: var(--brand); }
+.app-name { font-size: 24px; font-weight: 700; line-height: 1.15; color: var(--ink); text-align: center; margin: 0; }
+.sw-own { display: flex; align-items: center; justify-content: center; gap: 0; border-top: 3px solid var(--line); padding-top: 16px; }
+.own-step { display: flex; align-items: center; gap: 14px; }
+.own-ic { width: 52px; height: 52px; color: var(--orange-ink); flex: none; }
+.own-name { font-size: 28px; font-weight: 700; color: var(--ink); margin: 0; white-space: nowrap; }
+.own-arrow { width: 96px; color: var(--soft); border-width: 3px; flex: none; margin: 0 28px; }
+.flu-plus { font-size: 44px; color: var(--soft); margin: 0 36px; }
+.paths-note { font-size: 28px; font-weight: 700; color: var(--brand); margin: 24px 0 0 0; text-align: center; }
+.flu-flow { border-top: none; padding-top: 0; margin-top: 48px; }
+.flu-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 48px; flex: 1; }
+.flu-card { display: flex; flex-direction: column; gap: 14px; background: var(--tint); border-top: 8px solid var(--brand); border-radius: 12px; padding: 28px; }
+.flu-ic { width: 72px; height: 72px; color: var(--brand); }
+.flu-name { font-size: 40px; font-weight: 700; color: var(--ink); margin: 0; }
+.flu-text { font-size: 28px; line-height: 1.35; color: var(--soft); margin: 0; }
+section#together::before{display:none}
+
+/* Dec 15 balance fixes */
+.next-apps { flex: 1; grid-template-rows: repeat(2, 1fr); gap: 24px; margin: 56px 0 40px; }
+.next-apps .app { justify-content: center; padding: 32px 16px; gap: 16px; }
+.next-apps .app-ic { width: 80px; height: 80px; }
+.next-apps .app-name { font-size: 28px; }
+.together { background: linear-gradient(to bottom, #E89831 0 0.6%, #1A4790 0.6%); }
+.together .title { font-size: 72px; }
+.asks { margin-top: auto; margin-bottom: 80px; gap: 56px 96px; }
+.ask .ic { width: 72px; height: 72px; }
+.ask-name { font-size: 44px; }
+.ask-text { font-size: 32px; }
+.rows { justify-content: center; gap: 36px; }
+.n-step { min-height: 150px; padding: 22px 26px; background: #EEF1F5; }
+.row-new .n-step { background: #FBFBF8; }
+.n-step-head { font-size: 32px; }
+.n-step-text { font-size: 26px; }
+.hub { left: 1000px; top: 446px; }
+.habit-try { margin-top: auto; }
+.habit-text { font-size: 34px; }
+.flu-flow { justify-content: flex-start; }
+.flu-card { justify-content: center; gap: 20px; }
+.flu-ic { width: 96px; height: 96px; }
+.flu-name { font-size: 48px; }
+.flu-text { font-size: 32px; }
+.path-name { min-height: 92px; }
+.path-who { font-size: 26px; }
+.paths { margin-top: 48px; }
+.sw { gap: 20px; margin-top: 32px; }
+.sw .sw-apps .app-name { font-size: 22px; }
+.sw-own { margin-bottom: 24px; }
+.together .pnum { color: var(--sky); }
+
+#bar { position:fixed; right:16px; top:12px; z-index:10; display:flex; gap:8px; font:600 15px Inter,Arial,sans-serif }
+#bar a, #bar button { color:#fff; background:rgba(18,40,76,.85); border:1px solid rgba(255,255,255,.35); border-radius:8px; padding:10px 14px; text-decoration:none; cursor:pointer; font:inherit; min-height:44px; box-sizing:border-box }
+#bar a:focus-visible, #bar button:focus-visible { outline:3px solid #E89831; outline-offset:2px }
+#count { color:#fff; background:rgba(18,40,76,.85); border-radius:8px; align-self:center; padding:12px 10px; font:600 15px Inter,Arial,sans-serif }
+</style></head><body>
+<nav id="bar" aria-label="Deck"><button id="prev" aria-label="Previous slide">&larr;</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next slide">&rarr;</button><a href="/one-pager">One-pager</a><a href="/resources">Resources</a></nav>
+<main id="stage">
+<section id="cover" data-transition="fade">
+<img class="fade" src="/deck/img/c5e5c1f898cb43b331ec2914a7509b5a.jpg" alt="Coworkers smiling together" style="position:absolute; left:1100px; top:0px; width:820px; height:1080px; object-fit:cover;">
+<div style="position:absolute; left:0px; top:0px; width:1100px; height:1080px; background:#1A4790;"></div>
+<div style="position:absolute; left:1100px; top:0px; width:10px; height:1080px; background:#E89831;"></div>
+<div class="rise" style="position:absolute; left:128px; top:250px; width:120px; height:8px; background:#E89831;"></div>
+<p class="cover-kicker fade" style="top:290px; width:900px; color:#C9D6EE;">A HANDS-ON AI WORKSHOP FOR GOODWILL LEADERS</p>
+<h1 class="cover-title rise" style="--i:1; top:342px; width:900px; font-size:96px;">Build and own the Goodwill Operating System</h1>
+<p class="cover-name rise" style="--i:3; top:800px; width:900px; color:#FFFFFF;">Andy Downard</p>
+<p class="cover-role rise" style="--i:4; top:856px; width:900px; color:#C9D6EE;">310-486-1833 | andy@thriftly.com</p>
+
+</section>
+
+<section id="agenda">
+<img class="fade" src="/deck/img/19e67bb0728184462a8931e62d6d99ca.jpg" alt="A small team works on laptops around a table" style="position:absolute; left:1232px; top:0px; width:688px; height:1080px; object-fit:cover;">
+<p class="eyebrow rise">AGENDA</p>
+<h2 class="title rise" style="--i:1; width:960px;">Learn the basics, build something real, plan what’s next.</h2>
+<div style="display:flex; flex-direction:column; margin-top:48px; width:960px;">
+<div class="rise" style="--i:2; display:flex; align-items:center; height:108px; border-top:1px solid #DCE3EE;"><div style="width:56px; display:flex; justify-content:flex-start;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><circle cx="12" cy="8" r="5"/> <path d="M20 21a8 8 0 0 0-16 0"/></g></svg></div><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 0 20px; flex:1;">Introduction</p></div>
+<div class="rise" style="--i:3; display:flex; align-items:center; height:108px; border-top:1px solid #DCE3EE;"><div style="width:56px; display:flex; justify-content:flex-start;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><circle cx="12" cy="12" r="10"/> <polyline points="12 6 12 12 16 14"/></g></svg></div><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 0 20px; flex:1;">Why now</p></div>
+<div class="rise" style="--i:4; display:flex; align-items:center; height:108px; border-top:1px solid #DCE3EE;"><div style="width:56px; display:flex; justify-content:flex-start;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></g></svg></div><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 0 20px; flex:1;">AI in four steps</p></div>
+<div class="rise" style="--i:5; display:flex; align-items:center; height:108px; border-top:1px solid #DCE3EE;"><div style="width:56px; display:flex; justify-content:flex-start;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/> <path d="m18 15 4-4"/> <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></g></svg></div><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 0 20px; flex:1;">Build together</p><p style="font-size:28px; color:#55606F; margin:0;">60 min</p></div>
+<div class="rise" style="--i:6; display:flex; align-items:center; height:108px; border-top:1px solid #DCE3EE;"><div style="width:56px; display:flex; justify-content:flex-start;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="m3 11 18-5v12L3 14v-3z"/> <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></g></svg></div><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 0 20px; flex:1;">Share and next steps</p><p style="font-size:28px; color:#55606F; margin:0;">30 min</p></div>
+</div>
+<div class="foot" style="width:960px;"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="about">
+<p class="eyebrow rise">INTRODUCTION</p>
+<h2 class="title rise" style="--i:1; line-height:1.35;">I make beautiful logistics, e-commerce and retail software.<br>I’ve served Goodwill for 3 years.</h2>
+<div style="display:flex; margin-top:24px;">
+<div class="rise" style="--i:2; position:relative; width:960px; height:590px;">
+<p class="caps" style="position:absolute; left:0px; top:0px; width:960px; color:#2E6FD6;">ABOUT ANDY</p>
+<img src="/deck/img/a31761922906275724e1c75357e7b60e.jpg" alt="Andy Downard" style="position:absolute; left:0px; top:52px; width:300px; height:462px; object-fit:cover; border-radius:16px;">
+<img src="/deck/img/eb3571621adc4cc81ad1e1e54d433a1d.svg" alt="Notre Dame logo" style="position:absolute; left:340px; top:55px; width:72px; height:72px; object-fit:contain;">
+<p style="position:absolute; left:440px; top:52px; width:520px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Notre Dame<br><span style="font-size:28px; font-weight:400; line-height:1.3; color:#55606F;">College</span></p>
+<div style="position:absolute; left:340px; top:147px; width:72px; height:72px; display:flex; align-items:center; justify-content:center;"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.8333)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g></svg></div>
+<p style="position:absolute; left:440px; top:144px; width:520px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Caltech and CERN<br><span style="font-size:28px; font-weight:400; line-height:1.3; color:#55606F;">PhD. How clouds form.</span></p>
+<div style="position:absolute; left:340px; top:239px; width:72px; height:72px; display:flex; align-items:center; justify-content:center;"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.8333)"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/> <path d="M12 22V12"/> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/> <path d="m7.5 4.27 9 5.15"/></g></svg></div>
+<p style="position:absolute; left:440px; top:236px; width:520px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Happy Returns<br><span style="font-size:28px; font-weight:400; line-height:1.3; color:#55606F;">7,000 to 2M+ items a month</span></p>
+<img src="/deck/img/b1007380e2da4aa606bdb9cab4ea74fb.svg" alt="Thriftly logo" style="position:absolute; left:340px; top:331px; width:72px; height:72px; object-fit:contain;">
+<p style="position:absolute; left:440px; top:328px; width:520px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Thriftly<br><span style="font-size:28px; font-weight:400; line-height:1.3; color:#55606F;">Co-founder and CEO</span></p>
+<div style="position:absolute; left:340px; top:423px; width:72px; height:72px; display:flex; align-items:center; justify-content:center;"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.8333)"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></g></svg></div>
+<p style="position:absolute; left:440px; top:420px; width:520px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Sober 15½ years</p>
+</div>
+<div class="rise" style="--i:3; position:relative; width:664px; height:590px; margin-left:40px;">
+<p class="caps" style="position:absolute; left:0px; top:0px; width:664px; color:#2E6FD6;">THRIFTLY’S PROGRESS ON THE GOODWILL OS</p>
+<div style="position:absolute; left:34px; top:91px; width:4px; height:92px; background:#1A4790;"></div>
+<div style="position:absolute; left:34px; top:183px; width:0px; height:368px; border-left:4px dashed #9AAAC2;"></div>
+<div style="position:absolute; left:0px; top:55px; width:72px; height:72px;"><div style="width:72px; height:72px; border-radius:36px; background:#1A4790; border:3px solid #1A4790; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.4167)"><path d="M13 4h3a2 2 0 0 1 2 2v14"/> <path d="M2 20h3"/> <path d="M13 20h9"/> <path d="M10 12v.01"/> <path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561Z"/></g></svg></div></div>
+<p style="position:absolute; left:100px; top:52px; width:564px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Donor door<br><span style="font-size:28px; font-weight:400; line-height:1.3; color:#1A4790;">Done</span></p>
+<div style="position:absolute; left:0px; top:147px; width:72px; height:72px;"><div style="width:72px; height:72px; border-radius:36px; background:#1A4790; border:3px solid #1A4790; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.4167)"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/> <circle cx="7.5" cy="7.5" r=".5" fill="#FFFFFF"/></g></svg></div></div>
+<p style="position:absolute; left:100px; top:144px; width:564px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Back room<br><span style="font-size:28px; font-weight:400; line-height:1.3; color:#1A4790;">Done</span></p>
+<div style="position:absolute; left:0px; top:239px; width:72px; height:72px;"><div style="width:72px; height:72px; border-radius:36px; background:#FFFFFF; border:3px dashed #1A4790; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.4167)"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/> <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/> <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/> <path d="M2 7h20"/> <path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></g></svg></div></div>
+<p style="position:absolute; left:100px; top:236px; width:564px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Sales floor<br><span style="font-size:28px; font-weight:400; line-height:1.3; color:#55606F;">Coming</span></p>
+<div style="position:absolute; left:0px; top:331px; width:72px; height:72px;"><div style="width:72px; height:72px; border-radius:36px; background:#FFFFFF; border:3px dashed #1A4790; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.4167)"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/> <path d="M15 18H9"/> <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/> <circle cx="17" cy="18" r="2"/> <circle cx="7" cy="18" r="2"/></g></svg></div></div>
+<p style="position:absolute; left:100px; top:328px; width:564px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Truck<br><span style="font-size:28px; font-weight:400; line-height:1.3; color:#55606F;">Coming</span></p>
+<div style="position:absolute; left:0px; top:423px; width:72px; height:72px;"><div style="width:72px; height:72px; border-radius:36px; background:#FFFFFF; border:3px dashed #1A4790; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.4167)"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/> <path d="M6 18h12"/> <path d="M6 14h12"/> <rect width="12" height="12" x="6" y="10"/></g></svg></div></div>
+<p style="position:absolute; left:100px; top:420px; width:564px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Warehouse<br><span style="font-size:28px; font-weight:400; line-height:1.3; color:#55606F;">Coming</span></p>
+<div style="position:absolute; left:0px; top:515px; width:72px; height:72px;"><div style="width:72px; height:72px; border-radius:36px; background:#2E6FD6; border:3px solid #2E6FD6; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.4167)"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/> <path d="M9 18h6"/> <path d="M10 22h4"/></g></svg></div></div>
+<p style="position:absolute; left:100px; top:512px; width:564px; font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">Your idea<br><span style="font-size:28px; font-weight:400; line-height:1.3; color:#2E6FD6;">Let’s talk</span></p>
+</div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="cocreate">
+<p class="eyebrow">THE CO-CREATION MODEL</p>
+<h2 class="title">Each Goodwill builds one tool every Goodwill can use</h2>
+<div class="map">
+<svg class="map-lines" aria-label="Map of the United States with pins at each Goodwill that co-creates with Thriftly" viewBox="0 0 1664 520" width="1664" height="520"><polygon fill="#EBF0F9" stroke="#C9D6EE" stroke-width="3" stroke-linejoin="round" points="5,32 32,20 475,20 475,12 564,40 645,70 679,140 667,160 734,142 733,134 768,128 797,100 852,100 876,66 889,51 911,58 911,86 924,104 873,128 865,148 876,164 854,172 814,188 812,206 797,222 795,234 781,260 787,296 750,322 730,336 701,360 695,392 707,432 717,466 710,496 699,498 688,478 674,444 672,416 648,400 631,406 597,394 567,398 570,418 550,418 521,408 497,406 481,414 452,434 440,452 443,482 413,472 406,450 376,404 360,404 346,420 327,408 295,364 268,364 268,374 221,374 162,350 126,350 104,320 70,308 49,268 40,244 19,204 10,192 13,160 16,108 18,76 14,60"/><polygon fill="#FBFBF8" stroke="#C9D6EE" stroke-width="2" points="593,156 597,166 609,166 617,154 618,128 613,110 628,96 637,84 613,82 596,102 591,130"/><g stroke="#1A4790" stroke-opacity="0.35" stroke-width="3"><line x1="617" y1="170" x2="988" y2="17"/><line x1="674" y1="171" x2="988" y2="131"/><line x1="627" y1="189" x2="988" y2="213"/><line x1="678" y1="232" x2="988" y2="295"/><line x1="713" y1="464" x2="988" y2="377"/></g><g fill="#E89831" stroke="#FBFBF8" stroke-width="3"><circle cx="617" cy="170" r="10"/><circle cx="674" cy="171" r="10"/><circle cx="627" cy="189" r="10"/><circle cx="678" cy="232" r="10"/><circle cx="713" cy="464" r="10"/></g></svg>
+<div class="site" style="top:0px;"><h3 class="site-name">Michiana</h3><p class="site-text">AI production · runner app · time tracker · e-comm eye</p></div>
+<div class="site" style="top:114px;"><h3 class="site-name">Sandusky</h3><p class="site-text">Reporting, as subcontractor to Insight-Q</p></div>
+<div class="site" style="top:196px;"><h3 class="site-name">Marion</h3><p class="site-text">SnapIt for donor tallies · warehouse OMS, in progress</p></div>
+<div class="site" style="top:278px;"><h3 class="site-name">KYOWVA</h3><p class="site-text">Production · NPS survey</p></div>
+<div class="site" style="top:360px;"><h3 class="site-name">Palm Beaches &amp; Treasure Coast</h3><p class="site-text">Donor loyalty</p></div>
+<div class="hub"><svg class="hub-logo" role="img" aria-label="Thriftly" width="186" height="60" viewBox="0 0 124 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <svg x="0" y="5.936" width="14.508" height="26.496" viewBox="0 0 14.5086 26.494" overflow="visible">
+    <path d="M14.5086 10.0929H8.83133V19.5945C8.83133 21.8812 8.87075 22.0783 10.9997 22.0783H14.5086V26.494H9.93524C5.75613 26.494 3.78485 25.1141 3.78485 20.107V10.0929H0V5.67728H3.78485V0H8.83133V5.67728H14.5086V10.0929Z" fill="#35644F"/>
+  </svg>
+  <svg x="17.992" y="4.044" width="19.556" height="28.388" viewBox="0 0 19.5551 28.3864" overflow="visible">
+    <path d="M12.0642 7.2543C16.5587 7.2543 19.5551 10.1718 19.5551 16.0856V28.3864H14.5086V17.8204C14.5086 13.1287 13.2864 11.8277 10.6449 11.8277C7.72741 11.8277 5.04647 15.1 5.04647 19.9099V28.3864H0V0H5.04647V8.87075C5.04647 10.1324 4.80992 10.8815 4.41566 11.7094C4.25796 12.0642 4.02141 12.6162 4.53394 12.7345C4.84934 12.8133 4.96762 12.5768 5.12532 12.2614C6.07154 10.1718 8.43707 7.2543 12.0642 7.2543Z" fill="#35644F"/>
+  </svg>
+  <svg x="41.007" y="11.3" width="12.622" height="21.132" viewBox="0 0 12.6162 21.1321" overflow="visible">
+    <path d="M4.65222 4.77049C4.88877 4.80992 5.0859 4.49451 5.12533 4.37624C6.38694 1.49817 7.53028 0 12.6162 0V5.12532C6.74177 4.73107 5.04647 6.82062 5.04647 12.1036V21.1321H0V0.315405H5.04647V1.45875C5.04647 2.36553 4.80992 3.15404 4.45509 3.86371C4.29739 4.21854 4.17911 4.69164 4.65222 4.77049Z" fill="#35644F"/>
+  </svg>
+  <svg x="53.667" y="0" width="10.676" height="13.868" viewBox="0 0 10.6683 13.8667" overflow="visible">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M1.5597 1.22107C0.519899 1.99228 0 3.36331 0 5.33416C0 7.86032 3.45459 12.0566 4.81974 13.6162C5.11207 13.9502 5.61852 13.9503 5.91045 13.616C7.26371 12.0663 10.6683 7.91136 10.6683 5.33416C10.6683 3.36331 10.1484 1.99228 9.10862 1.22107C8.06883 0.407024 6.82107 0 5.36535 0C3.86805 0 2.59949 0.407024 1.5597 1.22107ZM3.13247 2.93478C2.52592 3.38465 2.22265 4.18441 2.22265 5.33408C2.22265 6.43376 2.52592 7.23353 3.13247 7.73338C3.73902 8.20824 4.47901 8.44567 5.35244 8.44567C6.2016 8.44567 6.92946 8.20824 7.53601 7.73338C8.14256 7.23353 8.44583 6.43376 8.44583 5.33408C8.44583 4.18441 8.14256 3.38465 7.53601 2.93478C6.92946 2.45991 6.2016 2.22248 5.35244 2.22248C4.47901 2.22248 3.73902 2.45991 3.13247 2.93478Z" fill="#35644F"/>
+  </svg>
+  <svg x="56.482" y="14.252" width="5.047" height="18.168" viewBox="0 0 5.04647 18.1672" overflow="visible">
+    <path d="M0 18.1672V0H5.04647V18.1672H0Z" fill="#35644F"/>
+  </svg>
+  <svg x="63.761" y="4.044" width="23.150" height="28.388" viewBox="0 0 23.1544 28.3864" overflow="visible">
+    <path d="M10.3689 4.41566C8.23995 4.41566 8.20052 4.57337 8.20052 6.86005V7.56971H23.1544V11.9854H8.20052V28.3864H3.15405V11.9854H0V7.56971H3.15405V6.38694C3.15405 1.37989 5.12533 0 9.30444 0H13.8778V4.41566H10.3689Z" fill="#35644F"/>
+  </svg>
+  <svg x="77.711" y="5.936" width="14.508" height="26.496" viewBox="0 0 14.5086 26.494" overflow="visible">
+    <path d="M14.5086 10.0929H8.83132V19.5945C8.83132 21.8812 8.87075 22.0783 10.9997 22.0783H14.5086V26.494H9.93524C5.75613 26.494 3.78485 25.1141 3.78485 20.107V10.0929H0V5.67728H3.78485V0H8.83132V5.67728H14.5086V10.0929Z" fill="#35644F"/>
+  </svg>
+  <svg x="95.703" y="4.044" width="5.047" height="28.388" viewBox="0 0 5.04647 28.3864" overflow="visible">
+    <path d="M0 0H5.04647V28.3864H0V0Z" fill="#35644F"/>
+  </svg>
+  <svg x="102.548" y="11.612" width="21.452" height="28.388" viewBox="0 0 21.4475 28.3864" overflow="visible">
+    <path d="M0 0H5.36188L10.0141 13.4441C10.2901 14.2721 10.3295 15.0211 10.3295 15.8097C10.3295 16.0856 10.3689 16.4799 10.8026 16.4799C11.2363 16.4799 11.2757 16.1251 11.2757 15.8097C11.2757 15.0606 11.3546 14.2721 11.6306 13.4441L16.0856 0H21.4475L12.6162 23.2217C11.1969 26.9277 9.22559 28.3864 5.59843 28.3864H1.81358V23.9707H3.54831C6.54465 23.9707 7.13603 23.9707 7.68799 22.3543L8.12167 21.0927L0 0Z" fill="#35644F"/>
+  </svg>
+</svg><p class="n-hub-text">AI pricing · thought partner</p></div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="whynow" data-transition="fade">
+<p class="eyebrow rise">WHY NOW</p>
+<h2 class="title rise" style="--i:1">Social media pulled people apart. AI can bring us back together if people like us build it.</h2>
+<div style="position:relative; width:1664px; height:560px; margin-top:40px;">
+<svg class="fade" style="--i:2; position:absolute; left:0px; top:0px;" width="1120" height="520" viewBox="0 0 1120 520" aria-label="Human connectedness rose with each new medium from speech to the internet, fell with social media, and can rise again with AI.">
+<line x1="40" y1="440" x2="1100" y2="440" stroke="#B8C4D6" stroke-width="2"/>
+<line x1="40" y1="440" x2="40" y2="50" stroke="#B8C4D6" stroke-width="2"/>
+<polygon points="40,36 33,52 47,52" fill="#B8C4D6"/>
+<polygon points="1114,440 1098,433 1098,447" fill="#B8C4D6"/>
+<path d="M100,410 C260,408 380,395 470,370 C560,345 630,270 700,150" stroke="#1A4790" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M700,150 C750,190 795,250 830,300" stroke="#D64550" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M830,300 C900,270 970,160 1050,40" stroke="#2E6FD6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="14 10"/>
+<circle cx="830" cy="300" r="11" fill="#FFFFFF" stroke="#1A4790" stroke-width="5"/>
+</svg>
+<p class="chart-axis" style="left:60px; top:20px; width:500px;">HUMAN CONNECTEDNESS</p>
+<p class="era" style="left:10px; top:500px;">Speech</p>
+<p class="era" style="left:130px; top:500px;">Writing</p>
+<p class="era" style="left:250px; top:500px;">Press</p>
+<p class="era" style="left:370px; top:500px;">Radio</p>
+<p class="era" style="left:480px; top:500px;">TV</p>
+<p class="era" style="left:600px; top:500px;">Internet</p>
+<p class="era-social" style="left:730px; top:500px;">Social media</p>
+<p class="era-ai" style="left:920px; top:500px;">AI</p>
+<div class="era-icon" style="position:absolute; left:80px; top:452px; width:40px; height:40px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6B7A8D" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/> <path d="M19 10v2a7 7 0 0 1-14 0v-2"/> <line x1="12" x2="12" y1="19" y2="22"/></g></svg></div>
+<div class="era-icon" style="position:absolute; left:200px; top:452px; width:40px; height:40px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6B7A8D" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M12 20h9"/> <path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></g></svg></div>
+<div class="era-icon" style="position:absolute; left:320px; top:452px; width:40px; height:40px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6B7A8D" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/> <path d="M18 14h-8"/> <path d="M15 18h-5"/> <path d="M10 6h8v4h-8V6Z"/></g></svg></div>
+<div class="era-icon" style="position:absolute; left:440px; top:452px; width:40px; height:40px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6B7A8D" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/> <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/> <circle cx="12" cy="12" r="2"/> <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/> <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></g></svg></div>
+<div class="era-icon" style="position:absolute; left:550px; top:452px; width:40px; height:40px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6B7A8D" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/> <polyline points="17 2 12 7 7 2"/></g></svg></div>
+<div class="era-icon" style="position:absolute; left:670px; top:452px; width:40px; height:40px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#6B7A8D" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><circle cx="12" cy="12" r="10"/> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/> <path d="M2 12h20"/></g></svg></div>
+<div class="era-icon" style="position:absolute; left:810px; top:452px; width:40px; height:40px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#D64550" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/> <path d="M12 18h.01"/></g></svg></div>
+<div class="era-icon" style="position:absolute; left:990px; top:452px; width:40px; height:40px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#2E6FD6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/> <path d="M20 3v4"/> <path d="M22 5h-4"/> <path d="M4 17v2"/> <path d="M5 18H3"/></g></svg></div>
+<p class="here" style="left:856px; top:300px; width:200px;">We are here</p>
+<p style="position:absolute; left:40px; top:540px; width:400px; font-size:24px; color:#6B7A8D; margin:0;">Illustrative</p>
+<p class="rise" style="--i:3; position:absolute; left:1180px; top:10px; width:484px; margin:0; font-size:28px; font-weight:700; line-height:1.2; text-wrap:balance; color:#8B1E28;">Bad guys driving us further apart</p>
+<div class="face-row rise" style="--i:4; left:1180px; top:96px; width:484px; height:120px;"><img src="/deck/img/d74c3b4413aa59827a9a8c65033d0ddf.jpg" alt="An ornate gold mirror reflecting an empty hallway, with no one in it" style="width:120px; height:120px; object-fit:cover; border-radius:10px; margin-right:24px; flex:none;"><div><p class="face-name">Mark Zuckerberg</p><p class="face-org">Meta</p></div></div>
+<div class="face-row rise" style="--i:5; left:1180px; top:236px; width:484px; height:120px;"><img src="/deck/img/8f198e43935794dd991d527ed85a00ba.jpg" alt="A round modern mirror reflecting an empty conference room, with no one in it" style="width:120px; height:120px; object-fit:cover; border-radius:10px; margin-right:24px; flex:none;"><div><p class="face-name">Elon Musk</p><p class="face-org">X</p></div></div>
+<div class="face-row rise" style="--i:6; left:1180px; top:376px; width:484px; height:120px;"><img src="/deck/img/c161f49d69b2ac7fb95c9c013a1fdd06.jpg" alt="An oval wood mirror reflecting an empty server room, with no one in it" style="width:120px; height:120px; object-fit:cover; border-radius:10px; margin-right:24px; flex:none;"><div><p class="face-name">Sam Altman</p><p class="face-org">OpenAI</p></div></div>
+<p class="rise" style="--i:7; position:absolute; left:1180px; top:520px; width:484px; margin:0; font-size:28px; font-style:italic; color:#55606F;">Vampires have no reflection.</p>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="love">
+<p class="eyebrow rise">WHY NOW</p>
+<h2 class="title rise" style="--i:1">Building software got about 100 times cheaper and faster. Now loving our customers matters most.</h2>
+<div style="display:flex; margin-top:48px; align-items:flex-start;">
+<div class="rise" style="--i:2; width:480px; display:flex; flex-direction:column; padding-top:8px;">
+<p class="big">100×</p><p class="big-label" style="font-size:32px; margin-top:16px;">cheaper to build<br>and faster to change</p>
+</div>
+<div style="width:1px; height:542px; background:#DCE3EE; margin:0 67px 0 0;"></div>
+<div class="rise" style="--i:3; position:relative; width:1116px; height:542px;">
+<svg style="position:absolute; left:0; top:0;" width="1116" height="380" viewBox="0 0 1116 380" fill="none"><path d="M624.0 66.2 A160 160 0 0 1 717.2 227.8" stroke="#1A4790" stroke-width="5" stroke-linecap="round"/><polygon points="-12,-11 12,0 -12,11" fill="#1A4790" transform="translate(717.2 227.8) rotate(89.6)"/><path d="M651.3 342.0 A160 160 0 0 1 464.7 342.0" stroke="#1A4790" stroke-width="5" stroke-linecap="round"/><polygon points="-12,-11 12,0 -12,11" fill="#1A4790" transform="translate(464.7 342.0) rotate(209.6)"/><path d="M398.8 227.8 A160 160 0 0 1 492.0 66.2" stroke="#1A4790" stroke-width="5" stroke-linecap="round"/><polygon points="-12,-11 12,0 -12,11" fill="#1A4790" transform="translate(492.0 66.2) rotate(329.6)"/></svg>
+<div style="position:absolute; left:506px; top:0px; width:104px; height:104px; border-radius:52px; background:#E8EEF7; display:flex; align-items:center; justify-content:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(2.0000)"><path d="M11 14h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 16"/> <path d="m7 20 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/> <path d="m2 15 6 6"/> <path d="M19.5 8.5c.7-.7 1.5-1.6 1.5-2.7A2.73 2.73 0 0 0 16 4a2.78 2.78 0 0 0-5 1.8c0 1.2.8 2 1.5 2.8L16 12Z"/></g></svg></div>
+<div style="position:absolute; left:645px; top:240px; width:104px; height:104px; border-radius:52px; background:#E8EEF7; display:flex; align-items:center; justify-content:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(2.0000)"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/> <path d="M3 6h18"/> <path d="M16 10a4 4 0 0 1-8 0"/></g></svg></div>
+<div style="position:absolute; left:367px; top:240px; width:104px; height:104px; border-radius:52px; background:#E8EEF7; display:flex; align-items:center; justify-content:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(2.0000)"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/> <circle cx="7.5" cy="7.5" r=".5" fill="#1A4790"/></g></svg></div>
+<div style="position:absolute; left:468px; top:122px; width:180px; height:180px; border-radius:90px; background:#1A4790; display:flex; flex-direction:column; align-items:center; justify-content:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(2.0000)"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/> <rect width="20" height="14" x="2" y="6" rx="2"/></g></svg><p style="font-size:28px; font-weight:700; color:#FFFFFF; margin:8px 0 0 0;">Clients</p></div>
+<div style="position:absolute; left:690px; top:-8px; width:420px; text-align:left;"><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0 0 6px 0;">Donors</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">Rewards for their loyalty.</p></div>
+<div style="position:absolute; left:777px; top:244px; width:339px; text-align:left;"><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0 0 6px 0;">Shoppers</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">The right price and<br>more great finds online.</p></div>
+<div style="position:absolute; left:-40px; top:244px; width:379px; text-align:right;"><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0 0 6px 0;">Team members</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">Less guesswork at pricing,<br>so more people can do it.</p></div>
+<div style="position:absolute; left:178px; top:412px; width:760px; text-align:center;"><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0 0 6px 0;">Clients at the center</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">More connection with their case manager.<br>AI skills for the job search.</p></div>
+</div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="fluency">
+<p class="eyebrow">WHY AI FLUENCY MATTERS</p>
+<h2 class="title">AI-fluent teams redesign the work around the people they serve</h2>
+<div class="sw-own flu-flow"><div class="own-step"><x-icon class="own-ic"  aria-hidden="true"><svg
+  class="lucide lucide-lightbulb"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg></x-icon><p class="own-name">Know the people</p></div><p class="own-name flu-plus">+</p><div class="own-step"><x-icon class="own-ic"  aria-hidden="true"><svg
+  class="lucide lucide-zap"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
+</svg></x-icon><p class="own-name">Know AI</p></div><x-connector class="own-arrow" head="end"></x-connector><div class="own-step"><x-icon class="own-ic"  aria-hidden="true"><svg
+  class="lucide lucide-hammer"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" />
+  <path d="m18 15 4-4" />
+  <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" />
+</svg></x-icon><p class="own-name">Redesign the work</p></div></div>
+<div class="flu-cards"><div class="flu-card"><x-icon class="flu-ic"  aria-hidden="true"><svg
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+</svg></x-icon><h3 class="flu-name">Shoppers</h3><p class="flu-text">Better shopping</p></div><div class="flu-card"><x-icon class="flu-ic"  aria-hidden="true"><svg
+  class="lucide lucide-thumbs-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88" />
+  <path d="M7 10v12" />
+</svg></x-icon><h3 class="flu-name">Donors</h3><p class="flu-text">Easier giving</p></div><div class="flu-card"><x-icon class="flu-ic"  aria-hidden="true"><svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg></x-icon><h3 class="flu-name">Employees</h3><p class="flu-text">More time with people</p></div><div class="flu-card"><x-icon class="flu-ic"  aria-hidden="true"><svg
+  class="lucide lucide-graduation-cap"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg></x-icon><h3 class="flu-name">Clients</h3><p class="flu-text">Faster paths to work</p></div></div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="stack">
+<p class="eyebrow">VISION</p>
+<h2 class="title">Best-in-class apps plug in and swap out.<br>Goodwill owns the apps core to DGR and mission.</h2>
+<div class="sw">
+<div class="sw-top"><svg class="sw-ic" aria-label="Heart" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FBFBF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><h3 class="sw-top-name">Homegrown ERP</h3><p class="sw-top-text">The beating heart and source of truth · missing today</p></div>
+<div class="sw-bi"><x-icon class="bi-ic"  aria-hidden="true"><svg
+  class="lucide lucide-chart-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="m19 9-5 5-4-4-3 3" />
+</svg></x-icon><h3 class="bi-name">Power BI reporting</h3><p class="bi-text">Insights for leaders from every app</p></div>
+<div class="sw-apps" style="grid-template-columns:repeat(9, 1fr);"><div class="app"><svg class="app-ic" aria-label="Receipt" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1A4790" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><p class="app-name">Shopify</p></div><div class="app"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-shield-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg></x-icon><p class="app-name">Refresh benefits</p></div><div class="app"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg></x-icon><p class="app-name">Client services</p></div><div class="app"><svg class="app-ic" aria-label="Contact card" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1A4790" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg><p class="app-name">CRM</p></div><div class="app"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-key"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m2 21 9.6-9.6" />
+  <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" />
+  <circle cx="15.5" cy="7.5" r="5.5" />
+</svg></x-icon><p class="app-name">ADP payroll</p></div><div class="app"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-hammer"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 12-9.373 9.373a1 1 0 0 1-3.001-3L12 9" />
+  <path d="m18 15 4-4" />
+  <path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172v-.344a2 2 0 0 0-.586-1.414l-1.657-1.657A6 6 0 0 0 12.516 3H9l1.243 1.243A6 6 0 0 1 12 8.485V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5" />
+</svg></x-icon><p class="app-name">AI production</p></div><div class="app"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-settings"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg></x-icon><p class="app-name">Production</p></div><div class="app"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-send"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" />
+</svg></x-icon><p class="app-name">Runner app</p></div><div class="app"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-clock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg></x-icon><p class="app-name">Time tracker</p></div><div class="app"><svg class="app-ic" aria-label="Eye" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1A4790" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><p class="app-name">E-comm eye</p></div><div class="app"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+</svg></x-icon><p class="app-name">Donor loyalty</p></div><div class="app"><svg class="app-ic" aria-label="Camera" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1A4790" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg><p class="app-name">SnapIt data entry</p></div><div class="app"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-database"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg></x-icon><p class="app-name">Warehouse OMS</p></div><div class="app"><svg class="app-ic" aria-label="Smiley face" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1A4790" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg><p class="app-name">NPS survey</p></div><div class="app"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-message-circle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+</svg></x-icon><p class="app-name">Voice coaches</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-lightbulb"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg></x-icon><p class="app-name">Your idea here</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-lightbulb"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg></x-icon><p class="app-name">Your idea here</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-lightbulb"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg></x-icon><p class="app-name">Your idea here</p></div></div>
+<div class="sw-own"><div class="own-step"><x-icon class="own-ic"  aria-hidden="true"><svg
+  class="lucide lucide-lightbulb"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg></x-icon><p class="own-name">Goodwill prototypes</p></div><x-connector class="own-arrow" head="end"></x-connector><div class="own-step"><x-icon class="own-ic"  aria-hidden="true"><svg
+  class="lucide lucide-badge-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg></x-icon><p class="own-name">Customer-loving vendors harden</p></div><x-connector class="own-arrow" head="end"></x-connector><div class="own-step"><x-icon class="own-ic"  aria-hidden="true"><svg
+  class="lucide lucide-lock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</svg></x-icon><p class="own-name">Goodwill owns</p></div></div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="ladder">
+<p class="eyebrow rise">AI IN FOUR STEPS</p>
+<h2 class="title rise" style="--i:1">Most of AI’s value comes from four steps. Each builds on the last.</h2>
+<div style="display:flex; justify-content:space-between; margin-top:48px; width:1664px;">
+<div class="rise" style="--i:2; width:392px; display:flex; flex-direction:column; margin-top:120px;"><div style="width:392px; height:280px; border-radius:16px; background:#EBF0F9; box-sizing:border-box; padding:24px; display:flex; flex-direction:column; justify-content:center;"><p style="align-self:flex-end; width:290px; background:#1A4790; color:#FFFFFF; font-size:24px; line-height:1.3; border-radius:16px; padding:14px 18px; margin:0 0 16px 0;">Rewrite this job posting. Make it warmer and shorter.</p><div style="width:300px; background:#FFFFFF; border-radius:16px; padding:18px; box-sizing:border-box; display:flex; flex-direction:column;"><div style="width:240px; height:12px; border-radius:6px; background:#C9D6EE; margin-bottom:12px;"></div><div style="width:260px; height:12px; border-radius:6px; background:#C9D6EE; margin-bottom:12px;"></div><div style="width:170px; height:12px; border-radius:6px; background:#C9D6EE;"></div></div></div><div style="display:flex; align-items:center; margin-top:24px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#2E6FD6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g></svg><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:0 0 0 12px;">STEP 1</p></div><p style="font-size:36px; font-weight:700; color:#12284C; margin:8px 0 4px 0;">Chat</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">Ask, draft and think.</p></div>
+<div class="rise" style="--i:3; width:392px; display:flex; flex-direction:column; margin-top:80px;"><div style="width:392px; height:280px; border-radius:16px; background:#EBF0F9; box-sizing:border-box; padding:24px; display:flex; flex-direction:column; justify-content:center;"><div style="width:344px; background:#12284C; border-radius:12px; box-sizing:border-box; padding:16px 20px; display:flex; flex-direction:column;"><p style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#8FA6C8; margin:0 0 10px 0;">interview-me.md</p><p style="font-family:'JetBrains Mono', monospace; font-size:24px; font-weight:700; line-height:1.4; color:#F2B66A; margin:0;"># Interview me</p><p style="font-family:'JetBrains Mono', monospace; font-size:24px; line-height:1.4; color:#E8EEF7; margin:0;">- 3 to 5 questions</p><p style="font-family:'JetBrains Mono', monospace; font-size:24px; line-height:1.4; color:#E8EEF7; margin:0;">- Best guess first</p><p style="font-family:'JetBrains Mono', monospace; font-size:24px; line-height:1.4; color:#E8EEF7; margin:0;">- Write the skill</p></div></div><div style="display:flex; align-items:center; margin-top:24px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#2E6FD6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/> <path d="M14 2v4a2 2 0 0 0 2 2h4"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></g></svg><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:0 0 0 12px;">STEP 2</p></div><p style="font-size:36px; font-weight:700; color:#12284C; margin:8px 0 4px 0;">Skill</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">Saved steps for one task.</p></div>
+<div class="rise" style="--i:4; width:392px; display:flex; flex-direction:column; margin-top:40px;"><div style="width:392px; height:280px; border-radius:16px; background:#EBF0F9; box-sizing:border-box; padding:24px; display:flex; flex-direction:column; justify-content:center;"><div style="width:344px; background:#FFFFFF; border-radius:14px; box-sizing:border-box; padding:20px; display:flex; flex-direction:column; box-shadow:0px 6px 18px rgba(18,40,76,0.12);"><div style="display:flex; align-items:center; margin-bottom:12px;"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.2500)"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></g></svg><p style="font-size:24px; color:#55606F; margin:0 0 0 12px;">New sales report arrives</p></div><p style="font-size:26px; font-weight:700; line-height:1.3; color:#12284C; margin:0 0 8px 0;">Your weekly sales recap is ready.</p><p style="font-size:24px; color:#55606F; margin:0;">Written and sent to you</p></div></div><div style="display:flex; align-items:center; margin-top:24px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#2E6FD6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M12 8V4H8"/> <rect width="16" height="12" x="4" y="8" rx="2"/> <path d="M2 14h2"/> <path d="M20 14h2"/> <path d="M15 13v2"/> <path d="M9 13v2"/></g></svg><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:0 0 0 12px;">STEP 3</p></div><p style="font-size:36px; font-weight:700; color:#12284C; margin:8px 0 4px 0;">Agent</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">Takes steps with your tools on its own.</p></div>
+<div class="rise" style="--i:5; width:392px; display:flex; flex-direction:column; margin-top:0px;"><div style="width:392px; height:280px; border-radius:16px; background:#EBF0F9; box-sizing:border-box; padding:24px; display:flex; flex-direction:column; justify-content:center;"><div style="width:344px; background:#FFFFFF; border-radius:14px; box-sizing:border-box; padding:18px 20px; display:flex; flex-direction:column; box-shadow:0px 6px 18px rgba(18,40,76,0.12);"><div style="display:flex; align-items:center; margin-bottom:10px;"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.2500)"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/> <path d="M12 22V12"/> <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/> <path d="m7.5 4.27 9 5.15"/></g></svg><p style="font-size:24px; font-weight:700; color:#1A4790; margin:0 0 0 10px;">Salvage bids</p></div><p style="font-size:26px; font-weight:700; line-height:1.25; color:#12284C; margin:0 0 4px 0;">Textile bale, 1,000 lb</p><p style="font-size:24px; line-height:1.3; color:#55606F; margin:0 0 12px 0;">6 vendor bids. 2 new vendors applied.</p><p style="align-self:flex-start; font-size:24px; font-weight:700; color:#FFFFFF; background:#1A4790; border-radius:10px; padding:6px 18px; margin:0;">Accept top bid</p></div></div><div style="display:flex; align-items:center; margin-top:24px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#2E6FD6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/> <path d="M12 18h.01"/></g></svg><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:0 0 0 12px;">STEP 4</p></div><p style="font-size:36px; font-weight:700; color:#12284C; margin:8px 0 4px 0;">App</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">Many people use it. Start with an artifact.</p></div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="tips">
+<p class="eyebrow">PRO TIPS</p>
+<h2 class="title">Three ways to make AI do far more of the work for you</h2>
+<div class="habits">
+<div class="habit"><x-icon class="ic"  aria-hidden="true"><svg
+  class="lucide lucide-message-circle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+</svg></x-icon><h3 class="habit-name">Talk to your computer</h3><p class="habit-text">Speaking is faster and richer than typing. AI gets the whole story, not the short version.</p><p class="habit-try"><b>Try it:</b> <a href="https://granola.ai" style="color:var(--brand); font-weight:700;">granola.ai</a> for meetings</p></div>
+<div class="habit"><x-icon class="ic"  aria-hidden="true"><svg
+  class="lucide lucide-wrench"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />
+</svg></x-icon><h3 class="habit-name">Refine your instructions</h3><p class="habit-text">Each time you repeat yourself, add it to your AI’s instructions once.</p><p class="habit-try"><b>Try it:</b> end each chat with “What should I add to your instructions?”</p></div>
+<div class="habit"><x-icon class="ic"  aria-hidden="true"><svg
+  class="lucide lucide-lightbulb"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg></x-icon><h3 class="habit-name">Go further</h3><p class="habit-text">Set up ChatGPT, Gemini and Claude to check each other’s work.</p><p class="habit-try"><b>Try it:</b> <a href="https://goodwill.thriftly.com/skills/add-20-iq-points-to-your-ai.md" style="color:var(--brand); font-weight:700;">Add 20 IQ points to your AI</a></p></div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="meetings">
+<p class="eyebrow">MEETINGS, DONE DIFFERENTLY</p>
+<h2 class="title">Meetings can finish the work instead of creating follow-ups</h2>
+<div class="rows">
+<div class="row row-today"><p class="row-label">Today</p>
+<div class="n-step"><x-icon class="ic-sm"  aria-hidden="true"><svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg></x-icon><h3 class="n-step-head">Talk</h3><p class="n-step-text">Decide what to do</p></div>
+<x-connector class="arrow" style="width:56px; height:0px;"></x-connector>
+<div class="n-step"><x-icon class="ic-sm"  aria-hidden="true"><svg
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg></x-icon><h3 class="n-step-head">Take notes</h3><p class="n-step-text">Half the room is typing</p></div>
+<x-connector class="arrow" style="width:56px; height:0px;"></x-connector>
+<div class="n-step"><x-icon class="ic-sm"  aria-hidden="true"><svg
+  class="lucide lucide-send"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" />
+</svg></x-icon><h3 class="n-step-head">Follow-ups</h3><p class="n-step-text">Emails after the meeting</p></div>
+<x-connector class="arrow" style="width:56px; height:0px;"></x-connector>
+<div class="n-step"><x-icon class="ic-sm"  aria-hidden="true"><svg
+  class="lucide lucide-clock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg></x-icon><h3 class="n-step-head">Work gets done</h3><p class="n-step-text">Days later</p></div>
+</div>
+<div class="row row-new"><p class="row-label">New</p>
+<div class="n-step"><x-icon class="ic-sm"  aria-hidden="true"><svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg></x-icon><h3 class="n-step-head">Talk</h3><p class="n-step-text">Everyone stays in the room</p></div>
+<x-connector class="arrow" style="width:56px; height:0px;"></x-connector>
+<div class="n-step"><x-icon class="ic-sm"  aria-hidden="true"><svg
+  class="lucide lucide-message-circle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+</svg></x-icon><h3 class="n-step-head">Live transcript</h3><p class="n-step-text">Granola listens</p></div>
+<x-connector class="arrow" style="width:56px; height:0px;"></x-connector>
+<div class="n-step"><x-icon class="ic-sm"  aria-hidden="true"><svg
+  class="lucide lucide-zap"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
+</svg></x-icon><h3 class="n-step-head">Agents work</h3><p class="n-step-text">Every few minutes, they do and document what was decided</p></div>
+<x-connector class="arrow" style="width:56px; height:0px;"></x-connector>
+<div class="n-step"><x-icon class="ic-sm"  aria-hidden="true"><svg
+  class="lucide lucide-circle-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg></x-icon><h3 class="n-step-head">Done</h3><p class="n-step-text">Reviewed before you leave</p></div>
+</div>
+<p class="payoff"><b>Result:</b> shorter cycles, more alignment, and nobody leaves with a to-do list.</p>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="build" class="dark" data-transition="fade">
+<img class="fade" src="/deck/img/90e2cb99a8b35c751525dbb6bac85b14.jpg" alt="People work together on laptops at a long table" style="position:absolute; left:0px; top:0px; width:1920px; height:1080px; object-fit:cover;">
+<div style="position:absolute; left:0px; top:0px; width:1920px; height:1080px; background:linear-gradient(90deg, rgba(18,40,76,0.95) 0%, rgba(26,71,144,0.85) 55%, rgba(26,71,144,0.35) 100%);"></div>
+<div class="rise" style="position:absolute; left:128px; top:330px; width:120px; height:8px; background:#E89831;"></div>
+<p class="eyebrow rise" style="--i:1; position:absolute; left:128px; top:370px; width:1000px; color:#C9D6EE;">BUILD TOGETHER</p>
+<h2 class="statement rise" style="--i:2; position:absolute; left:128px; top:420px; width:1300px;">Let’s build together.</h2>
+<p class="lead rise" style="--i:3; position:absolute; left:128px; top:580px; width:1160px; color:#FFFFFF;">Pick one task you do every week.<br>Get the interview skill at goodwill.thriftly.com/skill<br>Sent a one-pager? Open goodwill.thriftly.com/yourlastname<br>No AI account? Pair up with a neighbor.</p>
+<img class="fade" style="--i:4; position:absolute; left:1352px; top:390px; width:300px; height:300px; border-radius:12px; border:12px solid #FFFFFF;" src="/deck/img/f5efd8efd06598837286f20310b9b7b9.png" alt="QR code for goodwill.thriftly.com/skill">
+
+</section>
+
+<section id="interview">
+<p class="eyebrow rise">BUILD TOGETHER</p>
+<h2 class="title rise" style="--i:1">Start with the interview skill. It asks, then writes your skill.</h2>
+<div style="display:flex; margin-top:48px; align-items:flex-start;">
+<div style="width:660px; display:flex; flex-direction:column; margin-right:64px;">
+<div class="step rise" style="--i:2"><p class="step-num">1</p><p class="step-text">On your laptop, open goodwill.thriftly.com/skill. Copy the skill into a new chat in your Goodwill’s AI tool.</p></div>
+<div class="step rise" style="--i:3"><p class="step-num">2</p><p class="step-text">Answer its 3 to 5 questions about one weekly task.</p></div>
+<div class="step rise" style="--i:4"><p class="step-num">3</p><p class="step-text">In a new chat, test your skill on a made-up example. No real names.</p></div>
+<div class="step rise" style="--i:5"><p class="step-num">4</p><p class="step-text">Ask what a skeptical store manager would fix. Update and save your skill.</p></div>
+</div>
+<div class="rise" style="--i:3; width:940px; border-radius:14px; background:#12284C; display:flex; flex-direction:column; overflow:hidden; box-shadow:0px 16px 40px rgba(18,40,76,0.25);">
+<div style="display:flex; align-items:center; background:#0C1B35; padding:16px 24px;"><p style="font-family:'JetBrains Mono', monospace; font-size:24px; color:#8FA6C8; margin:0;">interview-me.md</p></div>
+<div style="display:flex; flex-direction:column; padding:28px 36px 32px;">
+<p class="code-head"># Interview me, then write my skill</p>
+<p class="code-line">- Ask 3 to 5 questions, one at a time.</p>
+<p class="code-line">- Guess my answer. Number the options.</p>
+<p class="code-line">- Never ask for names or personal details.</p>
+<p class="code-line">- Write a one-page skill someone new could follow.</p>
+<p class="code-line">- Reread it as a new team member would.</p>
+<p class="code-line">- Ask me what to fix, then fix it.</p>
+</div>
+</div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="next">
+<p class="eyebrow">WHAT WE BUILD NEXT</p>
+<h2 class="title">Next, we build the apps you brought, together</h2>
+<div class="sw-apps next-apps"><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-house"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg></x-icon><p class="app-name">Planogram optimization</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-activity"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+</svg></x-icon><p class="app-name">Store rebalancing</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-circle-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg></x-icon><p class="app-name">Project portal</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-send"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" />
+</svg></x-icon><p class="app-name">Door-to-sale tracking</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg></x-icon><p class="app-name">Mission answers</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-clock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg></x-icon><p class="app-name">Donation pickup scheduling</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-badge-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg></x-icon><p class="app-name">Verified employers</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg></x-icon><p class="app-name">Participant engagement</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-chart-line"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="m19 9-5 5-4-4-3 3" />
+</svg></x-icon><p class="app-name">Funder reporting</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-search"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg></x-icon><p class="app-name">Receipt coding</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-key"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m2 21 9.6-9.6" />
+  <path d="m7.5 15.5 2.3 2.3a1 1 0 0 1 0 1.4l-2.1 2.1a1 1 0 0 1-1.4 0L4 19" />
+  <circle cx="15.5" cy="7.5" r="5.5" />
+</svg></x-icon><p class="app-name">Manufacturer contracts</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+</svg></x-icon><p class="app-name">Marketing with AI</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-check"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" />
+</svg></x-icon><p class="app-name">Payroll timesheets</p></div><div class="app app-next"><x-icon class="app-ic"  aria-hidden="true"><svg
+  class="lucide lucide-lightbulb"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg></x-icon><p class="app-name">Your next idea</p></div></div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="share">
+<p class="eyebrow rise">SHARE AND NEXT STEPS</p>
+<h2 class="title rise" style="--i:1">Share what you built.</h2>
+<div style="display:flex; margin-top:48px; align-items:flex-start; width:1664px;">
+<div style="width:1000px; display:flex; flex-direction:column;">
+<div class="step rise" style="--i:2; margin-bottom:40px;"><p class="step-num">1</p><div style="display:flex; flex-direction:column; flex:1; padding-top:6px;"><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">The problem</p></div></div>
+<div class="step rise" style="--i:3; margin-bottom:40px;"><p class="step-num">2</p><div style="display:flex; flex-direction:column; flex:1; padding-top:6px;"><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">What you built</p><p style="font-size:28px; line-height:1.35; color:#55606F; margin:4px 0 0 0;">Show the skill or the page</p></div></div>
+<div class="step rise" style="--i:4; margin-bottom:40px;"><p class="step-num">3</p><div style="display:flex; flex-direction:column; flex:1; padding-top:6px;"><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">What’s next</p><p style="font-size:28px; line-height:1.35; color:#55606F; margin:4px 0 0 0;">Data, access or help</p></div></div>
+<div class="step rise" style="--i:5; margin-bottom:40px;"><p class="step-num">4</p><div style="display:flex; flex-direction:column; flex:1; padding-top:6px;"><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:0;">What surprised you</p><p style="font-size:28px; line-height:1.35; color:#55606F; margin:4px 0 0 0;">What AI got right and wrong</p></div></div>
+</div>
+<div class="rise" style="--i:6; width:1px; height:440px; background:#DCE3EE; margin:0 96px 0 64px;"></div>
+<div class="rise" style="--i:6; display:flex; flex-direction:column;"><p class="big">3</p><p style="font-size:32px; color:#12284C; margin:16px 0 0 0;">minutes per person</p></div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="path">
+<p class="eyebrow rise">SHARE AND NEXT STEPS</p>
+<h2 class="title rise" style="--i:1">Regions can move from renting software to owning it, one step at a time.</h2>
+<div style="position:relative; display:flex; justify-content:space-between; margin-top:64px; width:1664px;">
+<div style="position:absolute; left:136px; top:62px; width:197px; height:4px; background:#C9D6EE;"></div>
+<div style="position:absolute; left:477px; top:62px; width:197px; height:4px; background:#C9D6EE;"></div>
+<div style="position:absolute; left:818px; top:62px; width:197px; height:4px; background:#C9D6EE;"></div>
+<div style="position:absolute; left:1159px; top:62px; width:197px; height:4px; background:#C9D6EE;"></div>
+<div class="rise" style="--i:2; width:300px; display:flex; flex-direction:column; align-items:flex-start;"><div style="width:128px; height:128px; border-radius:64px; background:#1A4790; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(2.0000)"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/> <path d="M22 10v6"/> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></g></svg></div><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:28px 0 6px 0;">STEP 1 · TODAY</p><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 8px 0;">Learn</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">Show people what’s possible.</p></div>
+<div class="rise" style="--i:3; width:300px; display:flex; flex-direction:column; align-items:flex-start;"><div style="width:128px; height:128px; border-radius:64px; background:#FFFFFF; border:4px solid #1A4790; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(2.0000)"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/> <path d="M8.5 2h7"/> <path d="M7 16h10"/></g></svg></div><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:28px 0 6px 0;">STEP 2</p><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 8px 0;">Prototype</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">Operators build first versions. Made-up data only.</p></div>
+<div class="rise" style="--i:4; width:300px; display:flex; flex-direction:column; align-items:flex-start;"><div style="width:128px; height:128px; border-radius:64px; background:#FFFFFF; border:4px solid #1A4790; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(2.0000)"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/> <path d="m9 12 2 2 4-4"/></g></svg></div><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:28px 0 6px 0;">STEP 3</p><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 8px 0;">Harden</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">IT and vendors secure it before real data goes in.</p></div>
+<div class="rise" style="--i:5; width:300px; display:flex; flex-direction:column; align-items:flex-start;"><div style="width:128px; height:128px; border-radius:64px; background:#FFFFFF; border:4px solid #1A4790; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(2.0000)"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/> <circle cx="16.5" cy="7.5" r=".5" fill="#1A4790"/></g></svg></div><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:28px 0 6px 0;">STEP 4</p><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 8px 0;">Own</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">Regions own shared tools. Each keeps its own data.</p></div>
+<div class="rise" style="--i:6; width:300px; display:flex; flex-direction:column; align-items:flex-start;"><div style="width:128px; height:128px; border-radius:64px; background:#FFFFFF; border:4px solid #1A4790; box-sizing:border-box; display:flex; align-items:center; justify-content:center;"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(2.0000)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></svg></div><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:28px 0 6px 0;">STEP 5</p><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 8px 0;">Maintain</p><p style="font-size:28px; line-height:1.3; color:#55606F; margin:0;">Vendors and builders keep it running.</p></div>
+</div>
+<div class="rise" style="--i:7; margin-top:64px; padding-top:32px; border-top:1px solid #DCE3EE;"><p style="font-size:32px; font-weight:700; color:#12284C; margin:0;">Flip the vendor relationships to partners with low switching costs.</p></div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="paths">
+<p class="eyebrow">THREE PATHS</p>
+<h2 class="title">Each Goodwill chooses how broadly it adopts AI</h2>
+<div class="paths">
+<div class="path"><x-icon class="ic"  aria-hidden="true"><svg
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+</svg></x-icon><h3 class="path-name">Leaders only</h3><p class="path-who">Leaders</p><p class="path-text">Leaders prototype the first owned tools. Teams keep today’s systems.</p><p class="path-pace">Smallest start</p></div>
+<x-connector class="path-arrow" head="end"></x-connector>
+<div class="path"><x-icon class="ic"  aria-hidden="true"><svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg></x-icon><h3 class="path-name">Leaders and champions</h3><p class="path-who">Leaders + retail and mission champions</p><p class="path-text">Champions build tools for their teams and share them across Goodwill.</p><p class="path-pace">Broader participation</p></div>
+<x-connector class="path-arrow" head="end"></x-connector>
+<div class="path path-bold"><x-icon class="ic"  aria-hidden="true"><svg
+  class="lucide lucide-zap"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" />
+</svg></x-icon><h3 class="path-name">AI first</h3><p class="path-who">Every team</p><p class="path-text">Every team works AI first and tests the need before choosing to build or buy.</p><p class="path-pace">Broadest change</p></div>
+</div>
+<p class="paths-note">Test small. Expand what works.</p>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="cost">
+<p class="eyebrow rise">SHARE AND NEXT STEPS</p>
+<h2 class="title rise" style="--i:1">Every region can start now, from AI literacy to AI first.</h2>
+<div style="display:flex; align-items:flex-start; margin-top:48px; width:1664px;">
+<div class="rise" style="--i:2; width:528px; box-sizing:border-box; border:3px solid #FFFFFF; border-radius:16px; padding:28px 32px 32px; display:flex; flex-direction:column;"><div style="display:flex; align-items:center;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M12 7v14"/> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></g></svg><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:0 0 0 16px;">AI LITERACY</p></div><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:24px 0 8px 0; min-height:86px;">Prototype in house</p><p style="font-size:28px; line-height:1.35; color:#55606F; margin:0; min-height:76px;">AI plans for people in key roles. Keep your vendors.</p><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#55606F; margin:32px 0 8px 0;">BY END OF YEAR 1</p><p style="font-size:28px; line-height:1.35; color:#12284C; margin:0;">Leaders use AI every day.</p></div>
+<div class="rise" style="--i:3; width:528px; box-sizing:border-box; border:3px solid #1A4790; background:#FFFFFF; border-radius:16px; padding:28px 32px 32px; display:flex; flex-direction:column;"><div style="display:flex; align-items:center;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/> <path d="M21 3v5h-5"/> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/> <path d="M8 16H3v5"/></g></svg><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:0 0 0 16px;">AI TRANSFORMATION</p></div><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:24px 0 8px 0; min-height:86px;">Share a part-time product team</p><p style="font-size:28px; line-height:1.35; color:#55606F; margin:0; min-height:76px;">Regions fund a product lead and contractors together.</p><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#55606F; margin:32px 0 8px 0;">BY END OF YEAR 1</p><p style="font-size:28px; line-height:1.35; color:#12284C; margin:0;">Leaders and select teams use AI and find new insights.</p></div>
+<div class="rise" style="--i:4; width:528px; box-sizing:border-box; border:3px solid #FFFFFF; border-radius:16px; padding:28px 32px 32px; display:flex; flex-direction:column;"><div style="display:flex; align-items:center;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/> <path d="M20 3v4"/> <path d="M22 5h-4"/> <path d="M4 17v2"/> <path d="M5 18H3"/></g></svg><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#2E6FD6; margin:0 0 0 16px;">AI FIRST</p></div><p style="font-size:36px; font-weight:700; line-height:1.2; color:#12284C; margin:24px 0 8px 0; min-height:86px;">Share a full-time product team</p><p style="font-size:28px; line-height:1.35; color:#55606F; margin:0; min-height:76px;">Start faster on proven software.</p><p style="font-size:24px; font-weight:700; letter-spacing:0.08em; color:#55606F; margin:32px 0 8px 0;">BY END OF YEAR 1</p><p style="font-size:28px; line-height:1.35; color:#12284C; margin:0;">Goodwill OS v1. AI enablement and insights across the organization.</p></div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="together" class="together">
+<p class="eyebrow">LET’S KEEP BUILDING</p>
+<h2 class="title">Let’s co-create the Goodwill Operating System, one shared win at a time</h2>
+<div class="asks">
+<div class="ask"><x-icon class="ic"  aria-hidden="true"><svg
+  class="lucide lucide-users"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" />
+</svg></x-icon><div><h3 class="ask-name">Co-create</h3><p class="ask-text">Bring your one-pager. We build the first version together.</p></div></div>
+<div class="ask"><x-icon class="ic"  aria-hidden="true"><svg
+  class="lucide lucide-message-circle"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+</svg></x-icon><div><h3 class="ask-name">Keep sharing notes</h3><p class="ask-text">Meet again to show what worked and what didn’t.</p></div></div>
+<div class="ask"><x-icon class="ic"  aria-hidden="true"><svg
+  class="lucide lucide-thumbs-up"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88" />
+  <path d="M7 10v12" />
+</svg></x-icon><div><h3 class="ask-name">Empower the people we love</h3><p class="ask-text">Every tool makes a coworker’s day easier.</p></div></div>
+<div class="ask"><x-icon class="ic"  aria-hidden="true"><svg
+  class="lucide lucide-star"
+  xmlns="http://www.w3.org/2000/svg"
+  width="100%"
+  height="100%"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+</svg></x-icon><div><h3 class="ask-name">Install Granola today</h3><p class="ask-text">granola.ai, then two questions at goodwill.thriftly.com/nps</p></div></div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="thanks" data-transition="fade">
+<img class="fade" src="/deck/img/0380093b3e589391b7116a4c75c00e53.jpg" alt="Smiling volunteers in matching blue shirts standing together" style="position:absolute; left:1100px; top:0px; width:820px; height:1080px; object-fit:cover;">
+<div style="position:absolute;left:0px;width:1100px;height:1080px;background:#1A4790;top:50%;transform:translateY(-50%)"></div>
+<div style="position:absolute; left:1100px; top:0px; width:10px; height:1080px; background:#E89831;"></div>
+<div class="rise" style="position:absolute; left:128px; top:250px; width:120px; height:8px; background:#E89831;"></div>
+<p class="cover-kicker fade" style="top:290px; width:900px;">GOODWILL OPERATING SYSTEM</p>
+<h2 class="cover-title rise" style="--i:1; top:342px; width:900px;">Thank you.</h2>
+<img class="fade" style="--i:3; position:absolute; left:128px; top:476px; width:220px; height:220px; border-radius:12px; border:10px solid #FFFFFF;" src="/deck/img/7194e7582f57c82ba7d6cc5aeac3d339.png" alt="QR code for goodwill.thriftly.com">
+<p class="rise" style="--i:3; position:absolute; left:128px; top:728px; width:400px; font-size:24px; color:#C9D6EE; margin:0;">goodwill.thriftly.com</p>
+<p class="rise" style="--i:3; position:absolute; left:400px; top:500px; width:640px; font-size:36px; line-height:1.3; color:#FFFFFF; margin:0;">Next Monday, run your skill on one more task. Show one teammate.</p>
+<p class="cover-name rise" style="--i:4; top:800px; width:900px; color:#FFFFFF;">Andy Downard</p>
+<p class="cover-role rise" style="--i:5; top:856px; width:900px; color:#C9D6EE;">310-486-1833 | andy@thriftly.com</p>
+
+</section>
+
+<section id="redteam">
+<p class="eyebrow rise">APPENDIX</p>
+<h2 class="title rise" style="--i:1">Red team your work. Have one AI attack it, then a second.</h2>
+<div style="display:flex; margin-top:56px; align-items:flex-start;">
+<div style="width:880px; display:flex; flex-direction:column; margin-right:104px;">
+<div class="step rise" style="--i:2"><p class="step-num">1</p><p class="step-text">Ask AI to red team its draft as a skeptical store manager.</p></div>
+<div class="step rise" style="--i:3"><p class="step-num">2</p><p class="step-text">Remove examples. Paste it into a second AI your Goodwill approved.</p></div>
+<div class="step rise" style="--i:4"><p class="step-num">3</p><p class="step-text">Bring the fixes back and update the skill.</p></div>
+</div>
+<div style="width:680px; display:flex; flex-direction:column;">
+<div class="rise" style="--i:3; display:flex; align-items:flex-start; margin-bottom:40px;"><div style="width:40px; padding-top:4px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <circle cx="9" cy="7" r="4"/> <path d="M22 21v-2a4 4 0 0 0-3-3.87"/> <path d="M16 3.13a4 4 0 0 1 0 7.75"/></g></svg></div><div style="display:flex; flex-direction:column; margin-left:28px; width:560px;"><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 8px 0;">Why two AIs</p><p style="font-size:28px; line-height:1.35; color:#55606F; margin:0;">Different models catch different mistakes. A person who knows the work checks last.</p></div></div>
+<div class="rise" style="--i:4; display:flex; align-items:flex-start; margin-bottom:40px;"><div style="width:40px; padding-top:4px;"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#1A4790" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.6667)"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></svg></div><div style="display:flex; flex-direction:column; margin-left:28px; width:560px;"><p style="font-size:36px; font-weight:700; color:#12284C; margin:0 0 8px 0;">Keep data safe</p><p style="font-size:28px; line-height:1.35; color:#55606F; margin:0;">Use made-up examples. Never paste donor, shopper, client or staff details.</p></div></div>
+</div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+<section id="words">
+<p class="eyebrow rise">APPENDIX</p>
+<h2 class="title rise" style="--i:1">Glossary</h2>
+<div style="display:grid; grid-template-columns:512px 512px 512px; column-gap:64px; margin-top:40px;">
+<div class="rise" style="--i:2; display:flex; flex-direction:column;">
+<div style="display:flex; align-items:center; margin:0 0 16px 0; padding-bottom:10px; border-bottom:2px solid #DCE3EE;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#2E6FD6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.5000)"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></g></svg><p class="col-head" style="margin:0 0 0 12px; padding-bottom:0px; border-bottom:0px solid #FFFFFF;">TALK TO AI</p></div>
+<p class="term">Chat</p><p class="def">A back-and-forth with AI</p>
+<p class="term">Prompt</p><p class="def">What you type or say to the AI</p>
+<p class="term">Instructions</p><p class="def">Standing rules for every chat</p>
+<p class="term">Context</p><p class="def">Everything the AI can see right now</p>
+<p class="term">Token</p><p class="def">The unit AI reads and bills by</p>
+<p class="term">Model</p><p class="def">The engine, like Claude or Gemini</p>
+</div>
+<div class="rise" style="--i:3; display:flex; flex-direction:column;">
+<div style="display:flex; align-items:center; margin:0 0 16px 0; padding-bottom:10px; border-bottom:2px solid #DCE3EE;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#2E6FD6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.5000)"><path d="M12 8V4H8"/> <rect width="16" height="12" x="4" y="8" rx="2"/> <path d="M2 14h2"/> <path d="M20 14h2"/> <path d="M15 13v2"/> <path d="M9 13v2"/></g></svg><p class="col-head" style="margin:0 0 0 12px; padding-bottom:0px; border-bottom:0px solid #FFFFFF;">MAKE AI WORK FOR YOU</p></div>
+<p class="term">Skill</p><p class="def">Saved steps for one repeatable job</p>
+<p class="term">Markdown</p><p class="def">Plain text with headings and lists</p>
+<p class="term">Artifact</p><p class="def">A page Claude builds in the chat</p>
+<p class="term">Agent</p><p class="def">AI that takes steps on its own</p>
+<p class="term">Connector</p><p class="def">Lets AI use tools like Outlook</p>
+<p class="term">Red team</p><p class="def">Asking AI to critique work</p>
+</div>
+<div class="rise" style="--i:4; display:flex; flex-direction:column;">
+<div style="display:flex; align-items:center; margin:0 0 16px 0; padding-bottom:10px; border-bottom:2px solid #DCE3EE;"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#2E6FD6" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"><g transform="scale(1.5000)"><polyline points="16 18 22 12 16 6"/> <polyline points="8 6 2 12 8 18"/></g></svg><p class="col-head" style="margin:0 0 0 12px; padding-bottom:0px; border-bottom:0px solid #FFFFFF;">BUILD SOFTWARE</p></div>
+<p class="term">Vibe coding</p><p class="def">Say what’s needed, AI writes the code</p>
+<p class="term">API or MCP</p><p class="def">How one system connects to others</p>
+<p class="term">Database</p><p class="def">Where an app keeps its records</p>
+<p class="term">Hosting</p><p class="def">The cloud computer that runs an app</p>
+<p class="term">Repository</p><p class="def">Holds an app’s code and history</p>
+<p class="term">PII</p><p class="def">Facts that identify a person</p>
+</div>
+</div>
+<div class="foot"><p class="src brand">Goodwill Operating System</p><div class="pnum"></div></div>
+
+</section>
+
+</main>
+<script>
+const S=[...document.querySelectorAll('#stage > section')], st=document.getElementById('stage');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`;}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>{s.classList.toggle('on',j===i);s.setAttribute('aria-hidden',j!==i);});document.getElementById('count').textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)} if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null;});
+fit();show(i);
+</script></body></html>
