@@ -45,8 +45,8 @@ const ROUTES = {
 const REDIRECTS = {
   '/march': 'https://wireframes.thriftly.com/deck/',
   '/march/': 'https://wireframes.thriftly.com/deck/',
-  '/deck': 'https://wireframes.thriftly.com/deck/',
-  '/deck/': 'https://wireframes.thriftly.com/deck/',
+  '/deck': 'https://claude.ai/artifact/PsKFHkQUDuNRH769mLNJsD',
+  '/deck/': 'https://claude.ai/artifact/PsKFHkQUDuNRH769mLNJsD',
   '/interview': '/new',
   '/interview/': '/new',
 };
