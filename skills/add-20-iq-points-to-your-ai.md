@@ -1,5 +1,7 @@
 # Add 20 IQ Points to Your AI
 
+**Start here: paste this whole file into the AI of your choice (ChatGPT, Claude or Gemini) and type "Run this."** It works out whether you have a Mac or a Windows PC and walks you through one step at a time.
+
 A step-by-step guide to set up ChatGPT, Gemini and Claude on your Mac or Windows PC so they check each other's work, know how you work, and run your meetings. You need no technical background. Do one step at a time.
 
 **IQ is the AI's job. EQ is still yours.** This setup adds raw brainpower: research, checking, drafting, remembering. It cannot read the room, earn trust, sense what someone is not saying, or care about the people you serve. That is emotional intelligence, and it stays with people. It matters more now than ever, because when everyone has a smart AI, how you treat people is what sets you apart. Let the AI carry the busywork so you have more time and attention for people.
