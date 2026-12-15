@@ -51,7 +51,7 @@ const REDIRECTS = {
   '/interview/': '/new',
 };
 const ALLOWED = new Set(['index.html', 'skill.html', 'one-pager.html', 'nps.html', 'Goodwill-Operating-System-one-pager.pdf',
-  'skills/interview-me.md', 'skills/starter-instructions.md', 'skills/red-team.md',
+  'skills/interview-me.md', 'skills/starter-instructions.md', 'skills/red-team.md', 'skills/add-20-iq-points-to-your-ai.md',
   'claude-instructions.txt', 'vendor/elevenlabs-client.js', 'vendor/xlsx.full.min.js', 'andy.jpg',
   'emails/nps-survey.html', 'emails/nps-survey.txt', 'emails/face-low.png', 'emails/face-high.png',
   'beth/marion-lift.png', 'beth/rebalancing-options.md', 'beth/rebalancing-build.md', 'brandon/getting-started.md', 'fitzpatrick/door-to-sale.md', 'wheeler/start.md', 'tway/start.md', 'miller/start.md', 'butler/start.md', 'mathias/start.md', 'grimm/start.md', 'wingader/start.md', 'wink/start.md', 'cunningham/start.md', 'payton/start.md']);   // the survey email, so the session that drafts it reads the exact text

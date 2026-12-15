@@ -72,6 +72,15 @@
   .track { background: var(--tint); border-radius: 10px; padding: 14px 20px; margin-top: 12px; }
   .track b { font-size: 13px; letter-spacing: .1em; color: var(--muted); margin-right: 10px; }
 
+  .unlocks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 720px) { .unlocks { grid-template-columns: repeat(6, 1fr); } }
+  .unlocks li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 12px; box-shadow: 0 0 10px rgba(26,43,76,.08); }
+  .unlocks .ic { color: #fff; background: var(--brand); width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .unlocks li:last-child .ic { background: var(--rule); }
+  .unlocks b { font-size: 17px; }
+  .unlocks small { display: block; color: var(--muted); font-size: 14px; line-height: 1.35; }
+  .unlocks li > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+
   footer { margin-top: 56px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
   footer p { margin: 4px 0; }
 
@@ -130,6 +139,23 @@
       </div>
     </div>
     <div class="safe"><p><b>Keep people safe.</b> Use your Goodwill’s work AI account and practice with made-up examples. Before a second AI red teams your skill, remove any examples. Share pages only inside your work account, never as public links.</p></div>
+  </section>
+
+  <section id="iq" aria-labelledby="iq-h">
+    <p class="eyebrow">GO FURTHER · OPTIONAL</p>
+    <h2 id="iq-h">Add 20 IQ points to your AI</h2>
+    <ul class="unlocks">
+      <li><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="8" r="3"/><circle cx="18" cy="8" r="3"/><circle cx="12" cy="17" r="3"/></svg></span><span><b>Panel</b><small>Three AIs check each other</small></span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span><span><b>Rules</b><small>AI knows how you work</small></span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V3M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg></span><span><b>Connectors</b><small>Your email, calendar and files</small></span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span><b>Skills</b><small>AI learns your repeat tasks</small></span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>Meetings</b><small>Prepped, followed, wrapped up</small></span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><span><b>EQ</b><small>People skills stay yours</small></span></li>
+    </ul>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:20px;">
+      <a class="btn btn-blue" href="/skills/add-20-iq-points-to-your-ai.md" download>Download the guide</a>
+      <span style="color:var(--muted)">All optional. Starts at $60 a month.</span>
+    </div>
   </section>
 
   <section id="prompts" aria-labelledby="prompts-h">
