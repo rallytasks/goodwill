@@ -1,6 +1,6 @@
 # Add 20 IQ Points to Your AI
 
-**Start here: paste this whole file into the AI of your choice (ChatGPT, Claude or Gemini) and type "Run this."** It works out whether you have a Mac or a Windows PC and walks you through one step at a time.
+**Start here: paste this whole file into the AI of your choice (ChatGPT, Claude or Gemini) and type "Run this."** It works out whether you have a Mac or a Windows PC and walks you through one step at a time. The minimum is one AI plan, about $20 a month.
 
 A step-by-step guide to set up ChatGPT, Gemini and Claude on your Mac or Windows PC so they check each other's work, know how you work, and run your meetings. You need no technical background. Do one step at a time.
 
