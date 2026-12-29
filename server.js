@@ -556,7 +556,7 @@ function interviewPage(res, slug) {
   });
 }
 
-http.createServer((req, res) => {
+const server = http.createServer((req, res) => {
   let url;
   try { url = new URL(req.url, 'http://localhost'); } catch (e) { return text(res, 400, 'Bad request'); }
   let p;
@@ -613,3 +613,11 @@ http.createServer((req, res) => {
 }).listen(PORT, () => console.log(`goodwill site on ${PORT}`));
 // One bad request must never take the site down for a whole room.
 process.on('uncaughtException', (e) => console.error('uncaught:', e && e.message));
+// Railway stops the old copy with SIGTERM on every deploy. Finish the requests in flight and exit 0.
+// Any other exit counts as a crash, and Railway emails "Deploy crashed" while the site is up.
+// The signal reaches this process only when it is the one npm started: see "start" in package.json.
+process.on('SIGTERM', () => {
+  setTimeout(() => process.exit(0), 250);   // the cap: one slow request must not hold up a deploy
+  server.close(() => process.exit(0));      // take no new requests, and exit when those in flight are done
+  server.closeIdleConnections();            // Node 18 keeps idle browser connections open: drop them
+});
