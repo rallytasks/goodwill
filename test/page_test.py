@@ -158,8 +158,17 @@ with Page('/herr', fake=True, mobile=True) as pg:
     check('Share hands over the same text', (pg.js('window.__shared') or {}).get('text') == clip)
     w = pg.js('document.documentElement.scrollWidth'); check('no sideways scroll when done', w <= 390, w)
 
-print('D. context before and during the call; a short talk with no brief')
+print('C2. a leader with a guide')
 with Page('/fitzpatrick', fake=True) as pg:
+    p = pg.p
+    pg.wait(lambda: p.locator('#ctx-list li').count() == 1, 10)
+    chips = [t.strip() for t in p.locator('#ctx-list li').all_inner_texts()]
+    check('the guide is held as context from the start', chips == ['my-guide.md'], chips)
+    p.click('#start'); p.wait_for_timeout(200)
+    check('the page asks for an email before the call', pg.vis('#email-hint') and not pg.js('!!window.__convo'))
+
+print('D. context before and during the call; a short talk with no brief')
+with Page('/whitaker', fake=True) as pg:
     p = pg.p
     p.set_input_files('#file', [A + 'notes.csv', A + 'form-photo.png', A + 'old.doc']); pg.wait(lambda: p.locator('#ctx-list li').count() == 2, 10)
     chips = [t.strip() for t in p.locator('#ctx-list li').all_inner_texts()]

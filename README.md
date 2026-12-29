@@ -46,6 +46,10 @@ See `.env.example`.
 - `TALKS_KEY`: the private page is `/talks/<TALKS_KEY>`. At least 24 characters. With no key the page is off.
 - `SITE_ORIGIN`: the only origin posts are accepted from. Default `https://goodwill.thriftly.com`.
 
+## Google Analytics
+
+The deck, resources, skill, one-pager and the two DU pages carry the same tag as www.thriftly.com (`G-6K07VB2J9G`). Never add it to `/talks`, `/nps` or the interview pages. Analytics records the full address, and those addresses can hold the private key, a person's email or a person's name.
+
 ## The survey email
 
 `emails/nps-survey.html` and `.txt` are the email that goes out one week after the workshop, as one Gmail draft with people in bcc. Both are served at `/emails/nps-survey.html` and `/emails/nps-survey.txt`, so the session that drafts the email reads the exact text. The numbers in it link to `/nps?s=N`. A number from the email counts only after the person taps, types or moves the mouse on the page, so a mail scanner that opens the link never counts.
@@ -58,6 +62,7 @@ Python 3 with Playwright (`pip install playwright`, then `playwright install chr
 
 ```
 python3 test/server_test.py   # the save endpoints and the private page, no browser
+python3 test/analytics_test.py # which pages have Google Analytics, no browser
 python3 test/page_test.py     # the interview page in every state, with a stand-in call
 python3 test/survey_test.py   # the survey page
 python3 test/leave_test.py    # leaving the page in a call saves the talk, in WebKit and Chromium
