@@ -4,6 +4,8 @@ The site for the "Goodwill Operating System" AI workshop. Served by `server.js` 
 
 Run: `npm start` (port from `PORT`, default 3000). Health check: `/health`.
 
+Stop: on every deploy Railway sends SIGTERM to the old copy. The server finishes the requests in flight and exits with code 0, within a quarter of a second. Any other exit makes Railway email "Deploy crashed" while the site is up. The start script is `exec node server.js` so that the signal reaches node. Without `exec` it reaches a shell, node never hears it, and npm exits with an error.
+
 ## Pages
 
 | Address | What it is |
@@ -63,6 +65,7 @@ Python 3 with Playwright (`pip install playwright`, then `playwright install chr
 ```
 python3 test/server_test.py   # the save endpoints and the private page, no browser
 python3 test/analytics_test.py # which pages have Google Analytics, no browser
+python3 test/shutdown_test.py  # a deploy's stop ends with exit code 0, no browser
 python3 test/page_test.py     # the interview page in every state, with a stand-in call
 python3 test/survey_test.py   # the survey page
 python3 test/leave_test.py    # leaving the page in a call saves the talk, in WebKit and Chromium

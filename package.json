@@ -4,6 +4,6 @@
   "private": true,
   "description": "Workshop site for goodwill.thriftly.com: prompts, skills, one-pager",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
+  "scripts": { "start": "exec node server.js" },
   "engines": { "node": ">=18" }
 }
