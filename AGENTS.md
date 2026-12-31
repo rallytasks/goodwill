@@ -3,7 +3,7 @@
 
 > **Global engineering contract:** https://github.com/rallytasks/agents/blob/main/AGENTS.md
 > Every rule there applies to this repo. This file adds only project specifics and any `Override <ID>:`.
-@../agents/AGENTS.md   <!-- local-checkout convenience; no-op in a standalone clone -->
+@GLOBAL_AGENTS.md
 
 A mobile-first webapp where in-kind donors to Goodwill scan a QR code, authenticate via phone/SMS, and generate e-receipts for tax purposes.
 
@@ -26,3 +26,15 @@ test: `go test -count=1 ./...` (zero failures; endpoints keep status codes + JSO
 | Topic | File |
 |---|---|
 | (add as docs are created) | — |
+
+## Live branches
+Railway deploys two other branches of this repo, each a separate site: `loyalty-site` (service `loyalty`) and `workshop-site` (service `goodwill-workshop`). To work on one, start from that branch and never merge it into `main`.
+
+## Live branches
+Railway deploys two other branches of this repo, each a separate site: `loyalty-site` (service `loyalty`) and `workshop-site` (service `goodwill-workshop`). To work on one, start from that branch and never merge it into `main`.
+
+## Live branches
+Railway deploys two other branches of this repo, each a separate site: `loyalty-site` (service `loyalty`) and `workshop-site` (service `goodwill-workshop`). To work on one, start from that branch and never merge it into `main`.
+
+## Live branches
+Railway deploys two other branches of this repo, each a separate site: `loyalty-site` (service `loyalty`) and `workshop-site` (service `goodwill-workshop`). To work on one, start from that branch and never merge it into `main`.
